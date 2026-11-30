@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأدمن — FOX Systems Admin CMS & Kill-Switch</title>
+    <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { min-height: 100vh; background: #050914; color: #f1f5f9; font-family: 'Cairo', sans-serif; padding: 20px; }
+        .wrap { max-width: 1200px; margin: 0 auto; }
+        .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #0c1426; border: 1.5px solid rgba(0,229,255,0.35); border-radius: 18px; padding: 16px 20px; margin-bottom: 18px; }
+        .top h1 { font-family: 'Changa', sans-serif; font-size: 22px; color: #00e5ff; }
+        .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .tab { background: #0f1a30; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12); padding: 9px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+        .tab.active { background: linear-gradient(135deg, #00e5ff, #0284c7); color: #02131f; border-color: #00e5ff; }
+        .card { background: #0c1426; border: 1px solid rgba(0,229,255,0.2); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .kpi { background: #101c34; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; }
+        .kpi .v { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; color: #00e676; }
+        .inp { width: 100%; background: #070d1a; color: #fff; border: 1px solid rgba(0,229,255,0.28); border-radius: 9px; padding: 8px 10px; font-family: inherit; }
+        .btn { padding: 8px 14px; border-radius: 9px; border: none; font-weight: 800; cursor: pointer; font-family: inherit; }
+        .btn-p { background: linear-gradient(135deg, #ff6b2b, #e64a19); color: #fff; }
+        .btn-c { background: linear-gradient(135deg, #00e5ff, #0284c7); color: #02131f; }
+        .btn-g { background: #00e676; color: #032112; }
+        .btn-d { background: #ff3b5c; color: #fff; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        th, td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: right; }
+        th { color: #7dd3fc; background: #101c34; }
+        .hidden { display: none !important; }
+        .mono { font-family: 'Orbitron', monospace; direction: ltr; unicode-bidi: embed; }
+    </style>
+</head>
+<body>
+    <div id="gate" class="wrap" style="max-width:460px; margin-top:70px;">
+        <div class="card" style="text-align:center;">
+            <img src="./assets/fox-logo.jpg" style="width:74px; height:74px; border-radius:50%; border:2px solid #00e5ff; margin-bottom:10px;" onerror="this.style.display='none'">
+            <h2 style="font-family:'Changa'; color:#00e5ff; margin-bottom:6px;">🔐 لوحة إدارة FOX Systems</h2>
+            <p style="font-size:13px; color:#94a3b8; margin-bottom:16px;">مخصصة للمهندس / السيد علام فقط</p>
+            <button class="btn btn-c" style="width:100%; margin-bottom:10px;" onclick="adminGoogleLogin()">دخول بحساب الأدمن (Google)</button>
+            <input id="pin-inp" type="password" class="inp" placeholder="أو أدخل كود الدخول المحلي (افتراضي: 123456)" style="margin-bottom:10px;">
+            <button class="btn btn-p" style="width:100%;" onclick="adminPinLogin()">دخول محلي للوحة التحكم</button>
+        </div>
+    </div>
+
+    <div id="panel" class="wrap hidden">
+        <div class="top">
+            <div>
+                <h1>🦊 FOX Systems — لوحة تحكم الأدمن الشاملة</h1>
+                <div style="font-size:12.5px; color:#94a3b8;" id="admin-mode-lbl">الوضع: جاهز</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-g" onclick="saveCatalogCloud()">💾 حفظ ونشر كل التعديلات للموقع</button>
+                <a href="./index.html" class="btn btn-c" style="text-decoration:none;">🌐 عرض المتجر</a>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="kpi"><div>العملاء المسجلين</div><div class="v" id="k-users">0</div></div>
+            <div class="kpi"><div>التنزيلات المسجلة</div><div class="v" id="k-dls" style="color:#00e5ff;">0</div></div>
+            <div class="kpi"><div>طلبات الشراء</div><div class="v" id="k-ords" style="color:#fbbf24;">0</div></div>
+            <div class="kpi"><div>الأجهزة الموقوفة (Kill-Switch)</div><div class="v" id="k-rev" style="color:#ff3b5c;">0</div></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('t-prices',this)">💰 الأسعار والعروض</button>
+            <button class="tab" onclick="showTab('t-coupons',this)">🎟️ كوبونات الخصم</button>
+            <button class="tab" onclick="showTab('t-hardware',this)">🖨️ قسم الهاردوير</button>
+            <button class="tab" onclick="showTab('t-users',this)">👥 العملاء والتنزيلات</button>
+            <button class="tab" onclick="showTab('t-orders',this)">📦 الطلبات</button>
+            <button class="tab" onclick="showTab('t-kill',this)" style="color:#ff6b81;">🔒 قفل سيستم (Kill-Switch)</button>
+        </div>
+
+        <!-- 1. PRICES & ANNOUNCEMENT -->
+        <div id="t-prices" class="card">
+            <h3 style="margin-bottom:10px; color:#00e5ff;">📢 شريط الإعلان العلوي في الموقع</h3>
+            <input id="ed-ann" class="inp" style="margin-bottom:16px;">
+            <h3 style="margin-bottom:10px; color:#fbbf24;">💰 أسعار السيستمات (Basic / Pro / VIP)</h3>
+            <div style="overflow-x:auto;"><table><thead><tr><th>السيستم</th><th>سعر Basic</th><th>سعر Pro</th><th>سعر VIP</th><th>الشارة (Badge)</th></tr></thead><tbody id="ed-sys-tbody"></tbody></table></div>
+        </div>
+
+        <!-- 2. COUPONS -->
+        <div id="t-coupons" class="card hidden">
+            <h3 style="margin-bottom:10px; color:#00e5ff;">🎟️ إدارة كوبونات الخصم</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; margin-bottom:12px;">
+                <input id="cp-code" class="inp mono" placeholder="كود الكوبون (مثال: FOX70)">
+                <select id="cp-type" class="inp"><option value="percent">نسبة مئوية (%)</option><option value="fixed">مبلغ ثابت (ج.م)</option></select>
+                <input id="cp-val" type="number" class="inp" placeholder="القيمة (مثال: 20)">
+                <button class="btn btn-g" onclick="addCoupon()">➕ إضافة</button>
+            </div>
+            <table><thead><tr><th>الكود</th><th>النوع</th><th>القيمة</th><th>إجراء</th></tr></thead><tbody id="ed-cp-tbody"></tbody></table>
+        </div>
+
+        <!-- 3. HARDWARE -->
+        <div id="t-hardware" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="color:#ff6b2b;">🖨️ إدارة قسم الهاردوير (طابعات / سكانر / أدراج)</h3>
+                <label style="font-weight:800;"><input type="checkbox" id="ed-hw-en" checked> إظهار قسم الهاردوير في الموقع</label>
+            </div>
+            <div style="display:grid; grid-template-columns:1.5fr 1fr 0.7fr 1.5fr auto; gap:8px; margin-bottom:12px;">
+                <input id="hw-name" class="inp" placeholder="اسم الجهاز (مثال: طابعة Xprinter)">
+                <input id="hw-cat" class="inp" placeholder="القسم (طابعات / سكانر)">
+                <input id="hw-price" type="number" class="inp" placeholder="السعر">
+                <input id="hw-specs" class="inp" placeholder="المواصفات باختصار">
+                <button class="btn btn-g" onclick="addHardware()">➕ إضافة</button>
+            </div>
+            <table><thead><tr><th>الجهاز</th><th>القسم</th><th>السعر</th><th>المواصفات</th><th>إجراء</th></tr></thead><tbody id="ed-hw-tbody"></tbody></table>
+        </div>
+
+        <!-- 4. USERS & DOWNLOADS -->
+        <div id="t-users" class="card hidden">
+            <h3 style="color:#00e5ff; margin-bottom:8px;">👥 العملاء المسجلين بإيميل جوجل</h3>
+            <table><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>الطريقة</th><th>آخر تواجد</th></tr></thead><tbody id="ed-users-tbody"></tbody></table>
+            <h3 style="color:#fbbf24; margin:18px 0 8px;">⬇️ سجل تنزيلات السيستمات</h3>
+            <table><thead><tr><th>الوقت</th><th>الإيميل</th><th>السيستم</th></tr></thead><tbody id="ed-dls-tbody"></tbody></table>
+        </div>
+
+        <!-- 5. ORDERS -->
+        <div id="t-orders" class="card hidden">
+            <h3 style="color:#00e676; margin-bottom:8px;">📦 طلبات الشراء من المتجر</h3>
+            <table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الهاتف / الإيميل</th><th>المنتجات</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="ed-ords-tbody"></tbody></table>
+        </div>
+
+        <!-- 6. REMOTE KILL-SWITCH -->
+        <div id="t-kill" class="card hidden" style="border-color:rgba(255,59,92,0.5);">
+            <h3 style="color:#ff3b5c; margin-bottom:6px;">🔒 إيقاف أو تشغيل سيستم عميل عن بُعد (Remote Kill-Switch)</h3>
+            <p style="font-size:13px; color:#94a3b8; margin-bottom:12px;">أدخل كود التثبيت بتاع العميل (`FOX-XXXX-XXXX`) وسبب الإيقاف؛ أول ما جهازه يتوصل بالنت هيتقفل فوراً ويفضل مقفول حتى لو فصل النت لحد ما تفك الحظر من هنا!</p>
+            <div style="display:grid; grid-template-columns:1fr 1.6fr auto; gap:8px; margin-bottom:12px;">
+                <input id="ks-code" class="inp mono" placeholder="FOX-XXXX-XXXX" style="text-transform:uppercase;">
+                <input id="ks-reason" class="inp" value="تم إيقاف الترخيص لعدم سداد المستحقات — تواصل مع م/ السيد علام (01558565832)">
+                <button class="btn btn-d" onclick="blockDevice()">🔒 إيقاف الجهاز</button>
+            </div>
+            <table><thead><tr><th>كود التثبيت</th><th>سبب الإيقاف</th><th>التاريخ</th><th>فك الحظر</th></tr></thead><tbody id="ks-tbody"></tbody></table>
+            <div style="margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <button class="btn btn-c" onclick="downloadRevokedJson()">⬇️ تحميل ملف revoked.json لرفعه على GitHub</button>
+                <span style="font-size:12px; color:#94a3b8;">ارفع الملف في ريبو <code>fox-systems</code> لتفعيل الإيقاف/فك الحظر عالمياً فوراً!</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="./firebase-config.js"></script>
+    <script src="./systems-data.js"></script>
+    <script>
+        let catalog = JSON.parse(JSON.stringify(window.FOX_CATALOG));
+        let revokedMap = {};
+        let fbDb = null, fbAuth = null;
+
+        try {
+            const ov = JSON.parse(localStorage.getItem('fox_cms_override') || 'null');
+            if (ov) catalog = { ...catalog, ...ov };
+            revokedMap = JSON.parse(localStorage.getItem('fox_revoked_map') || '{}');
+        } catch {}
+
+        if (window.FOX_FIREBASE_CONFIG?.enabled && window.FOX_FIREBASE_CONFIG.config?.apiKey && window.firebase) {
+            if (!firebase.apps.length) firebase.initializeApp(window.FOX_FIREBASE_CONFIG.config);
+            fbAuth = firebase.auth(); fbDb = firebase.firestore();
+        }
+
+        async function adminGoogleLogin() {
+            if (!fbAuth) return alert('قم بتفعيل firebase-config.js أولاً، أو استخدم الدخول المحلي (123456)');
+            try {
+                const res = await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+                if (res.user.email.toLowerCase() !== (window.FOX_FIREBASE_CONFIG.adminEmail || '').toLowerCase()) {
+                    await fbAuth.signOut();
+                    return alert('❌ هذا الحساب ليس حساب الأدمن المصرّح له!');
+                }
+                enterAdmin('متصل بـ Firebase السحابي ✅ (' + res.user.email + ')');
+            } catch (e) { alert(e.message); }
+        }
+        function adminPinLogin() {
+            if (document.getElementById('pin-inp').value === '123456') enterAdmin('الوضع المحلي (Local Preview — اربط Firebase للحفظ السحابي)');
+            else alert('كود الدخول غير صحيح!');
+        }
+
+        async function enterAdmin(modeText) {
+            document.getElementById('gate').classList.add('hidden');
+            document.getElementById('panel').classList.remove('hidden');
+            document.getElementById('admin-mode-lbl').textContent = modeText;
+            try { const r = await fetch('./revoked.json?t=' + Date.now()); if (r.ok) { const j = await r.json(); revokedMap = { ...(j.revoked || {}), ...revokedMap }; } } catch {}
+            if (fbDb) {
+                try {
+                    const snap = await fbDb.collection('store_config').doc('catalog').get();
+                    if (snap.exists) catalog = { ...catalog, ...snap.data() };
+                } catch {}
+            }
+            renderAdmin();
+            await loadCloudRecords();
+        }
+
+        function showTab(id, btn) {
+            ['t-prices','t-coupons','t-hardware','t-users','t-orders','t-kill'].forEach(t => document.getElementById(t).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function renderAdmin() {
+            document.getElementById('ed-ann').value = catalog.announcement || '';
+            document.getElementById('ed-hw-en').checked = catalog.hardwareEnabled !== false;
+            document.getElementById('ed-sys-tbody').innerHTML = (catalog.liveSystems || []).map((s, i) => `
+                <tr>
+                    <td><strong>${s.title}</strong></td>
+                    <td><input type="number" class="inp" value="${s.prices?.basic || 0}" onchange="catalog.liveSystems[${i}].prices.basic=Number(this.value)"></td>
+                    <td><input type="number" class="inp" value="${s.prices?.pro || 0}" onchange="catalog.liveSystems[${i}].prices.pro=Number(this.value)"></td>
+                    <td><input type="number" class="inp" value="${s.prices?.vip || 0}" onchange="catalog.liveSystems[${i}].prices.vip=Number(this.value)"></td>
+                    <td><input class="inp" value="${s.badge || ''}" onchange="catalog.liveSystems[${i}].badge=this.value"></td>
+                </tr>
+            `).join('');
+            document.getElementById('ed-cp-tbody').innerHTML = (catalog.coupons || []).map((c, i) => `
+                <tr><td class="mono" style="color:#fbbf24;">${c.code}</td><td>${c.type === 'percent' ? 'نسبة %' : 'مبلغ ثابت'}</td><td>${c.value}</td><td><button class="btn btn-d" onclick="catalog.coupons.splice(${i},1);renderAdmin()">حذف</button></td></tr>
+            `).join('');
+            document.getElementById('ed-hw-tbody').innerHTML = (catalog.hardwareItems || []).map((h, i) => `
+                <tr><td><strong>${h.name}</strong></td><td>${h.category}</td><td><input type="number" class="inp" style="width:100px;" value="${h.price}" onchange="catalog.hardwareItems[${i}].price=Number(this.value)"></td><td style="font-size:12px;">${h.specs}</td><td><button class="btn btn-d" onclick="catalog.hardwareItems.splice(${i},1);renderAdmin()">حذف</button></td></tr>
+            `).join('');
+            const revKeys = Object.keys(revokedMap);
+            document.getElementById('k-rev').textContent = revKeys.length;
+            document.getElementById('ks-tbody').innerHTML = revKeys.map(k => `
+                <tr><td class="mono" style="color:#ff3b5c;">${k}</td><td>${revokedMap[k].reason || revokedMap[k]}</td><td>${revokedMap[k].blockedAt || '-'}</td><td><button class="btn btn-g" onclick="unblockDevice('${k}')">🔓 فك الحظر</button></td></tr>
+            `).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">لا توجد أجهزة موقوفة حالياً</td></tr>';
+        }
+
+        async function loadCloudRecords() {
+            let users = JSON.parse(localStorage.getItem('fox_local_users') || '[]');
+            let dls = JSON.parse(localStorage.getItem('fox_local_downloads') || '[]');
+            let ords = JSON.parse(localStorage.getItem('fox_local_orders') || '[]');
+            if (fbDb) {
+                try {
+                    const uSnap = await fbDb.collection('users').limit(100).get();
+                    if (!uSnap.empty) users = uSnap.docs.map(d => d.data());
+                    const dSnap = await fbDb.collection('downloads').orderBy('at', 'desc').limit(100).get();
+                    if (!dSnap.empty) dls = dSnap.docs.map(d => d.data());
+                    const oSnap = await fbDb.collection('orders').orderBy('createdAt', 'desc').limit(100).get();
+                    if (!oSnap.empty) ords = oSnap.docs.map(d => d.data());
+                } catch {}
+            }
+            document.getElementById('k-users').textContent = users.length;
+            document.getElementById('k-dls').textContent = dls.length;
+            document.getElementById('k-ords').textContent = ords.length;
+            document.getElementById('ed-users-tbody').innerHTML = users.map(u => `<tr><td>${u.name || '-'}</td><td style="color:#00e5ff;">${u.email}</td><td>${u.provider || 'email'}</td><td>${(u.lastSeen || '').slice(0, 16)}</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">لا يوجد عملاء مسجلين بعد</td></tr>';
+            document.getElementById('ed-dls-tbody').innerHTML = dls.map(d => `<tr><td>${(d.at || '').slice(0, 16)}</td><td>${d.email}</td><td><strong>${d.systemTitle}</strong></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;color:#64748b;">لا توجد تنزيلات مسجلة بعد</td></tr>';
+            document.getElementById('ed-ords-tbody').innerHTML = ords.map(o => `<tr><td class="mono">${o.orderNo}</td><td>${o.customerName}</td><td>${o.customerPhone}<br><small>${o.customerEmail}</small></td><td>${(o.items || []).map(i => i.title).join('، ')}</td><td style="color:#00e676;font-weight:900;">${o.total} ج.م</td><td>${o.status}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">لا توجد طلبات بعد</td></tr>';
+        }
+
+        function addCoupon() {
+            const code = document.getElementById('cp-code').value.trim().toUpperCase();
+            const val = Number(document.getElementById('cp-val').value);
+            if (!code || val <= 0) return alert('أدخل الكود والقيمة');
+            catalog.coupons.push({ code, type: document.getElementById('cp-type').value, value: val, active: true });
+            document.getElementById('cp-code').value = ''; document.getElementById('cp-val').value = '';
+            renderAdmin();
+        }
+        function addHardware() {
+            const name = document.getElementById('hw-name').value.trim();
+            const price = Number(document.getElementById('hw-price').value);
+            if (!name || price <= 0) return alert('أدخل اسم الجهاز والسعر');
+            catalog.hardwareItems.push({ id: 'hw-' + Date.now(), name, category: document.getElementById('hw-cat').value.trim() || 'هاردوير', price, oldPrice: Math.round(price * 1.15), specs: document.getElementById('hw-specs').value.trim(), available: true });
+            ['hw-name','hw-cat','hw-price','hw-specs'].forEach(i => document.getElementById(i).value = '');
+            renderAdmin();
+        }
+        function blockDevice() {
+            const code = document.getElementById('ks-code').value.trim().toUpperCase();
+            if (!code.startsWith('FOX-')) return alert('أدخل كود تثبيت صحيح يبدأ بـ FOX-');
+            revokedMap[code] = { reason: document.getElementById('ks-reason').value.trim(), blockedAt: new Date().toISOString().slice(0, 16) };
+            localStorage.setItem('fox_revoked_map', JSON.stringify(revokedMap));
+            document.getElementById('ks-code').value = '';
+            renderAdmin();
+        }
+        function unblockDevice(code) {
+            delete revokedMap[code];
+            localStorage.setItem('fox_revoked_map', JSON.stringify(revokedMap));
+            renderAdmin();
+        }
+        function downloadRevokedJson() {
+            const blob = new Blob([JSON.stringify({ updatedAt: new Date().toISOString(), revoked: revokedMap }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'revoked.json'; a.click();
+        }
+        async function saveCatalogCloud() {
+            catalog.announcement = document.getElementById('ed-ann').value;
+            catalog.hardwareEnabled = document.getElementById('ed-hw-en').checked;
+            localStorage.setItem('fox_cms_override', JSON.stringify({ announcement: catalog.announcement, liveSystems: catalog.liveSystems, coupons: catalog.coupons, hardwareItems: catalog.hardwareItems, hardwareEnabled: catalog.hardwareEnabled }));
+            if (fbDb) {
+                try {
+                    await fbDb.collection('store_config').doc('catalog').set({ announcement: catalog.announcement, liveSystems: catalog.liveSystems, coupons: catalog.coupons, hardwareItems: catalog.hardwareItems, hardwareEnabled: catalog.hardwareEnabled, updatedAt: new Date().toISOString() }, { merge: true });
+                    return alert('✅ تم الحفظ والنشر أونلاين على Firebase فوراً!');
+                } catch (e) { return alert('خطأ في الحفظ السحابي: ' + e.message); }
+            }
+            alert('✅ تم الحفظ محلياً في المتصفح (اربط Firebase في firebase-config.js للنشر المباشر لكل الزوار!)');
+        }
+    </script>
+</body>
+</html>
