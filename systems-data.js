@@ -1,6 +1,6 @@
 /**
- * FOX Systems — Master Dynamic Products & Verified Client Reviews Catalog
- * إضافة أي سيستم جديد هنا بتظهر تلقائياً في الموقع بكارت نيون كامل وزرار تحميل وواتساب!
+ * FOX Systems — Master Dynamic 3-Tier Store, Coupons, Hardware & Specs Catalog
+ * يمكن تعديل الأسعار والكوبونات والهاردوير مباشرة من لوحة الأدمن (admin.html) بدون لمس الكود!
  */
 window.FOX_CATALOG = {
     brand: {
@@ -11,6 +11,52 @@ window.FOX_CATALOG = {
         facebook: 'https://www.facebook.com/elsayed.allam.33633',
         email: 'elsayedallam699@gmail.com',
     },
+    announcement: '🔥 عرض خاص لفترة محدودة: خصم إضافي عند استخدام كوبون FOX20 + تجربة مجانية 24 ساعة لكل الأنظمة!',
+    tiersMeta: {
+        basic: {
+            id: 1,
+            name: 'Basic — الأساسية',
+            short: 'Basic',
+            badge: 'مدى الحياة • جهاز واحد',
+            color: '#94a3b8',
+            tagline: 'أوفلاين 100% بسرعة صاروخية — بدون نت وبدون اشتراكات شهرية',
+            perks: [
+                'يعمل أوفلاين 100% بدون إنترنت على جهاز واحد',
+                'تفعيل مدى الحياة مقفول ببصمة الجهاز + تحديثات مجانية',
+                'نسخ احتياطي يومي تلقائي على الجهاز + سجل رقابة محمي 100%',
+            ],
+        },
+        pro: {
+            id: 2,
+            name: 'Pro — الاحترافية',
+            short: 'Pro',
+            badge: 'الأكثر طلباً ⚡',
+            color: '#00e5ff',
+            tagline: 'كل مزايا Basic + شبكة داخلية LAN + Google Drive + بوت تليجرام',
+            perks: [
+                'كل مزايا Basic + ربط أكتر من جهاز/موبايل على الواي فاي الداخلي (LAN)',
+                'نسخ احتياطي تلقائي على Google Drive أو بارتشن D: + استعادة بضغطة زر',
+                'بوت تليجرام فوري: تنبيهات ضد السرقة والحذف + إرسال نسخة داتا يومية',
+            ],
+        },
+        vip: {
+            id: 3,
+            name: 'VIP — الشاملة السحابية',
+            short: 'VIP',
+            badge: 'الأقوى والأعلى 👑',
+            color: '#fbbf24',
+            tagline: 'كل مزايا Pro + لوحة متابعة الموبايل لايف أونلاين + سحابة FOX Cloud',
+            perks: [
+                'كل مزايا Pro + لوحة متابعة الموبايل (FOX Live Mobile) من أي مكان في العالم',
+                'مزامنة سحابية فورية للمبيعات والخزنة والورديات وسجل الرقابة حتى لو الجهاز مقفول',
+                'أولوية قصوى في الدعم الفني + تأسيس أولي وتصميم خاص للفاتورة/الروشتة',
+            ],
+        },
+    },
+    coupons: [
+        { code: 'FOX20', type: 'percent', value: 20, active: true, label: 'خصم 20% بمناسبة الإطلاق' },
+        { code: 'VIP500', type: 'fixed', value: 500, active: true, label: 'خصم 500 ج.م على باقات VIP' },
+    ],
     liveSystems: [
         {
             id: 'fox-pos',
@@ -22,11 +68,13 @@ window.FOX_CATALOG = {
             title: 'FOX POS — ERP Edition',
             subtitle: 'نظام الكاشير والمخازن والحسابات الشامل',
             desc: 'للسوبر ماركت، محلات الملابس، الأدوات المنزلية، والبيع بالتجزئة والجملة.',
+            prices: { basic: 3000, pro: 4000, vip: 5000 },
+            oldPrices: { basic: 4000, pro: 5200, vip: 6500 },
             features: [
                 'شاشة كاشير سريعة بالباركود قابلة للسحب والتكبير',
-                'مخزن كامل + استيراد وتصدير Excel + تعديل أسعار جماعي',
+                'مخزن كامل + استيراد وتصدير Excel + جرد بالكميات والقيمة',
                 'مشتريات، موردين، عملاء وآجل، عروض أسعار ومرتجعات',
-                'تعدد الخزن، ورديات، مرتبات موظفين، ومركز مالي حقيقي',
+                'تعدد الخزن، ورديات، مرتبات موظفين، وسجل رقابة محمي 100%',
             ],
             downloadPage: 'https://seka74.github.io/fox-pos/',
             waText: 'السلام عليكم م/ السيد علام، أرغب في الاستفسار وتفعيل سيستم FOX POS v3.1.0',
@@ -41,6 +89,8 @@ window.FOX_CATALOG = {
             title: 'FOX Cafe & Restaurant',
             subtitle: 'نظام إدارة الكافيهات والمطاعم المتكامل',
             desc: 'للكافيهات، المطاعم، التيك أواي، الدليفري، وإدارة الصالة والمطبخ.',
+            prices: { basic: 4000, pro: 5200, vip: 6500 },
+            oldPrices: { basic: 5000, pro: 6500, vip: 8000 },
             features: [
                 'خريطة ترابيزات وصالة + نقل ودمج الترابيزات + تقسيم الحساب',
                 'شاشة مطبخ وبار حية (KDS) + طباعة بون مطبخ وبون عميل',
@@ -60,6 +110,8 @@ window.FOX_CATALOG = {
             title: 'FOX Cyber & PlayStation',
             subtitle: 'نظام إدارة البلايستيشن والسايبر والجيمنج لاونج',
             desc: 'لمحلات البلايستيشن PS5/PS4، غرف VIP، السايبر PC، والبلياردو.',
+            prices: { basic: 2500, pro: 3300, vip: 4200 },
+            oldPrices: { basic: 3200, pro: 4200, vip: 5500 },
             features: [
                 'عداد وقت وسعر حي بالدقيقة + تحويل سنجل ⇄ مالتي في نص الجلسة',
                 'صفّارة آخر 5 ثواني + إنذار أحمر مستمر عند انتهاء الوقت',
@@ -79,6 +131,8 @@ window.FOX_CATALOG = {
             title: 'FOX Mobile & Maintenance',
             subtitle: 'نظام محلات الموبايلات ومراكز الصيانة',
             desc: 'لمحلات الموبايل الجديد والمستعمل، مراكز الصيانة، والإكسسوارات.',
+            prices: { basic: 3200, pro: 4200, vip: 5200 },
+            oldPrices: { basic: 4200, pro: 5500, vip: 6800 },
             features: [
                 'مركز صيانة كامل: تذاكر إصلاح + إيصال ضمان + إشعار واتساب',
                 'كاشير موحّد يبيع الموبايلات بالـ IMEI والإكسسوارات في فاتورة واحدة',
@@ -98,6 +152,8 @@ window.FOX_CATALOG = {
             title: 'FOX Dental Clinic & Center',
             subtitle: 'نظام إدارة عيادات ومراكز الأسنان المتكامل',
             desc: 'لعيادات الأسنان الفردية ومراكز الأسنان متعددة الأطباء والتخصصات.',
+            prices: { basic: 4500, pro: 6000, vip: 7500 },
+            oldPrices: { basic: 6000, pro: 7800, vip: 9500 },
             features: [
                 'خريطة أسنان تفاعلية 32 سنة FDI بالألوان + تنبيهات طبية حمراء',
                 'خطط علاج وأقساط مرضى + معمل أسنان (تركيبات، زيركون، Shade)',
@@ -107,6 +163,55 @@ window.FOX_CATALOG = {
             downloadPage: 'https://seka74.github.io/fox-dental/',
             waText: 'السلام عليكم م/ السيد علام، أرغب في الاستفسار وتفعيل سيستم FOX Dental Clinic & Center',
         },
+    ],
+    hardwareEnabled: true,
+    hardwareItems: [
+        {
+            id: 'hw-thermal-80',
+            name: 'طابعة فواتير حرارية Xprinter 80mm (USB + LAN)',
+            category: 'طابعات فواتير',
+            price: 2450,
+            oldPrice: 2900,
+            badge: 'الأكثر طلباً',
+            specs: 'قص أوتوماتيك • سرعة 260mm/s • تعمل بدون حبر • متوافقة 100% مع كل أنظمة FOX',
+            available: true,
+        },
+        {
+            id: 'hw-barcode-printer',
+            name: 'طابعة باركود Xprinter 365B (حراري بدون ريبون)',
+            category: 'طابعات باركود',
+            price: 3100,
+            oldPrice: 3600,
+            badge: 'جملة وتجزئة',
+            specs: 'تطبع ستيكر باركود + فواتير • تدعم كل مقاسات الاستيكر • سريعة وعملية للمحلات',
+            available: true,
+        },
+        {
+            id: 'hw-scanner-2d',
+            name: 'مسدس قارئ باركود 1D/2D USB (سريع جداً)',
+            category: 'قارئ باركود',
+            price: 950,
+            oldPrice: 1200,
+            badge: 'Plug & Play',
+            specs: 'يقرأ الباركود والـ QR والـ IMEI من الورق والشاشات أوتوماتيك بدون تعريف',
+            available: true,
+        },
+        {
+            id: 'hw-cash-drawer',
+            name: 'درج كاشير معدني 5 خانات (يفتح أوتوماتيك)',
+            category: 'أدراج كاشير',
+            price: 1650,
+            oldPrice: 1950,
+            badge: 'معدن ثقيل',
+            specs: 'مفتاح أمان + كابل RJ11 يتربط بطابعة الفواتير ويفتح تلقائياً مع كل فاتورة',
+            available: true,
+        },
+    ],
+    systemSpecs: [
+        { icon: '💻', title: 'نظام التشغيل', val: 'Windows 10 / 11 (64-bit)', note: 'يعمل على أي لابتوب أو كمبيوتر مكتبي بسهولة' },
+        { icon: '⚡', title: 'المعالج (CPU)', val: 'Dual-Core / Intel i3 أو أعلى', note: 'خفيف جداً ولا يستهلك موارد الجهاز' },
+        { icon: '🧠', title: 'الرامات (RAM)', val: '4 GB RAM (الحد الأدنى)', note: 'يعمل بسلاسة فائقة حتى مع آلاف الفواتير والمرضى' },
+        { icon: '💾', title: 'المساحة التخزينية', val: '500 MB فارغة فقط', note: 'محرك SQLite سريع ومضغوط + نسخ احتياطي آمن' },
     ],
     reviews: [
         {
