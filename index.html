@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FOX Systems — أنظمة إدارة الأعمال والبرمجيات الاحترافية | م / السيد علام</title>
-    <meta name="description" content="FOX Systems لتطوير أنظمة إدارة الأعمال أوفلاين 100%: كاشير ومحلات، كافيهات ومطاعم، بلايستيشن وسايبر، محلات موبايل وصيانة — تجربة مجانية 24 ساعة.">
+    <title>FOX Systems Store — متجر أنظمة إدارة الأعمال والهاردوير | م / السيد علام</title>
+    <meta name="description" content="FOX Systems لتطوير أنظمة إدارة الأعمال بـ 3 مستويات (Basic / Pro / VIP): كاشير ومحلات، كافيهات ومطاعم، بلايستيشن، موبايلات وصيانة، وعيادات أسنان + هاردوير.">
     <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,9 @@
     <canvas id="circuit-bg"></canvas>
 
     <div class="page-wrap">
+        <!-- Live Editable Promo Ribbon -->
+        <div id="promo-ribbon" class="promo-ribbon"></div>
+
         <!-- Floating Glass Neon Navbar -->
         <header class="navbar">
             <a href="#" class="nav-brand">
@@ -34,30 +37,32 @@
             </a>
 
             <nav class="nav-links">
-                <a href="#systems">الأنظمة الجاهزة</a>
-                <a href="#why-fox">ليه FOX؟</a>
+                <a href="#tiers-overview">الباقات (3 مستويات)</a>
+                <a href="#systems">الأنظمة</a>
+                <a href="#hardware">الهاردوير</a>
+                <a href="#specs">مواصفات التشغيل</a>
                 <a href="#reviews">آراء العملاء</a>
-                <a href="#upcoming">قريباً</a>
-                <a href="#contact">تواصل معنا</a>
+                <a href="./live.html" style="color:#fbbf24;">📱 موبايل الأدمن</a>
             </nav>
 
             <div class="nav-right-actions">
-                <a href="https://wa.me/201558565832" target="_blank" class="btn-neon btn-wa float-anim nav-desktop-cta" style="padding:8px 16px; min-height:40px; font-size:13.5px;">
-                    <svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
-                    اطلب نسختك الآن
-                </a>
+                <button id="btn-auth-nav" class="btn-neon btn-cyan" style="padding:7px 14px; min-height:38px; font-size:13px;" onclick="openAuthModal()">🔐 دخول بجوجل</button>
+                <button id="btn-cart-nav" class="btn-neon btn-orange" style="padding:7px 14px; min-height:38px; font-size:13px;" onclick="openCartModal()">🛒 السلة (<span id="cart-count">0</span>)</button>
+                <a id="btn-admin-nav" href="./admin.html" class="btn-neon btn-fb hidden" style="padding:7px 12px; min-height:38px; font-size:12.5px;">⚙️ الأدمن</a>
                 <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="القائمة">☰</button>
             </div>
         </header>
 
         <!-- Mobile Drawer -->
         <div id="mobile-drawer" class="mobile-drawer">
-            <a href="#systems">⚡ الأنظمة الجاهزة</a>
-            <a href="#why-fox">🛡️ ليه FOX Systems؟</a>
-            <a href="#reviews">⭐ آراء وتقييمات العملاء</a>
-            <a href="#upcoming">🚀 الأنظمة القادمة</a>
-            <a href="#contact">📞 تواصل معنا</a>
-            <a href="https://wa.me/201558565832" target="_blank" style="background:linear-gradient(135deg,#25d366,#0ea854); border:none; justify-content:center;">تواصل واتساب مباشر (01558565832)</a>
+            <a href="#tiers-overview">👑 الباقات (Basic / Pro / VIP)</a>
+            <a href="#systems">⚡ الأنظمة والأسعار</a>
+            <a href="#hardware">🖨️ قسم الهاردوير والطابعات</a>
+            <a href="#specs">💻 المواصفات الأدنى للأجهزة</a>
+            <a href="#reviews">⭐ آراء العملاء</a>
+            <a href="./live.html">📱 لوحة موبايل الأدمن (VIP)</a>
+            <a href="./admin.html">⚙️ لوحة تحكم الأدمن</a>
+            <button class="btn-neon btn-cyan" style="width:100%; justify-content:center;" onclick="openAuthModal()">🔐 تسجيل الدخول بجوجل</button>
         </div>
 
         <!-- Hero Section -->
@@ -65,90 +70,85 @@
             <div class="container">
                 <div class="hero-pill">
                     <svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-                    تكنولوجيا مصرية بمعايير عالمية • شغالة أوفلاين 100%
+                    تكنولوجيا مصرية بمعايير عالمية • أوفلاين + سحابي + موبايل
                 </div>
-                <h1>أنظمة <span class="brand-en">FOX Systems</span> الذكية<br>لإدارة مشروعك بأعلى دقة وأمان</h1>
+                <h1>متجر <span class="brand-en">FOX Systems</span> الذكي<br>3 مستويات احترافية تناسب حجم مشروعك</h1>
                 <p class="lead">
-                    برامج سطح مكتب احترافية فائقة السرعة لإدارة المحلات، الكافيهات والمطاعم، البلايستيشن والسايبر، ومحلات الموبايل والصيانة — بدون إنترنت وبدون اشتراكات إجبارية، مع <strong>تجربة مجانية 24 ساعة كاملة</strong>!
+                    أنظمة إدارة أعمال فائقة السرعة (سوبر ماركت، كافيهات ومطاعم، بلايستيشن، موبايلات وصيانة، وعيادات أسنان) بـ <strong>3 باقات (Basic / Pro / VIP)</strong> — النت فصل؟ شغال أوفلاين 100%! عايز تتابع من موبايلك؟ باقة VIP معاك في أي مكان!
                 </p>
                 <div class="hero-actions">
                     <a href="#systems" class="btn-neon btn-orange float-anim" style="font-size:16px; padding:14px 28px;">
-                        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        تصفح الأنظمة وحمّل نسختك المجانية
+                        🛒 تصفح الباقات والأسعار واطلب الآن
                     </a>
-                    <a href="https://wa.me/201558565832" target="_blank" class="btn-neon btn-wa" style="font-size:16px; padding:14px 26px;">
-                        <svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
-                        استشارة مجانية عبر واتساب
+                    <a href="#tiers-overview" class="btn-neon btn-cyan" style="font-size:16px; padding:14px 24px;">
+                        👑 قارن بين Basic و Pro و VIP
                     </a>
                 </div>
 
                 <div class="stats-bar">
-                    <div class="stat-card"><div class="stat-num" id="stat-systems-count">+4</div><div class="stat-lbl">أنظمة متخصصة جاهزة</div></div>
-                    <div class="stat-card"><div class="stat-num">100%</div><div class="stat-lbl">تشغيل أوفلاين بدون نت</div></div>
+                    <div class="stat-card"><div class="stat-num" id="stat-systems-count">+5</div><div class="stat-lbl">أنظمة متخصصة جاهزة</div></div>
+                    <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">مستويات (Basic/Pro/VIP)</div></div>
                     <div class="stat-card"><div class="stat-num">24H</div><div class="stat-lbl">تجربة مجانية كاملة</div></div>
                     <div class="stat-card"><div class="stat-num">4.9★</div><div class="stat-lbl">تقييم العملاء في مصر</div></div>
                 </div>
             </div>
         </section>
 
-        <!-- Live Systems Catalog -->
+        <!-- 3-Tier Comparison Banner -->
+        <section id="tiers-overview" class="sec">
+            <div class="container">
+                <div class="sec-head">
+                    <h2>اختر مستوى باقتك في <span>FOX Systems</span></h2>
+                    <p>كل سيستم متاح منه 3 مستويات: ابدأ بالـ Basic الأوفلاين أو انطلق بالـ Pro والـ VIP السحابي مع موبايل الأدمن</p>
+                </div>
+                <div id="tiers-cards-grid" class="tiers-overview-grid"></div>
+            </div>
+        </section>
+
+        <!-- Live Systems Store Catalog -->
         <section id="systems" class="sec">
             <div class="container">
                 <div class="sec-head">
-                    <h2>أنظمة <span>FOX Systems</span> الجاهزة للتحميل</h2>
-                    <p>اختار السيستم المناسب لنشاطك، حمّله وجرّبه مجاناً 24 ساعة على جهازك قبل ما تدفع جنيه</p>
+                    <h2>أنظمة <span>FOX Systems</span> — اختر باقتك واشتري أو جرّب مجاناً</h2>
+                    <p>غيّر المستوى من الأزرار تحت عشان تشوف سعر ومميزات كل سيستم في Basic أو Pro أو VIP فوراً</p>
+                </div>
+
+                <div class="tier-switcher-bar" id="global-tier-bar">
+                    <button class="tier-tab active" data-tier="basic">🥉 Basic — الأساسية</button>
+                    <button class="tier-tab" data-tier="pro">⚡ Pro — الاحترافية (الأكثر طلباً)</button>
+                    <button class="tier-tab" data-tier="vip">👑 VIP — الشاملة + موبايل الأدمن</button>
                 </div>
 
                 <div class="filter-pills">
                     <button class="filter-btn active" data-cat="all">كل الأنظمة</button>
                     <button class="filter-btn" data-cat="retail">التجارة والمحلات</button>
                     <button class="filter-btn" data-cat="hospitality">المطاعم والترفيه</button>
-                    <button class="filter-btn" data-cat="services">الصيانة والخدمات</button>
+                    <button class="filter-btn" data-cat="services">الصيانة والعيادات</button>
                 </div>
 
                 <div id="systems-grid" class="systems-grid"></div>
             </div>
         </section>
 
-        <!-- Why FOX Systems (Crisp Vector Tech Icons) -->
-        <section id="why-fox" class="sec">
+        <!-- Hardware Store Section (Expandable from Admin Panel) -->
+        <section id="hardware" class="sec">
             <div class="container">
                 <div class="sec-head">
-                    <h2>ليه أصحاب المشاريع بيختاروا <span>FOX Systems</span>؟</h2>
-                    <p>هندسة برمجية وتقنيات عالية مصممة لتحمل ضغط الشغل اليومي بدون تهنيج أو فقد بيانات</p>
+                    <h2>قسم الهاردوير ومستلزمات الكاشير <span>FOX Hardware</span></h2>
+                    <p>طابعات فواتير حرارية، طابعات باركود، مسدسات سكانر، وأدراج كاشير — متوافقة 100% ومختبرة مع أنظمتنا</p>
                 </div>
-                <div class="tech-grid">
-                    <div class="tech-card">
-                        <div class="tech-ico-box"><svg class="svg-ico-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
-                        <h3>سرعة صاروخية أوفلاين 100%</h3>
-                        <p>بيشتغل بدون إنترنت نهائياً على محرك SQLite فائق السرعة مع استهلاك رامات منخفض جداً.</p>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tech-ico-box"><svg class="svg-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-                        <h3>رقابة صارمة ضد التلاعب</h3>
-                        <p>سجل Audit Log كامل لكل فاتورة وخصم وإلغاء باسم الكاشير والوقت، وحذف للمدير فقط.</p>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tech-ico-box"><svg class="svg-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
-                        <h3>نسخ احتياطي يومي تلقائي</h3>
-                        <p>بياناتك محفوظة في مسار مستقل تماماً مع Backup يومي تلقائي عشان متخسرش حرف واحد.</p>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tech-ico-box"><svg class="svg-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
-                        <h3>دعم كامل لكل الطابعات</h3>
-                        <p>متوافق مع طابعات الكاشير الحرارية Xprinter 58mm و 80mm وورق A4 وسكنر الباركود.</p>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tech-ico-box"><svg class="svg-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
-                        <h3>تحديثات ذكية وآمنة</h3>
-                        <p>تحديثات مستمرة بتنزل للعميل بضغطة زر مع الحفاظ 100% على كل الفواتير والمخزن والتفعيل.</p>
-                    </div>
-                    <div class="tech-card">
-                        <div class="tech-ico-box"><svg class="svg-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-                        <h3>دعم فني مباشر مع المطور</h3>
-                        <p>تواصل فوري ومباشر مع م / السيد علام للتفعيل والتدريب والدعم الفني في أي وقت.</p>
-                    </div>
+                <div id="hardware-grid" class="systems-grid"></div>
+            </div>
+        </section>
+
+        <!-- Minimum System Requirements Section -->
+        <section id="specs" class="sec">
+            <div class="container">
+                <div class="sec-head">
+                    <h2>المواصفات الأدنى للأجهزة <span>System Requirements</span></h2>
+                    <p>أنظمة FOX خفيفة جداً ومهندسة تشتغل بسرعة صاروخية حتى على الأجهزة الاقتصادية والقديمة بدون أي تهنيج</p>
                 </div>
+                <div id="specs-grid" class="specs-grid"></div>
             </div>
         </section>
 
@@ -157,7 +157,7 @@
             <div class="container">
                 <div class="sec-head">
                     <h2>آراء وتقييمات <span>عملاء FOX Systems</span></h2>
-                    <p>ثقة أصحاب المشاريع والمحلات هي أكبر شهادة لجودة وسرعة أنظمتنا</p>
+                    <p>ثقة أصحاب المشاريع والعيادات هي أكبر شهادة لجودة وسرعة أنظمتنا</p>
                     <div class="rating-summary-pill">
                         <span>★★★★★</span>
                         <span>تقييم عام 4.9 من 5 — بناءً على تجارب عملاء حقيقيين في مصر</span>
@@ -194,9 +194,62 @@
                         صفحة فيسبوك FOX Systems
                     </a>
                 </div>
-                <div style="font-size:12.5px; color:#64748b;">© 2026 FOX Systems — جميع الحقوق محفوظة | تطوير م / السيد علام</div>
+                <div style="font-size:12.5px; color:#64748b;">© 2026 FOX Systems — جميع الحقوق محفوظة | تطوير م / السيد علام • <a href="./admin.html" style="color:#64748b; text-decoration:none;">لوحة الإدارة</a></div>
             </div>
         </footer>
+    </div>
+
+    <!-- AUTH MODAL (Google Sign-In + Email) -->
+    <div id="modal-auth" class="store-modal-backdrop hidden">
+        <div class="store-modal-box">
+            <div class="store-modal-head"><h3>🔐 حسابك في FOX Systems</h3><button class="store-modal-close" onclick="closeStoreModal('modal-auth')">&times;</button></div>
+            <div id="auth-signed-in-box" class="hidden" style="text-align:center; padding:10px 0;">
+                <div style="font-size:16px; font-weight:800; color:#00e5ff;" id="auth-user-name"></div>
+                <div style="font-size:13px; color:#94a3b8; margin:4px 0 16px;" id="auth-user-email"></div>
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <a id="auth-admin-link" href="./admin.html" class="btn-neon btn-orange hidden">⚙️ فتح لوحة تحكم الأدمن</a>
+                    <button class="btn-neon btn-fb" onclick="doSignOut()">🚪 تسجيل الخروج</button>
+                </div>
+            </div>
+            <div id="auth-form-box">
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:14px;">سجّل بحساب جوجل في ثانية واحدة لتحميل التجربة المجانية ومتابعة طلباتك وكوبونات الخصم.</p>
+                <button class="btn-neon btn-google" style="width:100%; justify-content:center; margin-bottom:14px;" onclick="signInWithGoogle()">
+                    <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/></svg>
+                    المتابعة بحساب Google
+                </button>
+                <div style="text-align:center; color:#64748b; font-size:12px; margin-bottom:12px;">— أو بالإيميل —</div>
+                <input id="auth-name" class="store-input" placeholder="الاسم الكامل (عند التسجيل الجديد)" style="margin-bottom:8px;">
+                <input id="auth-email" type="email" class="store-input" placeholder="البريد الإلكتروني (example@gmail.com)" style="margin-bottom:8px;">
+                <input id="auth-pass" type="password" class="store-input" placeholder="كلمة المرور (6 أحرف على الأقل)" style="margin-bottom:12px;">
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-neon btn-cyan" style="flex:1; justify-content:center;" onclick="signInWithEmail(false)">تسجيل دخول</button>
+                    <button class="btn-neon btn-orange" style="flex:1; justify-content:center;" onclick="signInWithEmail(true)">حساب جديد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART & CHECKOUT MODAL WITH COUPONS -->
+    <div id="modal-cart" class="store-modal-backdrop hidden">
+        <div class="store-modal-box" style="max-width:540px;">
+            <div class="store-modal-head"><h3>🛒 سلة المشتريات وإتمام الطلب</h3><button class="store-modal-close" onclick="closeStoreModal('modal-cart')">&times;</button></div>
+            <div id="cart-items-list" style="max-height:220px; overflow-y:auto; margin-bottom:12px;"></div>
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+                <input id="coupon-input" class="store-input" placeholder="عندك كوبون خصم؟ (مثال: FOX20)" style="text-transform:uppercase;">
+                <button class="btn-neon btn-cyan" onclick="applyCoupon()">تطبيق</button>
+            </div>
+            <div id="cart-totals" style="background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.28); border-radius:12px; padding:12px; margin-bottom:12px; font-size:14px;"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+                <input id="ord-name" class="store-input" placeholder="اسمك / اسم النشاط *">
+                <input id="ord-phone" class="store-input" placeholder="رقم الواتساب *">
+            </div>
+            <select id="ord-pay" class="store-input" style="margin-bottom:12px;">
+                <option value="إنستاباي / فودافون كاش (01558565832)">📱 إنستاباي / فودافون كاش (01558565832)</option>
+                <option value="تفعيل فوري أونلاين مع م/ السيد علام">⚡ تفعيل فوري أونلاين مع م/ السيد علام</option>
+                <option value="دفع عند الاستلام / التركيب">💵 دفع عند الاستلام / التركيب</option>
+            </select>
+            <button class="btn-neon btn-wa" style="width:100%; justify-content:center; font-size:15px;" onclick="submitOrder()">✅ تأكيد الطلب وإرساله لـ م/ السيد علام عبر واتساب</button>
+        </div>
     </div>
 
     <!-- Floating Official WhatsApp & Facebook Dock -->
@@ -209,6 +262,11 @@
         </a>
     </div>
 
+    <!-- Firebase Compat SDKs (Free Spark Plan) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="./firebase-config.js"></script>
     <script src="./systems-data.js"></script>
     <script src="./app.js"></script>
 </body>
