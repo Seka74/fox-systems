@@ -132,3 +132,18 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); over
     .search-wrap { order: 3; max-width: 100%; width: 100%; }
     .prod-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ===== NEON ELECTRIC CIRCUIT CANVAS, FLOATING BUTTONS & TIER FEATURE HIGHLIGHTS ===== */
+#circuit-bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.float-anim { animation: floatBtn 3.2s ease-in-out infinite; }
+@keyframes floatBtn { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-5px); } }
+.tier-extra-li { color: #38bdf8 !important; font-weight: 800; }
+.tier-vip-li { color: #fbbf24 !important; font-weight: 800; }
+.prod-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--cyan), var(--purple));
+}
+.hero-badge { box-shadow: 0 0 22px rgba(0,229,255,0.28); }
+.dock a { transition: transform 0.2s, box-shadow 0.2s; }
+.dock a:hover { transform: scale(1.12); box-shadow: 0 0 24px rgba(0,229,255,0.55); }
