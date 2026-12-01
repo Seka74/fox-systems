@@ -280,27 +280,37 @@
         renderStore();
     }));
 
-    // Electric Circuit Neon Background Animation
+    // Electric Circuit Neon Background Animation (Mobile-optimized 24fps/16 nodes -> silky 60fps scroll!)
     const cvs = document.getElementById('circuit-bg');
     if (cvs) {
         const ctx = cvs.getContext('2d');
+        const isMob = window.innerWidth <= 780;
         const resize = () => { cvs.width = window.innerWidth; cvs.height = window.innerHeight; };
         resize(); window.addEventListener('resize', resize);
-        const nodes = Array.from({ length: 40 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45 }));
-        (function tick() {
+        const count = isMob ? 16 : 36;
+        const maxDist = isMob ? 105 : 135;
+        const nodes = Array.from({ length: count }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4 }));
+        let lastFrame = 0;
+        const frameMs = isMob ? 45 : 16;
+        (function tick(ts) {
+            requestAnimationFrame(tick);
+            if (document.hidden || (ts - lastFrame) < frameMs) return;
+            lastFrame = ts;
             ctx.clearRect(0, 0, cvs.width, cvs.height);
+            ctx.fillStyle = 'rgba(0,229,255,0.5)';
             for (const n of nodes) {
                 n.x += n.vx; n.y += n.vy;
                 if (n.x < 0 || n.x > cvs.width) n.vx *= -1;
                 if (n.y < 0 || n.y > cvs.height) n.vy *= -1;
-                ctx.fillStyle = 'rgba(0,229,255,0.5)'; ctx.beginPath(); ctx.arc(n.x, n.y, 1.9, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2); ctx.fill();
             }
             for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-                const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
-                if (d < 135) { ctx.strokeStyle = `rgba(0,229,255,${0.14 * (1 - d / 135)})`; ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke(); }
+                const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+                if (Math.abs(dx) > maxDist || Math.abs(dy) > maxDist) continue;
+                const d = Math.hypot(dx, dy);
+                if (d < maxDist) { ctx.strokeStyle = `rgba(0,229,255,${0.14 * (1 - d / maxDist)})`; ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke(); }
             }
-            requestAnimationFrame(tick);
-        })();
+        })(0);
     }
 
     initFirebase();
