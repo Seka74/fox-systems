@@ -12,6 +12,14 @@
 
     const num = (n) => Number(n || 0).toLocaleString('en-US');
 
+    const DEFAULT_SYS_MEDIA = {
+        'fox-pos':    { imageUrl: './assets/cards/fox-pos.jpg',    demoVideo: './assets/demos/fox-pos.mp4' },
+        'fox-cafe':   { imageUrl: './assets/cards/fox-cafe.jpg',   demoVideo: './assets/demos/fox-cafe.mp4' },
+        'fox-cyber':  { imageUrl: './assets/cards/fox-cyber.jpg',  demoVideo: './assets/demos/fox-cyber.mp4' },
+        'fox-mobile': { imageUrl: './assets/cards/fox-mobile.jpg', demoVideo: './assets/demos/fox-mobile.mp4' },
+        'fox-dental': { imageUrl: './assets/cards/fox-dental.jpg', demoVideo: './assets/demos/fox-dental.mp4' },
+    };
+
     const SYSTEM_TIER_COPY = {
         'fox-pos': {
             basic: ['كاشير باركود فائق السرعة + فاتورة 80mm و A4', 'مخزن كامل + جرد بالكميات والقيمة + استيراد Excel', 'مشتريات وموردين + آجل عملاء + مرتجعات', 'أوفلاين 100% على جهاز واحد + سجل رقابة محمي'],
@@ -119,7 +127,15 @@
             const customList = SYSTEM_TIER_COPY[s.id]?.[t] || s.features || [];
             const liCls = t === 'vip' ? 'tier-vip-li' : t === 'pro' ? 'tier-extra-li' : '';
             const featHtml = customList.map((f, idx) => `<li class="${idx > 0 ? liCls : ''}">${f}</li>`).join('');
-            const imgHtml = s.imageUrl ? `<img src="${s.imageUrl}" alt="${s.title}" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;border:1px solid rgba(0,229,255,0.25);">` : '';
+            const defMedia = DEFAULT_SYS_MEDIA[s.id] || {};
+            const coverSrc = s.imageUrl || defMedia.imageUrl || '';
+            const demoSrc = s.demoVideo || defMedia.demoVideo || '';
+            const imgHtml = coverSrc ? `
+                <div class="card-cover-wrap" ${demoSrc ? `onclick="openDemoVideo('${s.id}')"` : ''}>
+                    <img src="${coverSrc}" alt="${s.title}" loading="lazy" class="card-cover-img">
+                    <div class="card-cover-gloss"></div>
+                    ${demoSrc ? `<span class="card-play-pill">▶ شاهد الديمو (60 ثانية)</span>` : ''}
+                </div>` : '';
             return `
             <article class="prod-card">
                 ${discPct > 0 ? `<span class="disc-tag">-${discPct}%</span>` : ''}
@@ -141,7 +157,8 @@
                     <button class="btn-main btn-orange" style="padding:9px 10px;font-size:13px;" onclick="addCart('${s.id}','system','${t}')">🛒 أضف للسلة</button>
                     <button class="btn-main btn-cyan" style="padding:9px 10px;font-size:13px;" onclick="downloadTrial('${s.id}','${s.title}','${s.downloadPage}')">⬇️ تجربة 24h</button>
                 </div>
-                <button class="btn-main btn-ghost" style="width:100%;margin-top:8px;padding:7px;font-size:12.5px;" onclick="openDetail('${s.id}')">🔍 مقارنة الباقات الثلاثة بالتفصيل</button>
+                ${demoSrc ? `<button class="btn-main btn-demo-vid" style="width:100%;margin-top:8px;padding:8px 10px;font-size:13px;" onclick="openDemoVideo('${s.id}')">🎬 مشاهدة فيديو الديمو من قلب السيستم</button>` : ''}
+                <button class="btn-main btn-ghost" style="width:100%;margin-top:7px;padding:7px;font-size:12.5px;" onclick="openDetail('${s.id}')">🔍 مقارنة الباقات الثلاثة بالتفصيل</button>
             </article>`;
         }).join('') || '<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:30px;">لا توجد نتائج مطابقة للبحث</div>';
 
@@ -174,6 +191,32 @@
     };
 
     window.setCardTier = (id, t) => { cardTiers[id] = t; renderStore(); };
+
+    window.openDemoVideo = (id) => {
+        const s = (catalog.liveSystems || []).find(x => x.id === id); if (!s) return;
+        const defMedia = DEFAULT_SYS_MEDIA[s.id] || {};
+        const src = s.demoVideo || defMedia.demoVideo;
+        const poster = s.imageUrl || defMedia.imageUrl || '';
+        if (!src) return;
+        const t = cardTiers[s.id] || 'pro';
+        document.getElementById('demo-vid-title').textContent = `${s.title} — الديمو الرسمي`;
+        const vid = document.getElementById('demo-vid-player');
+        vid.poster = poster;
+        vid.src = src;
+        vid.load();
+        vid.play().catch(() => {});
+        document.getElementById('demo-vid-actions').innerHTML = `
+            <button class="btn-main btn-orange" style="flex:1; min-width:170px;" onclick="closeDemoVideo(); addCart('${s.id}','system','${t}')">🛒 اطلب ${s.title} الآن</button>
+            <button class="btn-main btn-cyan" style="flex:1; min-width:170px;" onclick="closeDemoVideo(); downloadTrial('${s.id}','${s.title}','${s.downloadPage}')">⬇️ تحميل تجربة 24 ساعة</button>
+        `;
+        document.getElementById('demo-video-modal').classList.remove('hidden');
+    };
+
+    window.closeDemoVideo = () => {
+        const vid = document.getElementById('demo-vid-player');
+        if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+        document.getElementById('demo-video-modal')?.classList.add('hidden');
+    };
     window.openDetail = (id) => {
         const s = (catalog.liveSystems || []).find(x => x.id === id); if (!s) return;
         document.getElementById('detail-body').innerHTML = `
