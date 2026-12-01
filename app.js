@@ -12,23 +12,32 @@
 
     const num = (n) => Number(n || 0).toLocaleString('en-US');
 
-    const TIER_EXTRAS = {
-        basic: [
-            { text: 'تشغيل أوفلاين 100% على جهاز واحد مدى الحياة', cls: '' },
-            { text: 'نسخ احتياطي يومي تلقائي على الجهاز + سجل رقابة محمي', cls: '' },
-        ],
-        pro: [
-            { text: '⚡ ربط أكتر من جهاز/موبايل على الواي فاي الداخلي (LAN Multi-PC)', cls: 'tier-extra-li' },
-            { text: '☁️ نسخ احتياطي تلقائي على Google Drive أو بارتشن D: + استعادة فورية', cls: 'tier-extra-li' },
-            { text: '📲 بوت تليجرام: تنبيهات فورية ضد الحذف والتلاعب + نسخة يومية', cls: 'tier-extra-li' },
-            { text: '⏰ جدولة فتح وتبديل الورديات تلقائياً بالمواعيد (Auto-Shifts)', cls: 'tier-extra-li' },
-        ],
-        vip: [
-            { text: '⚡ كل مزايا باقة PRO بالكامل (LAN + Google Drive + تليجرام + ورديات تلقائية)', cls: 'tier-extra-li' },
-            { text: '👑 بوابة FOX Live المستقلة: متابعة لايف كل 5 ثواني من موبايلك في أي مكان', cls: 'tier-vip-li' },
-            { text: '🧾 فتح تفاصيل كل فاتورة وأكشن (الأصناف، الخصم، العميل، الكاشير) من الموبايل', cls: 'tier-vip-li' },
-            { text: '🎨 تأسيس أولي وتصميم خاص للفاتورة/الروشتة + أولوية دعم فني VIP', cls: 'tier-vip-li' },
-        ],
+    const SYSTEM_TIER_COPY = {
+        'fox-pos': {
+            basic: ['كاشير باركود فائق السرعة + فاتورة 80mm و A4', 'مخزن كامل + جرد بالكميات والقيمة + استيراد Excel', 'مشتريات وموردين + آجل عملاء + مرتجعات', 'أوفلاين 100% على جهاز واحد + سجل رقابة محمي'],
+            pro: ['⚡ ربط كاشيرين + جهاز المخزن على الواي فاي الداخلي (LAN)', '☁️ نسخ احتياطي تلقائي لمخزنك وفواتيرك على Google Drive و D:', '📲 إشعار تليجرام فوري لو كاشير حذف فاتورة أو عدّل سعر', '⏰ جدولة فتح وتبديل ورديات الكاشير تلقائياً بالمواعيد'],
+            vip: ['⚡ كل مزايا باقة PRO (شبكة LAN + Drive + تليجرام + ورديات تلقائية)', '👑 متابعة مبيعات السوبر ماركت لحظة بلحظة من موبايلك كل 5 ثواني', '🧾 افتح أي فاتورة بيع أو مشتريات من موبايلك وشوف الأصناف والخصم والربح', '🏦 متابعة الخزنة والورديات وتقارير الشهر من أي مكان + تأسيس وتصميم فاتورة خاص'],
+        },
+        'fox-cafe': {
+            basic: ['خريطة ترابيزات وصالة + نقل ودمج وتقسيم الحساب', 'شاشة مطبخ وبار حية (KDS) + بون مطبخ وبون عميل', 'مخزن خامات وريسبي (خصم بالجرام أوتوماتيك) + دليفري وطيارين', 'أوفلاين 100% على جهاز واحد + سجل رقابة محمي'],
+            pro: ['⚡ ربط تابلت الكابتن في الصالة + شاشة المطبخ KDS على الواي فاي (LAN)', '☁️ نسخ احتياطي تلقائي لمنيو وخامات الكافيه على Google Drive و D:', '📲 تنبيه تليجرام فوري عند إلغاء أي أوردرات أو هالك خامات', '⏰ تبديل ورديات الصباح والمساء تلقائياً بالمواعيد'],
+            vip: ['⚡ كل مزايا باقة PRO بالكامل (تابلت الصالة + KDS + Drive + تليجرام)', '👑 متابعة مبيعات الصالة والدليفري والمطبخ لايف من موبايلك كل 5 ثواني', '🧾 افتح أي أوردر من موبايلك وشوف المشروبات والأصناف والخصومات', '🏦 متابعة عهدة الطيارين والخزنة وأرباح الشهر لحظياً من أي مكان'],
+        },
+        'fox-cyber': {
+            basic: ['عداد وقت وسعر حي بالدقيقة + تحويل سنجل ⇄ مالتي في نص الجلسة', 'صفّارة آخر 5 ثواني + إنذار أحمر مستمر عند انتهاء الوقت', 'بوفيه ومشروبات مدمج على الغرفة + محافظ VIP وبطولات', 'أوفلاين 100% على جهاز واحد + سجل رقابة محمي'],
+            pro: ['⚡ ربط جهاز الكاشير بجهاز البوفيه على الشبكة الداخلية (LAN)', '☁️ حفظ تلقائي لحسابات محافظ الـ VIP والجلسات على Google Drive و D:', '📲 تنبيه تليجرام فوري لو موظف ألغى جلسة أو عدّل وقت غرفة', '⏰ فتح وتقفيل ورديات السايبر تلقائياً بالمواعيد'],
+            vip: ['⚡ كل مزايا باقة PRO بالكامل (LAN + Drive + تليجرام + ورديات تلقائية)', '👑 متابعة إيرادات الغرف والبوفيه لايف من موبايلك كل 5 ثواني', '🧾 تفاصيل كل جلسة وبوفيه وخصم واسم الكاشير مباشرة على موبايلك', '🏦 مراقبة الخزنة والورديات وسجل الرقابة حتى لو مش في المكان'],
+        },
+        'fox-mobile': {
+            basic: ['مركز صيانة كامل: تذاكر إصلاح + ضمان + إشعار واتساب للعميل', 'كاشير موحّد يبيع أجهزة IMEI وإكسسوارات في فاتورة واحدة', 'مخزن المستعمل بالـ IMEI والرقم القومي للبائع + عمولات الفنيين', 'أوفلاين 100% على جهاز واحد + جرد بالقيمة وسجل رقابة محمي'],
+            pro: ['⚡ ربط جهاز فني الصيانة بجهاز الاستقبال والكاشير على LAN', '☁️ نسخ احتياطي تلقائي لأرقام IMEI وتذاكر الصيانة على Google Drive', '📲 إشعار تليجرام فوري عند حذف فاتورة أو تعديل تكلفة صيانة', '⏰ جدولة ورديات المحل تلقائياً بالمواعيد'],
+            vip: ['⚡ كل مزايا باقة PRO بالكامل (LAN + Drive + تليجرام + ورديات تلقائية)', '👑 متابعة مبيعات الأجهزة وتذاكر الصيانة لايف من موبايلك كل 5 ثواني', '🧾 افتح أي فاتورة موبايل أو صيانة من موبايلك وشوف تفاصيلها والربح', '🏦 متابعة الخزنة والمشتريات وعمولات الفنيين لحظياً من أي مكان'],
+        },
+        'fox-dental': {
+            basic: ['خريطة أسنان تفاعلية 32 سنة FDI بالألوان + تنبيهات طبية حمراء', 'خطط علاج وأقساط + معمل تركيبات (زيركون / Shade) + روشتة A5/A4', 'أرشيف أشعة بانوراما وصور قبل/بعد أوفلاين + مواعيد وتذكير واتساب', 'أوفلاين 100% على جهاز واحد + عمولات أطباء وجرد خامات'],
+            pro: ['⚡ ربط جهاز السكرتارية بالخارج بجهاز الدكتور داخل غرفة الكشف (LAN)', '☁️ نسخ احتياطي تلقائي لملفات المرضى والأشعة على Google Drive و D:', '📲 تنبيه تليجرام فوري عند تعديل دفعة مريض أو حذف روشتة', '⏰ فتح وتقفيل ورديات العيادة تلقائياً حسب مواعيد الشيفتات'],
+            vip: ['⚡ كل مزايا باقة PRO بالكامل (ربط السكرتارية بالدكتور + Drive + تليجرام)', '👑 متابعة تحصيلات العيادة وأقساط المرضى لايف من موبايلك كل 5 ثواني', '🧾 تفاصيل كل دفعة مريض ومصروف وأمر معمل على موبايلك فوراً', '🎨 تصميم خاص لروشتة العيادة + متابعة الخزنة والتقارير الشهرية من أي مكان'],
+        },
     };
 
     function initFirebase() {
@@ -107,11 +116,14 @@
             const price = Number(s.prices?.[t] || 3000);
             const oldP = Number(s.oldPrices?.[t] || 0);
             const discPct = oldP > price ? Math.round(((oldP - price) / oldP) * 100) : 0;
-            const baseFeats = (s.features || []).slice(0, t === 'basic' ? 4 : 2).map(f => `<li>${f}</li>`).join('');
-            const tierFeats = (TIER_EXTRAS[t] || []).map(x => `<li class="${x.cls}">${x.text}</li>`).join('');
+            const customList = SYSTEM_TIER_COPY[s.id]?.[t] || s.features || [];
+            const liCls = t === 'vip' ? 'tier-vip-li' : t === 'pro' ? 'tier-extra-li' : '';
+            const featHtml = customList.map((f, idx) => `<li class="${idx > 0 ? liCls : ''}">${f}</li>`).join('');
+            const imgHtml = s.imageUrl ? `<img src="${s.imageUrl}" alt="${s.title}" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;border:1px solid rgba(0,229,255,0.25);">` : '';
             return `
             <article class="prod-card">
                 ${discPct > 0 ? `<span class="disc-tag">-${discPct}%</span>` : ''}
+                ${imgHtml}
                 <div class="prod-cat">⚡ ${s.badge}</div>
                 <h3>${s.title}</h3>
                 <div class="prod-sub">${s.subtitle}</div>
@@ -124,7 +136,7 @@
                     <span class="p-now">${num(price)} ج.م</span>
                     ${oldP > price ? `<span class="p-old">بدل ${num(oldP)} ج.م</span>` : ''}
                 </div>
-                <ul class="feat-list">${baseFeats}${tierFeats}</ul>
+                <ul class="feat-list">${featHtml}</ul>
                 <div class="card-btns">
                     <button class="btn-main btn-orange" style="padding:9px 10px;font-size:13px;" onclick="addCart('${s.id}','system','${t}')">🛒 أضف للسلة</button>
                     <button class="btn-main btn-cyan" style="padding:9px 10px;font-size:13px;" onclick="downloadTrial('${s.id}','${s.title}','${s.downloadPage}')">⬇️ تجربة 24h</button>
@@ -136,8 +148,7 @@
         const tm = catalog.tiersMeta || {};
         document.getElementById('tiers-grid').innerHTML = ['basic', 'pro', 'vip'].map(k => {
             const x = tm[k]; if (!x) return '';
-            const extraList = (TIER_EXTRAS[k] || []).map(i => `<li class="${i.cls}">${i.text}</li>`).join('');
-            return `<div class="rev-card" style="border-color:${x.color};"><h3 style="color:${x.color};font-family:var(--display);margin-bottom:6px;">${x.name}</h3><p style="font-size:13px;color:#cbd5e1;margin-bottom:10px;">${x.tagline}</p><ul class="feat-list">${extraList}</ul></div>`;
+            return `<div class="rev-card" style="border-color:${x.color};"><h3 style="color:${x.color};font-family:var(--display);margin-bottom:6px;">${x.name}</h3><p style="font-size:13px;color:#cbd5e1;margin-bottom:10px;">${x.tagline}</p><ul class="feat-list">${(x.perks||[]).map(p=>`<li>${p}</li>`).join('')}</ul></div>`;
         }).join('');
 
         const hwSec = document.getElementById('hardware');
@@ -147,6 +158,7 @@
             const hwList = (catalog.hardwareItems || []).filter(h => h.available !== false && (!q || `${h.name} ${h.category} ${h.specs}`.toLowerCase().includes(q)));
             document.getElementById('hardware-grid').innerHTML = hwList.map(h => `
                 <article class="prod-card">
+                    ${h.imageUrl ? `<img src="${h.imageUrl}" alt="${h.name}" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;border:1px solid rgba(255,107,43,0.3);">` : ''}
                     <div class="prod-cat">🖨️ ${h.category}</div>
                     <h3>${h.name}</h3>
                     <div class="prod-sub">${h.specs || ''}</div>
@@ -174,7 +186,7 @@
                         <div style="font-weight:900;color:${t==='vip'?'#fbbf24':t==='pro'?'#00e5ff':'#cbd5e1'};text-align:center;">${t.toUpperCase()}</div>
                         <div style="font-family:var(--mono);font-size:18px;color:var(--green);text-align:center;margin:6px 0;">${num(p)} ج.م</div>
                         ${op>p?`<div style="font-size:11.5px;color:#64748b;text-decoration:line-through;text-align:center;margin-bottom:6px;">بدل ${num(op)} ج.م</div>`:''}
-                        <ul class="feat-list" style="font-size:11.5px;">${(TIER_EXTRAS[t]||[]).map(x=>`<li class="${x.cls}">${x.text}</li>`).join('')}</ul>
+                        <ul class="feat-list" style="font-size:11.5px;">${(SYSTEM_TIER_COPY[s.id]?.[t] || s.features || []).map(x=>`<li>${x}</li>`).join('')}</ul>
                         <button class="btn-main btn-orange" style="width:100%;padding:7px;font-size:12px;margin-top:auto;" onclick="closeModal('detail-modal');addCart('${s.id}','system','${t}')">اطلب ${t.toUpperCase()}</button>
                     </div>`;
                 }).join('')}
