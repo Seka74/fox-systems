@@ -181,23 +181,32 @@
         if (window.FOX_FIREBASE_CONFIG?.enabled && window.FOX_FIREBASE_CONFIG.config?.apiKey && window.firebase) {
             if (!firebase.apps.length) firebase.initializeApp(window.FOX_FIREBASE_CONFIG.config);
             fbAuth = firebase.auth(); fbDb = firebase.firestore();
-        }
-
-        async function adminGoogleLogin() {
-            if (!fbAuth) return alert('قم بتفعيل firebase-config.js أولاً، أو استخدم الدخول المحلي (123456)');
-            try {
-                const res = await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-                const em = res.user.email.toLowerCase();
+            fbAuth.getRedirectResult().catch(() => {});
+            fbAuth.onAuthStateChanged(async (u) => {
+                if (!u) return;
+                const em = u.email.toLowerCase();
                 if (fbDb) { try { const snap = await fbDb.collection('store_config').doc('team').get(); if (snap.exists) teamMembers = snap.data().members || []; } catch {} }
                 if (em === (window.FOX_FIREBASE_CONFIG.adminEmail || '').toLowerCase()) {
                     isOwner = true; enterAdmin('👑 المالك الرئيسي — متصل بـ Firebase (' + em + ')');
                 } else {
                     const member = teamMembers.find(m => m.email.toLowerCase() === em);
-                    if (!member) { await fbAuth.signOut(); return alert('❌ هذا الحساب غير مضاف في فريق العمل!'); }
-                    isOwner = false; myPerms = member.perms || {};
-                    enterAdmin('🤝 عضو فريق العمل: ' + member.name + ' (' + em + ')');
+                    if (member) { isOwner = false; myPerms = member.perms || {}; enterAdmin('🤝 عضو فريق العمل: ' + member.name + ' (' + em + ')'); }
                 }
-            } catch (e) { alert(e.message); }
+            });
+        }
+
+        async function adminGoogleLogin() {
+            if (!fbAuth) return alert('قم بتفعيل firebase-config.js أولاً، أو استخدم الدخول المحلي (123456)');
+            const prov = new firebase.auth.GoogleAuthProvider();
+            if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return fbAuth.signInWithRedirect(prov);
+            try {
+                await fbAuth.signInWithPopup(prov);
+            } catch (e) {
+                if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/popup-blocked' || e.code === 'auth/cancelled-popup-request') {
+                    return fbAuth.signInWithRedirect(prov);
+                }
+                alert(e.message);
+            }
         }
         function adminPinLogin() {
             if (document.getElementById('pin-inp').value === '123456') { isOwner = true; enterAdmin('الوضع المحلي (اربط Firebase لتفعيل الدخول السحابي للفريق)'); }
