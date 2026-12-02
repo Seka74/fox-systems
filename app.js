@@ -176,25 +176,32 @@
         }).join('');
 
         const hwSec = document.getElementById('hardware');
-        if (catalog.hardwareEnabled === false) hwSec.classList.add('hidden');
-        else {
-            hwSec.classList.remove('hidden');
-            const hwList = (catalog.hardwareItems || []).filter(h => h.available !== false && (!q || `${h.name} ${h.category} ${h.specs}`.toLowerCase().includes(q)));
-            document.getElementById('hardware-grid').innerHTML = hwList.map(h => `
-                <article class="prod-card">
-                    ${h.imageUrl ? `<img src="${h.imageUrl}" alt="${h.name}" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;border:1px solid rgba(255,107,43,0.3);">` : ''}
-                    <div class="prod-cat">🖨️ ${h.category}</div>
-                    <h3>${h.name}</h3>
-                    <div class="prod-sub">${h.specs || ''}</div>
-                    <div class="price-box"><span class="p-now">${num(h.price)} ج.م</span>${h.oldPrice>h.price?`<span class="p-old">بدل ${num(h.oldPrice)} ج.م</span>`:''}</div>
-                    <button class="btn-main btn-orange" style="width:100%;margin-top:auto;" onclick="addCart('${h.id}','hardware','hw')">🛒 أضف للسلة</button>
-                </article>
-            `).join('');
+        if (hwSec) {
+            if (catalog.hardwareEnabled === false) hwSec.classList.add('hidden');
+            else {
+                hwSec.classList.remove('hidden');
+                const hwList = (catalog.hardwareItems || []).filter(h => h.available !== false && (!q || `${h.name} ${h.category} ${h.specs}`.toLowerCase().includes(q)));
+                document.getElementById('hardware-grid').innerHTML = hwList.map(h => `
+                    <article class="prod-card">
+                        ${h.imageUrl ? `<img src="${h.imageUrl}" alt="${h.name}" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;border:1px solid rgba(255,107,43,0.3);">` : ''}
+                        <div class="prod-cat">🖨️ ${h.category}</div>
+                        <h3>${h.name}</h3>
+                        <div class="prod-sub">${h.specs || ''}</div>
+                        <div class="price-box"><span class="p-now">${num(h.price)} ج.م</span>${h.oldPrice>h.price?`<span class="p-old">بدل ${num(h.oldPrice)} ج.م</span>`:''}</div>
+                        <button class="btn-main btn-orange" style="width:100%;margin-top:auto;" onclick="addCart('${h.id}','hardware','hw')">🛒 أضف للسلة</button>
+                    </article>
+                `).join('');
+            }
         }
 
-        document.getElementById('specs-grid').innerHTML = (catalog.systemSpecs || []).map(sp => `<div class="spec-card" style="text-align:center;"><div style="font-size:30px;">${sp.icon}</div><div style="font-size:12.5px;color:var(--muted);">${sp.title}</div><strong style="color:var(--cyan);font-size:16px;display:block;margin:4px 0;font-family:var(--mono);">${sp.val}</strong><div style="font-size:12px;color:#cbd5e1;">${sp.note}</div></div>`).join('');
+        const specsEl = document.getElementById('specs-grid');
+        if (specsEl) specsEl.innerHTML = (catalog.systemSpecs || []).map(sp => `<div class="spec-card" style="text-align:center;"><div style="font-size:30px;">${sp.icon}</div><div style="font-size:12.5px;color:var(--muted);">${sp.title}</div><strong style="color:var(--cyan);font-size:16px;display:block;margin:4px 0;font-family:var(--mono);">${sp.val}</strong><div style="font-size:12px;color:#cbd5e1;">${sp.note}</div></div>`).join('');
         document.getElementById('reviews-grid').innerHTML = (catalog.reviews || []).map(r => `<div class="rev-card"><div style="color:var(--gold);margin-bottom:6px;">${'★'.repeat(r.rating||5)}</div><p style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;">"${r.text}"</p><strong>${r.name}</strong><div style="font-size:12px;color:var(--muted);">${r.role} • ${r.system}</div></div>`).join('');
         document.getElementById('cart-cnt').textContent = cart.length;
+        if (new URLSearchParams(location.search).get('openCart') === '1' && !window._autoCartOpened) {
+            window._autoCartOpened = true;
+            setTimeout(() => window.openCart && window.openCart(), 250);
+        }
     };
 
     window.setCardTier = (id, t) => { cardTiers[id] = t; renderStore(); };
