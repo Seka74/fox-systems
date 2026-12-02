@@ -130,35 +130,42 @@
             const defMedia = DEFAULT_SYS_MEDIA[s.id] || {};
             const coverSrc = s.imageUrl || defMedia.imageUrl || '';
             const demoSrc = s.demoVideo || defMedia.demoVideo || '';
+            const acc = s.accent || '#00f2ff';
+            const saveAmt = oldP > price ? (oldP - price) : 0;
             const imgHtml = coverSrc ? `
                 <div class="card-cover-wrap" ${demoSrc ? `onclick="openDemoVideo('${s.id}')"` : ''}>
+                    ${discPct > 0 ? `<span class="disc-tag">🔥 خصم -${discPct}%</span>` : ''}
                     <img src="${coverSrc}" alt="${s.title}" loading="lazy" class="card-cover-img">
                     <div class="card-cover-gloss"></div>
-                    ${demoSrc ? `<span class="card-play-pill">▶ شاهد الديمو (60 ثانية)</span>` : ''}
-                </div>` : '';
+                    <span class="card-ver-pill">⚡ ${s.badge}</span>
+                    ${demoSrc ? `<span class="card-play-pill"><span class="play-dot">▶</span> شاهد الديمو (60 ثانية)</span>` : ''}
+                </div>` : `${discPct > 0 ? `<span class="disc-tag">🔥 خصم -${discPct}%</span>` : ''}<div class="prod-cat">⚡ ${s.badge}</div>`;
             return `
-            <article class="prod-card">
-                ${discPct > 0 ? `<span class="disc-tag">-${discPct}%</span>` : ''}
+            <article class="prod-card" style="--c-acc:${acc};">
                 ${imgHtml}
-                <div class="prod-cat">⚡ ${s.badge}</div>
-                <h3>${s.title}</h3>
-                <div class="prod-sub">${s.subtitle}</div>
+                <div class="card-head-block">
+                    <h3>${s.title}</h3>
+                    <div class="prod-sub">${s.subtitle}</div>
+                </div>
                 <div class="card-tiers">
                     <button class="ct-btn ${t==='basic'?'active':''}" data-t="basic" onclick="setCardTier('${s.id}','basic')">🥉 Basic</button>
                     <button class="ct-btn ${t==='pro'?'active':''}" data-t="pro" onclick="setCardTier('${s.id}','pro')">⚡ Pro</button>
                     <button class="ct-btn ${t==='vip'?'active':''}" data-t="vip" onclick="setCardTier('${s.id}','vip')">👑 VIP</button>
                 </div>
                 <div class="price-box">
-                    <span class="p-now">${num(price)} ج.م</span>
-                    ${oldP > price ? `<span class="p-old">بدل ${num(oldP)} ج.م</span>` : ''}
+                    <div class="price-main-row">
+                        <span class="p-now">${num(price)} <small>ج.م</small></span>
+                        ${oldP > price ? `<span class="p-old">بدل ${num(oldP)} ج.م</span>` : ''}
+                    </div>
+                    ${saveAmt > 0 ? `<span class="p-save">وفّرت ${num(saveAmt)} ج.م ✨</span>` : ''}
                 </div>
                 <ul class="feat-list">${featHtml}</ul>
                 <div class="card-btns">
-                    <button class="btn-main btn-orange" style="padding:9px 10px;font-size:13px;" onclick="addCart('${s.id}','system','${t}')">🛒 أضف للسلة</button>
-                    <button class="btn-main btn-cyan" style="padding:9px 10px;font-size:13px;" onclick="downloadTrial('${s.id}','${s.title}','${s.downloadPage}')">⬇️ تجربة 24h</button>
+                    <button class="btn-main btn-orange" style="padding:10px 12px;font-size:13.5px;" onclick="addCart('${s.id}','system','${t}')">🛒 أضف للسلة</button>
+                    <button class="btn-main btn-cyan" style="padding:10px 12px;font-size:13.5px;" onclick="downloadTrial('${s.id}','${s.title}','${s.downloadPage}')">⬇️ تجربة 24h</button>
                 </div>
-                ${demoSrc ? `<button class="btn-main btn-demo-vid" style="width:100%;margin-top:8px;padding:8px 10px;font-size:13px;" onclick="openDemoVideo('${s.id}')">🎬 مشاهدة فيديو الديمو من قلب السيستم</button>` : ''}
-                <button class="btn-main btn-ghost" style="width:100%;margin-top:7px;padding:7px;font-size:12.5px;" onclick="openDetail('${s.id}')">🔍 مقارنة الباقات الثلاثة بالتفصيل</button>
+                ${demoSrc ? `<button class="btn-main btn-demo-vid" style="width:100%;margin-top:9px;padding:9px 12px;font-size:13.5px;" onclick="openDemoVideo('${s.id}')">🎬 مشاهدة فيديو الديمو من قلب السيستم</button>` : ''}
+                <button class="btn-main btn-ghost" style="width:100%;margin-top:8px;padding:8px;font-size:12.5px;" onclick="openDetail('${s.id}')">🔍 مقارنة الباقات الثلاثة بالتفصيل</button>
             </article>`;
         }).join('') || '<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:30px;">لا توجد نتائج مطابقة للبحث</div>';
 
