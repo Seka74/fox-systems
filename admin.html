@@ -69,6 +69,8 @@
             <button class="tab" data-p="hardware" onclick="showTab('t-hardware',this)">🖨️ قسم الهاردوير</button>
             <button class="tab" data-p="orders" onclick="showTab('t-orders',this)">📦 الطلبات</button>
             <button class="tab" data-p="customers" onclick="showTab('t-users',this)">👥 العملاء والتنزيلات</button>
+            <button class="tab" data-p="owner" onclick="showTab('t-crm',this)" style="color:#00e676;">🗂️ عملائي (FOX CRM)</button>
+            <button class="tab" data-p="products" onclick="showTab('t-academy',this)" style="color:#c084fc;">🎓 أكاديمية يوتيوب</button>
             <button class="tab" data-p="owner" onclick="showTab('t-team',this)">🤝 فريق العمل والمساعدين</button>
             <button class="tab" data-p="owner" onclick="showTab('t-kill',this)" style="color:#ff6b81;">🔒 قفل سيستم (Kill-Switch)</button>
         </div>
@@ -150,6 +152,33 @@
                 <label><input type="checkbox" id="tp-cust"> عرض إيميلات العملاء</label>
             </div>
             <table><thead><tr><th>الاسم</th><th>إيميل جوجل</th><th>الصلاحيات</th><th>حذف</th></tr></thead><tbody id="ed-team-tbody"></tbody></table>
+        </div>
+
+        <!-- 6.5 FOX CRM (MY ACTUAL PAYING CLIENTS) -->
+        <div id="t-crm" class="card hidden">
+            <h3 style="margin-bottom:10px; color:#00e676;">🗂️ سجل عملاء FOX Systems الفعليين (CRM + متابعة الترقيات)</h3>
+            <div style="display:grid; grid-template-columns:1.2fr 1fr 1fr 0.8fr 1fr auto; gap:8px; margin-bottom:12px;">
+                <input id="crm-name" class="inp" placeholder="اسم العميل / المحل">
+                <input id="crm-phone" class="inp" placeholder="رقم الواتساب">
+                <select id="crm-sys" class="inp"><option>FOX POS</option><option>FOX Cafe</option><option>FOX Cyber</option><option>FOX Mobile</option><option>FOX Dental</option></select>
+                <select id="crm-tier" class="inp"><option>Basic</option><option>Pro</option><option>VIP</option></select>
+                <input id="crm-code" class="inp mono" placeholder="FOX-XXXX-XXXX">
+                <button class="btn btn-g" onclick="addCrmClient()">➕ تسجيل</button>
+            </div>
+            <div style="overflow-x:auto;"><table><thead><tr><th>العميل</th><th>الواتساب</th><th>السيستم والباقة</th><th>كود الجهاز</th><th>التاريخ</th><th>ترقية / حذف</th></tr></thead><tbody id="ed-crm-tbody"></tbody></table></div>
+        </div>
+
+        <!-- 6.6 FOX ACADEMY YOUTUBE LINKS -->
+        <div id="t-academy" class="card hidden">
+            <h3 style="margin-bottom:8px; color:#c084fc;">🎓 إدارة فيديوهات مركز المساعدة (FOX Academy — YouTube)</h3>
+            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:12px;">ارفع الفيديو على قناتك على يوتيوب، الصق الرابط هنا واضغط "حفظ ونشر" — هيظهر فوراً في مركز المساعدة بمشغل يوتيوب ويزود مشاهداتك!</p>
+            <div style="display:grid; grid-template-columns:1fr 1.6fr 1.6fr auto; gap:8px; margin-bottom:12px;">
+                <input id="ac-cat" class="inp" placeholder="التصنيف (مثال: طابعات)">
+                <input id="ac-title" class="inp" placeholder="عنوان الدرس">
+                <input id="ac-url" class="inp" placeholder="رابط يوتيوب (https://youtu.be/...)">
+                <button class="btn btn-g" onclick="addAcademyVideo()">➕ إضافة درس</button>
+            </div>
+            <div style="overflow-x:auto;"><table><thead><tr><th>التصنيف</th><th>العنوان</th><th>رابط يوتيوب</th><th>إجراء</th></tr></thead><tbody id="ed-ac-tbody"></tbody></table></div>
         </div>
 
         <!-- 7. REMOTE KILL-SWITCH (OWNER ONLY) -->
@@ -258,6 +287,35 @@
             const revKeys = Object.keys(revokedMap);
             document.getElementById('k-rev').textContent = revKeys.length;
             document.getElementById('ks-tbody').innerHTML = revKeys.map(k => `<tr><td class="mono" style="color:#ff3b5c;">${k}</td><td>${revokedMap[k].reason||revokedMap[k]}</td><td>${revokedMap[k].blockedAt||'-'}</td><td><button class="btn btn-g" onclick="unblockDevice('${k}')">🔓 فك</button></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">لا توجد أجهزة موقوفة</td></tr>';
+            const crmList = JSON.parse(localStorage.getItem('fox_crm_clients') || '[]');
+            document.getElementById('ed-crm-tbody').innerHTML = crmList.map((c, i) => {
+                const ph = String(c.phone||'').replace(/\D/g,'');
+                const waUrl = `https://wa.me/${ph.startsWith('2')?ph:'2'+ph}?text=${encodeURIComponent(`أهلاً بحضرتك يا فندم 🌹 معاك م/ السيد علام من FOX Systems — حبيت أطمن إن سيستم ${c.sys} شغال معاك تمام، وبفكرك إنك تقدر ترقّي باقتك لـ Pro/VIP بخصم خاص لعملائنا!`)}`;
+                return `<tr><td><strong>${c.name}</strong></td><td class="mono">${c.phone}</td><td>${c.sys} <span style="color:#fbbf24;font-weight:800;">(${c.tier})</span></td><td class="mono" style="color:#00e5ff;">${c.code||'-'}</td><td>${c.date||'-'}</td><td style="display:flex;gap:5px;"><a href="${waUrl}" target="_blank" class="btn btn-g" style="text-decoration:none;font-size:11.5px;">💬 متابعة/ترقية</a><button class="btn btn-d" style="font-size:11.5px;" onclick="delCrmClient(${i})">حذف</button></td></tr>`;
+            }).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">سجّل أول عميل فعلي ليك هنا</td></tr>';
+            if (!Array.isArray(catalog.academyVideos)) catalog.academyVideos = JSON.parse(localStorage.getItem('fox_academy_videos') || '[]');
+            document.getElementById('ed-ac-tbody').innerHTML = catalog.academyVideos.map((v, i) => `<tr><td>${v.cat||'-'}</td><td><strong>${v.title}</strong></td><td><input class="inp" style="font-size:12px;" value="${v.youtubeUrl||''}" placeholder="https://youtu.be/..." onchange="catalog.academyVideos[${i}].youtubeUrl=this.value.trim()"></td><td><button class="btn btn-d" onclick="catalog.academyVideos.splice(${i},1);renderAdmin()">حذف</button></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">أضف أول درس من قناتك على يوتيوب فوق</td></tr>';
+        }
+        function addCrmClient() {
+            const name = document.getElementById('crm-name').value.trim(); const phone = document.getElementById('crm-phone').value.trim();
+            if (!name || !phone) return alert('أدخل اسم العميل ورقم الواتساب');
+            const list = JSON.parse(localStorage.getItem('fox_crm_clients') || '[]');
+            list.unshift({ name, phone, sys: document.getElementById('crm-sys').value, tier: document.getElementById('crm-tier').value, code: document.getElementById('crm-code').value.trim().toUpperCase(), date: new Date().toISOString().slice(0,10) });
+            localStorage.setItem('fox_crm_clients', JSON.stringify(list));
+            if (fbDb && isOwner) fbDb.collection('store_config').doc('crm').set({ clients: list, updatedAt: new Date().toISOString() }, { merge: true }).catch(()=>{});
+            ['crm-name','crm-phone','crm-code'].forEach(i=>document.getElementById(i).value=''); renderAdmin();
+        }
+        function delCrmClient(idx) {
+            const list = JSON.parse(localStorage.getItem('fox_crm_clients') || '[]'); list.splice(idx, 1);
+            localStorage.setItem('fox_crm_clients', JSON.stringify(list));
+            if (fbDb && isOwner) fbDb.collection('store_config').doc('crm').set({ clients: list, updatedAt: new Date().toISOString() }, { merge: true }).catch(()=>{});
+            renderAdmin();
+        }
+        function addAcademyVideo() {
+            const title = document.getElementById('ac-title').value.trim(); if (!title) return alert('أدخل عنوان الدرس');
+            if (!Array.isArray(catalog.academyVideos)) catalog.academyVideos = [];
+            catalog.academyVideos.push({ id: 'ac-'+Date.now(), cat: document.getElementById('ac-cat').value.trim()||'شروحات', title, youtubeUrl: document.getElementById('ac-url').value.trim(), desc: '' });
+            ['ac-cat','ac-title','ac-url'].forEach(i=>document.getElementById(i).value=''); renderAdmin();
         }
 
         async function loadCloudRecords() {
@@ -295,11 +353,12 @@
         function downloadRevokedJson() { const blob = new Blob([JSON.stringify({ updatedAt: new Date().toISOString(), revoked: revokedMap }, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'revoked.json'; a.click(); }
         async function saveCatalogCloud() {
             catalog.announcement = document.getElementById('ed-ann').value; catalog.hardwareEnabled = document.getElementById('ed-hw-en').checked;
-            localStorage.setItem('fox_cms_override', JSON.stringify({ announcement: catalog.announcement, liveSystems: catalog.liveSystems, coupons: catalog.coupons, hardwareItems: catalog.hardwareItems, hardwareEnabled: catalog.hardwareEnabled }));
+            localStorage.setItem('fox_cms_override', JSON.stringify({ announcement: catalog.announcement, liveSystems: catalog.liveSystems, coupons: catalog.coupons, hardwareItems: catalog.hardwareItems, hardwareEnabled: catalog.hardwareEnabled, academyVideos: catalog.academyVideos || [] }));
+            localStorage.setItem('fox_academy_videos', JSON.stringify(catalog.academyVideos || []));
             localStorage.setItem('fox_team_members', JSON.stringify(teamMembers));
             if (fbDb) {
                 try {
-                    await fbDb.collection('store_config').doc('catalog').set({ announcement: catalog.announcement, liveSystems: catalog.liveSystems, coupons: catalog.coupons, hardwareItems: catalog.hardwareItems, hardwareEnabled: catalog.hardwareEnabled, updatedAt: new Date().toISOString() }, { merge: true });
+                    await fbDb.collection('store_config').doc('catalog').set({ announcement: catalog.announcement, liveSystems: catalog.liveSystems, coupons: catalog.coupons, hardwareItems: catalog.hardwareItems, hardwareEnabled: catalog.hardwareEnabled, academyVideos: catalog.academyVideos || [], updatedAt: new Date().toISOString() }, { merge: true });
                     if (isOwner) await fbDb.collection('store_config').doc('team').set({ members: teamMembers, updatedAt: new Date().toISOString() });
                     return alert('✅ تم حفظ ونشر التعديلات أونلاين على المتجر فوراً!');
                 } catch (e) { return alert('خطأ: ' + e.message); }
