@@ -209,21 +209,37 @@
     window.openDemoVideo = (id) => {
         const s = (catalog.liveSystems || []).find(x => x.id === id); if (!s) return;
         const defMedia = DEFAULT_SYS_MEDIA[s.id] || {};
-        const src = s.demoVideo || defMedia.demoVideo;
+        const rawSrc = s.demoVideo || defMedia.demoVideo;
         const poster = s.imageUrl || defMedia.imageUrl || '';
-        if (!src) return;
+        if (!rawSrc) return;
+        const src = rawSrc + (rawSrc.includes('?') ? '&' : '?') + 'v=20261202v4';
         const t = cardTiers[s.id] || 'pro';
         document.getElementById('demo-vid-title').textContent = `${s.title} — الديمو الرسمي`;
+        document.getElementById('demo-vid-actions').innerHTML = `
+            <button class="btn-main btn-orange" style="flex:1; min-width:160px;" onclick="closeDemoVideo(); addCart('${s.id}','system','${t}')">🛒 اطلب ${s.title} الآن</button>
+            <button class="btn-main btn-cyan" style="flex:1; min-width:160px;" onclick="closeDemoVideo(); downloadTrial('${s.id}','${s.title}','${s.downloadPage}')">⬇️ تحميل تجربة 24 ساعة</button>
+            <a href="${src}" target="_blank" class="btn-main btn-ghost" style="min-width:130px;">↗️ فتح الفيديو مباشر</a>
+        `;
+        // Unhide modal FIRST so mobile/desktop browsers never stall decoding!
+        document.getElementById('demo-video-modal').classList.remove('hidden');
         const vid = document.getElementById('demo-vid-player');
+        vid.pause();
         vid.poster = poster;
+        vid.setAttribute('playsinline', '');
+        vid.setAttribute('webkit-playsinline', '');
         vid.src = src;
         vid.load();
-        vid.play().catch(() => {});
-        document.getElementById('demo-vid-actions').innerHTML = `
-            <button class="btn-main btn-orange" style="flex:1; min-width:170px;" onclick="closeDemoVideo(); addCart('${s.id}','system','${t}')">🛒 اطلب ${s.title} الآن</button>
-            <button class="btn-main btn-cyan" style="flex:1; min-width:170px;" onclick="closeDemoVideo(); downloadTrial('${s.id}','${s.title}','${s.downloadPage}')">⬇️ تحميل تجربة 24 ساعة</button>
-        `;
-        document.getElementById('demo-video-modal').classList.remove('hidden');
+        const tryPlay = () => {
+            const p = vid.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => {
+                    // Fallback: muted autoplay if browser blocks unmuted autoplay
+                    vid.muted = true;
+                    vid.play().catch(() => {});
+                });
+            }
+        };
+        setTimeout(tryPlay, 120);
     };
 
     window.closeDemoVideo = () => {
