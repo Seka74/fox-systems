@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 أكاديمية FOX ومركز المساعدة — FOX Systems</title>
+    <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./store-pro.css">
+</head>
+<body>
+    <div class="fox-fixed-bg"><div class="fox-bg-halo"></div><img src="./assets/fox-logo.jpg" class="fox-bg-logo" alt="" onerror="this.style.display='none'"></div>
+    <div class="page-wrap">
+        <div id="fox-shared-header"></div>
+
+        <section class="hero" style="padding:36px 0 18px;">
+            <div class="container">
+                <div class="hero-badge">🎓 مركز التدريب والمساعدة الرسمي • FOX Academy</div>
+                <h1>أكاديمية <span>FOX Academy</span> وشروحات الفيديو</h1>
+                <p>كل خطوة أو مشكلة ممكن تواجهك ليها فيديو شرح عملي مستقل — ابحث عن الموضوع أو اختار التصنيف وشاهد الشرح مباشرة من قناتنا على يوتيوب!</p>
+                <div class="search-wrap" style="margin:18px auto 0; max-width:600px;">
+                    <input id="ac-q" type="search" placeholder="🔍 ابحث عن: طابعة، باركود، FOX Live، نسخة احتياطية، تفعيل..." oninput="renderAcademy()">
+                    <button onclick="renderAcademy()">بحث</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" style="padding-top:10px;">
+            <div class="container">
+                <div class="filter-bar" id="ac-filters">
+                    <button class="f-pill active" data-c="all" onclick="setAcCat(this)">الكل</button>
+                    <button class="f-pill" data-c="طابعات" onclick="setAcCat(this)">🖨️ طابعات وإعداد</button>
+                    <button class="f-pill" data-c="باركود" onclick="setAcCat(this)">🏷️ باركود وسكانر</button>
+                    <button class="f-pill" data-c="لايف" onclick="setAcCat(this)">📱 FOX Live</button>
+                    <button class="f-pill" data-c="نسخ" onclick="setAcCat(this)">☁️ النسخ الاحتياطي</button>
+                    <button class="f-pill" data-c="أمان" onclick="setAcCat(this)">🛡️ الأمان والتفعيل</button>
+                </div>
+
+                <div id="academy-grid" class="prod-grid"></div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section class="sec">
+            <div class="container" style="max-width:860px;">
+                <div class="sec-head">
+                    <h2>الأسئلة الشائعة <span>FAQ</span></h2>
+                    <p>إجابات سريعة وواضحة على أكتر الأسئلة اللي بيسألها عملاء FOX Systems</p>
+                </div>
+                <div id="faq-list"></div>
+                <div style="text-align:center; margin-top:22px;">
+                    <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85/%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D9%84%D8%A7%D9%85%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%86%D9%8A%D8%A9" target="_blank" class="btn-main btn-wa">💬 عندك سؤال تاني؟ تواصل مع الدعم الفني فوراً (01558565832)</a>
+                </div>
+            </div>
+        </section>
+
+        <div id="fox-shared-footer"></div>
+    </div>
+
+    <!-- YouTube Player Modal -->
+    <div id="ac-modal" class="modal-bg hidden" onclick="if(event.target===this)closeAcModal()">
+        <div class="modal-card demo-modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+                <h3 id="ac-mod-title" style="font-family:var(--display); color:#00f2ff; font-size:18px;">شرح FOX Academy</h3>
+                <button style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); color:#fff; width:36px; height:36px; border-radius:10px; font-size:22px; cursor:pointer;" onclick="closeAcModal()">&times;</button>
+            </div>
+            <div id="ac-mod-body" style="position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000; border:1px solid rgba(0,242,255,0.35);"></div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="./firebase-config.js"></script>
+    <script src="./fox-pages-shell.js"></script>
+    <script>
+        const DEFAULT_VIDS = [
+            { cat: 'طابعات وإعداد', key: 'طابعات', title: 'إزاي تعرّف طابعة الفواتير 80mm وتطبع أول فاتورة في دقيقتين', desc: 'شرح عملي لتوصيل الطابعة الحرارية وضبط مقاس الورق واللوجو بدون أي أخطاء.', youtubeUrl: '' },
+            { cat: 'باركود وسكانر', key: 'باركود', title: 'إزاي تطبع استيكر باركود حقيقي وتستخدم موبايلك كمسدس باركود مجاناً', desc: 'توليد استيكر الباركود القياسي + تشغيل FOX Phone Scanner على الواي فاي.', youtubeUrl: '' },
+            { cat: 'FOX Live', key: 'لايف', title: 'إزاي تربط موبايلك بتطبيق FOX Live وتثبته على الشاشة الرئيسية', desc: 'خطوات تفعيل المزامنة كل 5 ثواني ومراقبة المبيعات والخزنة من أي مكان.', youtubeUrl: '' },
+            { cat: 'النسخ الاحتياطي', key: 'نسخ', title: 'إزاي تأمّن بياناتك على Google Drive وتسترجعها لو الويندوز وقع', desc: 'حماية 100% لقواعد البيانات مع نسخ يومي على D: وجوجل درايف وتليجرام.', youtubeUrl: '' },
+            { cat: 'الأمان والتفعيل', key: 'أمان', title: 'إزاي تفعّل نسختك مدى الحياة أو ترقّي باقتك وتفتح إضافات Next-Gen', desc: 'نسخ كود الجهاز FOX-XXXX-XXXX وتفعيل الباقة والإضافات في 30 ثانية.', youtubeUrl: '' },
+            { cat: 'الأمان والتفعيل', key: 'أمان', title: 'إزاي تستخدم رادار كشف السرقة ومستشار الأعمال الذكي أوفلاين', desc: 'مراقبة الخصومات والحذف وعجز الورديات واكتشاف النواقص وساعة الذروة.', youtubeUrl: '' },
+        ];
+        const FAQS = [
+            ['هل السيستم بيحتاج إنترنت عشان يشتغل؟', 'لاء نهائياً! كل أنظمة FOX شغالة أوفلاين 100% بسرعة صاروخية على جهازك حتى لو الإنترنت قاطع. النت بتحتاجه فقط لو مفعّل باقة VIP وعايز تتابع من الموبايل لايف.'],
+            ['هل فيه اشتراك شهري أو سنوي؟', 'لاء! كل الباقات (Basic / Pro / VIP) دفع مرة واحدة مدى الحياة بدون أي اشتراكات متجددة.'],
+            ['إزاي أجرّب السيستم قبل ما أدفع جنيه؟', 'تقدر تحمّل أي سيستم من الصفحة الرئيسية وتجرّبه على جهازك مجاناً لمدة 24 ساعة بكل مزايا الـ VIP والإضافات المتقدمة مفتوحة بالكامل!'],
+            ['لو نزلت ويندوز جديد أو غيرت الجهاز بياناتي بتضيع؟', 'لاء، تقدر تاخد نسخة احتياطية بضغطة زر على بارتشن D: أو Google Drive أو Telegram وتسترجعها في ثانيتين.'],
+            ['إيه الطابعات والمسدسات اللي السيستم بيدعمها؟', 'بيدعم كل الطابعات الحرارية 80mm و 58mm وطابعات الباركود Xprinter و Zebra و A4 وكل قوارئ الباركود USB واللاسلكي + موبايلك كقارئ باركود مجاناً!'],
+        ];
+
+        let vids = JSON.parse(localStorage.getItem('fox_academy_videos') || 'null') || DEFAULT_VIDS;
+        let curCat = 'all';
+
+        function ytId(u) { const m = String(u || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ''; }
+        function setAcCat(btn) { document.querySelectorAll('#ac-filters .f-pill').forEach(b => b.classList.remove('active')); btn.classList.add('active'); curCat = btn.dataset.c; renderAcademy(); }
+
+        function renderAcademy() {
+            const q = (document.getElementById('ac-q').value || '').toLowerCase().trim();
+            const list = vids.filter(v => {
+                const catOk = curCat === 'all' || `${v.cat} ${v.key || ''} ${v.title}`.includes(curCat);
+                const qOk = !q || `${v.cat} ${v.title} ${v.desc || ''}`.toLowerCase().includes(q);
+                return catOk && qOk;
+            });
+            document.getElementById('academy-grid').innerHTML = list.map((v, idx) => {
+                const id = ytId(v.youtubeUrl);
+                const thumb = id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : '';
+                return `
+                <article class="prod-card" style="--c-acc:#c06eff;">
+                    <div class="card-cover-wrap" onclick="openAcVideo('${id}','${(v.title||'').replace(/'/g,'')}')">
+                        ${thumb ? `<img src="${thumb}" class="card-cover-img" alt="${v.title}">` : `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#0c1936,#1e1142);"><div style="font-size:44px;">🎓</div><div style="font-size:13px;color:#00f2ff;font-weight:800;margin-top:6px;">FOX Academy Video</div></div>`}
+                        <div class="card-cover-gloss"></div>
+                        <span class="card-ver-pill">🎓 ${v.cat || 'شروحات'}</span>
+                        <span class="card-play-pill"><span class="play-dot">▶</span> ${id ? 'شاهد على يوتيوب' : 'قريباً على يوتيوب'}</span>
+                    </div>
+                    <h3 style="font-size:18px !important;">${v.title}</h3>
+                    <p style="font-size:13px; color:var(--muted); margin:8px 0 14px; flex:1;">${v.desc || 'شرح عملي خطوة بخطوة من فريق FOX Systems.'}</p>
+                    <button class="btn-main ${id ? 'btn-demo-vid' : 'btn-ghost'}" style="width:100%; padding:9px; font-size:13px;" onclick="openAcVideo('${id}','${(v.title||'').replace(/'/g,'')}')">${id ? '▶ تشغيل الشرح من يوتيوب' : '💬 اسأل الدعم الفني على واتساب'}</button>
+                </article>`;
+            }).join('') || '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:30px;">لا توجد دروس مطابقة للبحث</div>';
+        }
+
+        function openAcVideo(id, title) {
+            if (!id) { window.open(`https://wa.me/201558565832?text=${encodeURIComponent('السلام عليكم م/ السيد علام، محتاج مساعدة بخصوص: ' + title)}`, '_blank'); return; }
+            document.getElementById('ac-mod-title').textContent = '🎓 ' + title;
+            document.getElementById('ac-mod-body').innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&autoplay=1" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            document.getElementById('ac-modal').classList.remove('hidden');
+        }
+        function closeAcModal() { document.getElementById('ac-mod-body').innerHTML = ''; document.getElementById('ac-modal').classList.add('hidden'); }
+
+        document.getElementById('faq-list').innerHTML = FAQS.map((f, i) => `
+            <div class="faq-item">
+                <button class="faq-q" onclick="this.nextElementSibling.classList.toggle('hidden')"><span>❓ ${f[0]}</span><span style="color:#00f2ff;">▼</span></button>
+                <div class="faq-a ${i===0?'':'hidden'}">${f[1]}</div>
+            </div>`).join('');
+
+        try {
+            const cfg = window.FOX_FIREBASE_CONFIG;
+            if (cfg?.enabled && cfg.config?.apiKey && window.firebase) {
+                if (!firebase.apps.length) firebase.initializeApp(cfg.config);
+                firebase.firestore().collection('store_config').doc('catalog').onSnapshot(snap => {
+                    if (snap.exists && Array.isArray(snap.data().academyVideos) && snap.data().academyVideos.length) {
+                        vids = snap.data().academyVideos;
+                        renderAcademy();
+                    }
+                });
+            }
+        } catch {}
+        renderAcademy();
+    </script>
+</body>
+</html>
