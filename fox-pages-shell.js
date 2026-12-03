@@ -11,6 +11,7 @@
 
     const links = [
         { href: './index.html',    key: 'index.html',    ico: '⚡', short: 'الأنظمة',   label: '⚡ الرئيسية والأنظمة' },
+        { href: './sandbox.html',  key: 'sandbox.html',  ico: '🎮', short: 'جرّب لايف', label: '🎮 جرّب الكاشير لايف' },
         { href: './tools.html',    key: 'tools.html',    ico: '🎯', short: 'اختار',     label: '🎯 اختار سيستمك وحاسبة التوفير' },
         { href: './why-fox.html',  key: 'why-fox.html',  ico: '🔥', short: 'ليه FOX',   label: '🔥 ليه FOX؟ والتحقق من الترخيص' },
         { href: './academy.html',  key: 'academy.html',  ico: '🎓', short: 'الأكاديمية', label: '🎓 أكاديمية FOX (يوتيوب)' },
