@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ جرّب كاشير FOX لايف من موبايلك (بدون تحميل!) — FOX Systems</title>
+    <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Changa:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./store-pro.css">
+    <style>
+        .sb-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; }
+        @media (max-width:860px) { .sb-grid { grid-template-columns:1fr; } }
+        .sb-prods { display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:10px; }
+        .sb-item { background:#0b152b; border:1.5px solid rgba(0,242,255,0.25); border-radius:14px; padding:12px; cursor:pointer; text-align:center; transition:all .15s; }
+        .sb-item:hover { border-color:#00f2ff; transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,242,255,0.2); }
+        .sb-item:active { transform:scale(0.96); }
+        .sb-rec { background:#fff; color:#111; border-radius:14px; padding:16px; font-family:Tahoma,sans-serif; max-width:300px; margin:12px auto 0; box-shadow:0 12px 32px rgba(0,0,0,0.55); }
+    </style>
+</head>
+<body>
+    <div class="fox-fixed-bg"><div class="fox-bg-halo"></div><img src="./assets/fox-logo.jpg" class="fox-bg-logo" alt="" onerror="this.style.display='none'"></div>
+    <div class="page-wrap">
+        <div id="fox-shared-header"></div>
+        <section class="hero" style="padding:30px 0 14px;">
+            <div class="container">
+                <div class="hero-badge">⚡ محاكاة حية فورية • بدون تحميل وبدون تسجيل!</div>
+                <h1>جرّب كاشير <span>FOX Systems</span> دلوقتي من موبايلك!</h1>
+                <p>اضغط على الأصناف، اعمل خصم، اطبع معاينة فاتورة 80mm بالـ QR Code، وجرّب رادار كشف التلاعب في 10 ثواني!</p>
+                <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
+                    <button id="m-pos" class="btn-main btn-cyan" onclick="setMode('pos')">🛒 وضع السوبر ماركت والمحلات (POS)</button>
+                    <button id="m-cafe" class="btn-main btn-ghost" onclick="setMode('cafe')">☕ وضع الكافيهات والمطاعم (Cafe)</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" style="padding-top:10px;">
+            <div class="container">
+                <div class="sb-grid">
+                    <div class="prod-card" style="--c-acc:#00f2ff; padding:18px !important;">
+                        <h3 style="margin-bottom:10px;color:#00f2ff;" id="sb-title">🛒 اضغط على أي صنف لإضافته للفاتورة:</h3>
+                        <div class="sb-prods" id="sb-prods"></div>
+                        <div style="margin-top:16px;padding:12px;border-radius:14px;background:rgba(255,77,109,0.12);border:1.5px solid rgba(255,77,109,0.45);">
+                            <div style="font-weight:900;color:#fda4af;margin-bottom:4px;">🛡️ رادار كشف السرقة والتلاعب (Live Simulation)</div>
+                            <div id="sb-radar" style="font-size:13px;color:#a7f3d0;">✅ الوضع آمن — جرّب تعمل خصم كبير أو تحذف صنف وشوف الرادار هيصطادك إزاي!</div>
+                        </div>
+                    </div>
+
+                    <div class="prod-card" style="--c-acc:#00f59b; padding:18px !important;">
+                        <h3 style="margin-bottom:10px;color:#00f59b;">🧾 الفاتورة الحالية (<span id="sb-cnt">0</span> صنف)</h3>
+                        <div id="sb-cart" style="min-height:120px;display:grid;gap:8px;margin-bottom:12px;"></div>
+                        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+                            <label style="font-size:13px;">خصم (ج.م):</label>
+                            <input id="sb-disc" type="number" class="inp" value="0" style="width:100px;margin:0;padding:6px;" oninput="renderCart()">
+                            <strong style="margin-right:auto;font-size:20px;color:#00f59b;" id="sb-tot">0 ج.م</strong>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                            <button class="btn-main btn-orange" onclick="printPreview()">🖨️ طباعة فاتورة 80mm</button>
+                            <button class="btn-main btn-ghost" onclick="clearSb()">🗑️ تفريغ</button>
+                        </div>
+                        <div id="sb-rec-box" class="hidden"></div>
+                    </div>
+                </div>
+
+                <div class="prod-card" style="--c-acc:#ff7a18; margin-top:20px; text-align:center; padding:24px !important;">
+                    <h2 style="color:#fff;margin-bottom:6px;">عجبتك السلاسة والسرعة؟ دي 5% بس من قوة السيستم الحقيقي! 🔥</h2>
+                    <p style="color:#cbd5e1;font-size:14px;margin-bottom:14px;">حمّل النسخة الكاملة على كمبيوترك وجرّب كل مزايا الـ VIP مجاناً لمدة 24 ساعة!</p>
+                    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+                        <a href="./index.html" class="btn-main btn-cyan">⬇️ تحميل التجربة المجانية 24 ساعة</a>
+                        <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85/%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D9%84%D8%A7%D9%85%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D8%AA%20%D8%A7%D9%84%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%20%D8%A7%D9%84%D9%84%D8%A7%D9%8A%D9%81%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B3%D8%AA%D9%85!" target="_blank" class="btn-main btn-orange">💬 تواصل واتساب: 01558565832</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="fox-shared-footer"></div>
+    </div>
+
+    <script src="./fox-pages-shell.js"></script>
+    <script>
+        const DATA = {
+            pos: [
+                { id: 1, name: 'زيت كريستال ذرة 1L', price: 95, ic: '🫗' },
+                { id: 2, name: 'نسكافيه كلاسيك 200g', price: 210, ic: '☕' },
+                { id: 3, name: 'شاي العروسة 250g', price: 58, ic: '🍵' },
+                { id: 4, name: 'لبن جهينة 1 لتر', price: 48, ic: '🥛' },
+                { id: 5, name: 'مكرونة إيطاليانو', price: 24, ic: '🍝' },
+                { id: 6, name: 'جبنة دومتي 500g', price: 65, ic: '🧀' },
+            ],
+            cafe: [
+                { id: 11, name: 'سبانش لاتيه مثلج', price: 85, ic: '🧋' },
+                { id: 12, name: 'كابتشينو إيطالي دبل', price: 65, ic: '☕' },
+                { id: 13, name: 'موكا شوكولاتة بلجيكي', price: 90, ic: '🍫' },
+                { id: 14, name: 'كلاسيك تشيز برجر', price: 165, ic: '🍔' },
+                { id: 15, name: 'باستا ألفريدو فراخ', price: 185, ic: '🍝' },
+                { id: 16, name: 'وافل نوتيلا ولوتس', price: 110, ic: '🧇' },
+            ],
+        };
+        let mode = 'pos', cart = [];
+        function setMode(m) {
+            mode = m; cart = [];
+            document.getElementById('m-pos').className = m === 'pos' ? 'btn-main btn-cyan' : 'btn-main btn-ghost';
+            document.getElementById('m-cafe').className = m === 'cafe' ? 'btn-main btn-orange' : 'btn-main btn-ghost';
+            document.getElementById('sb-title').textContent = m === 'pos' ? '🛒 اضغط على أي صنف لإضافته للفاتورة:' : '☕ اضغط على أي مشروب/وجبة لتوجيهها للبار والمطبخ (KDS):';
+            document.getElementById('sb-prods').innerHTML = DATA[m].map(p => `<div class="sb-item" onclick="addSb(${p.id})"><div style="font-size:30px;">${p.ic}</div><div style="font-weight:800;font-size:13px;margin:4px 0;">${p.name}</div><div style="color:#00f59b;font-weight:900;">${p.price} ج.م</div></div>`).join('');
+            renderCart();
+        }
+        function addSb(id) {
+            const p = DATA[mode].find(x => x.id === id); if (!p) return;
+            const ex = cart.find(x => x.id === id);
+            if (ex) ex.qty++; else cart.push({ ...p, qty: 1 });
+            renderCart();
+        }
+        function delSb(idx) {
+            const it = cart[idx]; cart.splice(idx, 1);
+            document.getElementById('sb-radar').innerHTML = `<span style="color:#ff5c7c;font-weight:900;">🚨 تنبيه رادار السرقة:</span> تم رصد حذف الصنف (${it.name}) من الفاتورة الساعة ${new Date().toLocaleTimeString('ar-EG')} — تم تسجيلها في سجل المدير!`;
+            renderCart();
+        }
+        function clearSb() { cart = []; document.getElementById('sb-disc').value = 0; document.getElementById('sb-rec-box').classList.add('hidden'); renderCart(); }
+        function renderCart() {
+            const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
+            const disc = Math.min(sub, Math.max(0, Number(document.getElementById('sb-disc').value) || 0));
+            if (disc >= 50) document.getElementById('sb-radar').innerHTML = `<span style="color:#fbbf24;font-weight:900;">⚠️ تنبيه رادار التلاعب:</span> خصم مرتفع بقيمة (${disc} ج.م) — تم إرسال إشعار فوري لموبايل المدير!`;
+            document.getElementById('sb-cnt').textContent = cart.length;
+            document.getElementById('sb-tot').textContent = `${(sub - disc).toLocaleString('en-US')} ج.م`;
+            document.getElementById('sb-cart').innerHTML = cart.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:#081022;border:1px solid rgba(255,255,255,0.08);"><span><strong>${x.name}</strong> × ${x.qty}</span><span style="display:flex;align-items:center;gap:8px;"><strong style="color:#00f2ff;">${x.price * x.qty} ج.م</strong><button style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:2px 7px;cursor:pointer;" onclick="delSb(${i})">✕</button></span></div>`).join('') || '<div style="text-align:center;color:#64748b;padding:24px;">اضغط على أي صنف على اليمين لتجربة سرعة الكاشير ⚡</div>';
+        }
+        function printPreview() {
+            if (!cart.length) return alert('اضغط على صنف واحد على الأقل للتجربة!');
+            const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
+            const disc = Math.min(sub, Math.max(0, Number(document.getElementById('sb-disc').value) || 0));
+            const box = document.getElementById('sb-rec-box');
+            box.classList.remove('hidden');
+            box.innerHTML = `<div class="sb-rec"><div style="text-align:center;border-bottom:1.5px dashed #333;padding-bottom:8px;margin-bottom:8px;"><strong>🦊 ${mode === 'pos' ? 'سوبر ماركت الفوكس' : 'فوكس لاونج كافيه'}</strong><div style="font-size:11px;">فاتورة ضريبية مبسّطة 80mm • FOX Systems</div></div>${cart.map(x => `<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;"><span>${x.name} × ${x.qty}</span><strong>${x.price * x.qty} ج.م</strong></div>`).join('')}<div style="border-top:1.5px dashed #333;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:900;font-size:15px;"><span>الإجمالي:</span><span>${sub - disc} ج.م</span></div><div style="text-align:center;margin-top:10px;"><img src="https://api.qrserver.com/v1/create-qr-code/?size=75x75&data=https://seka74.github.io/fox-systems/" style="width:70px;height:70px;"><div style="font-size:10px;color:#555;">امسح QR لتقييمنا على Google Maps ⭐</div></div></div>`;
+        }
+        setMode('pos');
+    </script>
+</body>
+</html>
