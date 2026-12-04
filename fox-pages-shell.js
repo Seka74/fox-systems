@@ -10,9 +10,10 @@
     const cartCount = (() => { try { return JSON.parse(localStorage.getItem('fox_store_cart') || '[]').length; } catch { return 0; } })();
 
     const links = [
-        { href: './index.html',    key: 'index.html',    ico: '⚡', short: 'الأنظمة',   label: '⚡ الرئيسية والأنظمة' },
-        { href: './sandbox.html',  key: 'sandbox.html',  ico: '🎮', short: 'جرّب لايف', label: '🎮 جرّب الكاشير لايف' },
-        { href: './tools.html',    key: 'tools.html',    ico: '🎯', short: 'اختار',     label: '🎯 اختار سيستمك وحاسبة التوفير' },
+        { href: './index.html',      key: 'index.html',      ico: '⚡', short: 'الأنظمة',   label: '⚡ الرئيسية والأنظمة' },
+        { href: './sandbox.html',    key: 'sandbox.html',    ico: '🎮', short: 'جرّب لايف', label: '🎮 جرّب الكاشير لايف' },
+        { href: './calculator.html', key: 'calculator.html', ico: '🧮', short: 'الأسعار',   label: '🧮 حاسبة الأسعار والباقات' },
+        { href: './tools.html',      key: 'tools.html',      ico: '🎯', short: 'اختار',     label: '🎯 اختار سيستمك وحاسبة التوفير' },
         { href: './why-fox.html',  key: 'why-fox.html',  ico: '🔥', short: 'ليه FOX',   label: '🔥 ليه FOX؟ والتحقق من الترخيص' },
         { href: './academy.html',  key: 'academy.html',  ico: '🎓', short: 'الأكاديمية', label: '🎓 أكاديمية FOX (يوتيوب)' },
         { href: './hardware.html', key: 'hardware.html', ico: '🖨️', short: 'هاردوير',   label: '🖨️ متجر الهاردوير' },
