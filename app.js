@@ -72,7 +72,11 @@
                 if (snap.exists) {
                     const d = snap.data();
                     if (d.announcement !== undefined) catalog.announcement = d.announcement;
-                    if (Array.isArray(d.liveSystems) && d.liveSystems.length) catalog.liveSystems = d.liveSystems;
+                    if (Array.isArray(d.liveSystems) && d.liveSystems.length) {
+                        const existingIds = new Set(d.liveSystems.map(s => s.id));
+                        const missing = (window.FOX_CATALOG?.liveSystems || []).filter(s => !existingIds.has(s.id));
+                        catalog.liveSystems = [...d.liveSystems, ...missing];
+                    }
                     if (Array.isArray(d.coupons)) catalog.coupons = d.coupons;
                     if (Array.isArray(d.hardwareItems)) catalog.hardwareItems = d.hardwareItems;
                     if (d.hardwareEnabled !== undefined) catalog.hardwareEnabled = d.hardwareEnabled;
