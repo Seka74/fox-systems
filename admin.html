@@ -205,7 +205,16 @@
         let revokedMap = JSON.parse(localStorage.getItem('fox_revoked_map') || '{}');
         let fbDb = null, fbAuth = null, isOwner = true, myPerms = { products: true, coupons: true, hardware: true, orders: true, customers: true };
 
-        try { const ov = JSON.parse(localStorage.getItem('fox_cms_override') || 'null'); if (ov) catalog = { ...catalog, ...ov }; } catch {}
+        function mergeLiveSystems(savedList) {
+            const base = JSON.parse(JSON.stringify(window.FOX_CATALOG?.liveSystems || []));
+            if (!Array.isArray(savedList) || !savedList.length) return base;
+            const ids = new Set(savedList.map(s => s.id));
+            return [...savedList, ...base.filter(s => !ids.has(s.id))];
+        }
+        try {
+            const ov = JSON.parse(localStorage.getItem('fox_cms_override') || 'null');
+            if (ov) { catalog = { ...catalog, ...ov }; catalog.liveSystems = mergeLiveSystems(ov.liveSystems); }
+        } catch {}
         if (window.FOX_FIREBASE_CONFIG?.enabled && window.FOX_FIREBASE_CONFIG.config?.apiKey && window.firebase) {
             if (!firebase.apps.length) firebase.initializeApp(window.FOX_FIREBASE_CONFIG.config);
             fbAuth = firebase.auth(); fbDb = firebase.firestore();
@@ -253,7 +262,11 @@
             if (fbDb) {
                 try {
                     const snap = await fbDb.collection('store_config').doc('catalog').get();
-                    if (snap.exists) catalog = { ...catalog, ...snap.data() };
+                    if (snap.exists) {
+                        const sd = snap.data();
+                        catalog = { ...catalog, ...sd };
+                        catalog.liveSystems = mergeLiveSystems(sd.liveSystems);
+                    }
                     const tSnap = await fbDb.collection('store_config').doc('team').get();
                     if (tSnap.exists) teamMembers = tSnap.data().members || [];
                 } catch {}
