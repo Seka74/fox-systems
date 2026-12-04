@@ -103,10 +103,25 @@
             document.getElementById('sb-prods').innerHTML = DATA[m].map(p => `<div class="sb-item" onclick="addSb(${p.id})"><div style="font-size:30px;">${p.ic}</div><div style="font-weight:800;font-size:13px;margin:4px 0;">${p.name}</div><div style="color:#00f59b;font-weight:900;">${p.price} ج.م</div></div>`).join('');
             renderCart();
         }
+        function beep() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.type = 'sine'; o.frequency.value = 980; g.gain.value = 0.05;
+                o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.06);
+            } catch {}
+        }
         function addSb(id) {
             const p = DATA[mode].find(x => x.id === id); if (!p) return;
             const ex = cart.find(x => x.id === id);
             if (ex) ex.qty++; else cart.push({ ...p, qty: 1 });
+            beep();
+            renderCart();
+        }
+        function chgSb(idx, d) {
+            if (!cart[idx]) return;
+            cart[idx].qty += d;
+            if (cart[idx].qty <= 0) return delSb(idx);
             renderCart();
         }
         function delSb(idx) {
@@ -119,17 +134,18 @@
             const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
             const disc = Math.min(sub, Math.max(0, Number(document.getElementById('sb-disc').value) || 0));
             if (disc >= 50) document.getElementById('sb-radar').innerHTML = `<span style="color:#fbbf24;font-weight:900;">⚠️ تنبيه رادار التلاعب:</span> خصم مرتفع بقيمة (${disc} ج.م) — تم إرسال إشعار فوري لموبايل المدير!`;
-            document.getElementById('sb-cnt').textContent = cart.length;
+            document.getElementById('sb-cnt').textContent = cart.reduce((s, x) => s + x.qty, 0);
             document.getElementById('sb-tot').textContent = `${(sub - disc).toLocaleString('en-US')} ج.م`;
-            document.getElementById('sb-cart').innerHTML = cart.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:#081022;border:1px solid rgba(255,255,255,0.08);"><span><strong>${x.name}</strong> × ${x.qty}</span><span style="display:flex;align-items:center;gap:8px;"><strong style="color:#00f2ff;">${x.price * x.qty} ج.م</strong><button style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:2px 7px;cursor:pointer;" onclick="delSb(${i})">✕</button></span></div>`).join('') || '<div style="text-align:center;color:#64748b;padding:24px;">اضغط على أي صنف على اليمين لتجربة سرعة الكاشير ⚡</div>';
+            document.getElementById('sb-cart').innerHTML = cart.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:#081022;border:1px solid rgba(255,255,255,0.08);gap:6px;"><span><strong>${x.name}</strong></span><span style="display:flex;align-items:center;gap:6px;"><button style="background:#1e293b;color:#fff;border:none;border-radius:6px;width:24px;height:24px;cursor:pointer;font-weight:900;" onclick="chgSb(${i},1)">+</button><strong>${x.qty}</strong><button style="background:#1e293b;color:#fff;border:none;border-radius:6px;width:24px;height:24px;cursor:pointer;font-weight:900;" onclick="chgSb(${i},-1)">−</button><strong style="color:#00f2ff;min-width:56px;text-align:left;">${x.price * x.qty} ج.م</strong><button style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:2px 7px;cursor:pointer;" onclick="delSb(${i})">✕</button></span></div>`).join('') || '<div style="text-align:center;color:#64748b;padding:24px;">اضغط على أي صنف على اليمين لتجربة سرعة الكاشير ⚡</div>';
         }
+        const LOCAL_QR_SVG = `<svg viewBox="0 0 21 21" width="70" height="70" style="display:inline-block;background:#fff;padding:3px;border:1px solid #ddd;border-radius:6px;" xmlns="http://www.w3.org/2000/svg"><path fill="#111" d="M0,0h7v7H0z M1,1v5h5V1z M2,2h3v3H2z M14,0h7v7h-7z M15,1v5h5V1z M16,2h3v3h-3z M0,14h7v7H0z M1,15v5h5v-5z M2,16h3v3H2z M9,1h2v2H9z M9,5h2v4H9z M12,3h1v3h-1z M8,10h5v2H8z M14,9h3v2h-3z M18,9h3v3h-3z M10,14h3v3h-3z M15,14h2v2h-2z M18,15h3v2h-3z M13,18h3v3h-3z M18,18h3v3h-3z"/></svg>`;
         function printPreview() {
             if (!cart.length) return alert('اضغط على صنف واحد على الأقل للتجربة!');
             const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
             const disc = Math.min(sub, Math.max(0, Number(document.getElementById('sb-disc').value) || 0));
             const box = document.getElementById('sb-rec-box');
             box.classList.remove('hidden');
-            box.innerHTML = `<div class="sb-rec"><div style="text-align:center;border-bottom:1.5px dashed #333;padding-bottom:8px;margin-bottom:8px;"><strong>🦊 ${mode === 'pos' ? 'سوبر ماركت الفوكس' : 'فوكس لاونج كافيه'}</strong><div style="font-size:11px;">فاتورة ضريبية مبسّطة 80mm • FOX Systems</div></div>${cart.map(x => `<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;"><span>${x.name} × ${x.qty}</span><strong>${x.price * x.qty} ج.م</strong></div>`).join('')}<div style="border-top:1.5px dashed #333;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:900;font-size:15px;"><span>الإجمالي:</span><span>${sub - disc} ج.م</span></div><div style="text-align:center;margin-top:10px;"><img src="https://api.qrserver.com/v1/create-qr-code/?size=75x75&data=https://seka74.github.io/fox-systems/" style="width:70px;height:70px;"><div style="font-size:10px;color:#555;">امسح QR لتقييمنا على Google Maps ⭐</div></div></div>`;
+            box.innerHTML = `<div class="sb-rec"><div style="text-align:center;border-bottom:1.5px dashed #333;padding-bottom:8px;margin-bottom:8px;"><strong>🦊 ${mode === 'pos' ? 'سوبر ماركت الفوكس' : 'فوكس لاونج كافيه'}</strong><div style="font-size:11px;">فاتورة ضريبية مبسّطة 80mm • FOX Systems</div></div>${cart.map(x => `<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;"><span>${x.name} × ${x.qty}</span><strong>${x.price * x.qty} ج.م</strong></div>`).join('')}${disc > 0 ? `<div style="display:flex;justify-content:space-between;font-size:12px;color:#b91c1c;"><span>خصم:</span><span>-${disc} ج.م</span></div>` : ''}<div style="border-top:1.5px dashed #333;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:900;font-size:15px;"><span>الإجمالي:</span><span>${sub - disc} ج.م</span></div><div style="text-align:center;margin-top:10px;">${LOCAL_QR_SVG}<div style="font-size:10px;color:#555;margin-top:3px;">امسح QR لتقييمنا على Google Maps ⭐</div></div></div>`;
         }
         setMode('pos');
     </script>
