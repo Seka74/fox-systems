@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧮 حاسبة الأسعار والباقات والإضافات التفاعلية — FOX Systems</title>
+    <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Changa:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./store-pro.css">
+    <style>
+        .calc-grid { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; align-items:start; }
+        @media (max-width:860px) { .calc-grid { grid-template-columns:1fr; } }
+        .sys-opts { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; margin-bottom:14px; }
+        .opt-card { background:#081124; border:1.5px solid rgba(255,255,255,0.12); border-radius:14px; padding:12px; cursor:pointer; text-align:center; transition:all .15s; }
+        .opt-card.sel { border-color:#00f2ff; background:rgba(0,242,255,0.12); box-shadow:0 0 20px rgba(0,242,255,0.2); }
+        .addon-row { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#070e1f; border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 12px; margin-bottom:8px; flex-wrap:wrap; }
+        .sum-box { position:sticky; top:110px; }
+        .save-banner { background:rgba(0,245,155,0.12); border:1.5px solid rgba(0,245,155,0.45); border-radius:14px; padding:12px; margin:12px 0; text-align:center; }
+    </style>
+</head>
+<body>
+    <div class="fox-fixed-bg"><div class="fox-bg-halo"></div><img src="./assets/fox-logo.jpg" class="fox-bg-logo" alt="" onerror="this.style.display='none'"></div>
+    <div class="page-wrap">
+        <div id="fox-shared-header"></div>
+        <section class="hero" style="padding:28px 0 12px;">
+            <div class="container">
+                <div class="hero-badge">🧮 فصّل باقتك بنفسك • ترخيص دائم + إضافات بمدة مرنة!</div>
+                <h1>حاسبة أسعار <span>FOX Systems</span> التفاعلية</h1>
+                <p>اختر نشاطك، حدد الباقة، واختار الإضافات اللي محتاجها بالمدة اللي تناسبك (شهر / 3 شهور / سنة / مدى الحياة) — وشوف هتوفر كام عن الاشتراكات الشهرية!</p>
+            </div>
+        </section>
+
+        <section class="sec" style="padding-top:10px;">
+            <div class="container">
+                <div class="calc-grid">
+                    <div>
+                        <div class="prod-card" style="--c-acc:#00f2ff; padding:18px !important; margin-bottom:14px;">
+                            <h3 style="color:#00f2ff;margin-bottom:10px;">1️⃣ اختر السيستم المناسب لنشاطك:</h3>
+                            <div class="sys-opts" id="sys-opts"></div>
+
+                            <h3 style="color:#00f59b;margin:14px 0 10px;">2️⃣ اختر الباقة الأساسية (ترخيص دائم مدى الحياة ♾️):</h3>
+                            <div class="sys-opts" id="tier-opts"></div>
+                        </div>
+
+                        <div class="prod-card" style="--c-acc:#fbbf24; padding:18px !important;">
+                            <h3 style="color:#fbbf24;margin-bottom:4px;">3️⃣ إضافات ذكية اختيارية بمدة مرنة (سيريالات ADD-...):</h3>
+                            <p style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;">تقدر تاخد السيستم الأساسي مدى الحياة وتفعل أي إضافة من دول لشهر واحد أو 3 شهور أو سنة حسب احتياجك!</p>
+                            <div id="addon-opts"></div>
+                        </div>
+                    </div>
+
+                    <div class="sum-box">
+                        <div class="prod-card" style="--c-acc:#00f59b; padding:20px !important;">
+                            <h3 style="color:#00f59b;margin-bottom:12px;">🧾 ملخص عرض السعر الفوري</h3>
+                            <div id="sum-lines" style="display:grid;gap:8px;font-size:13.5px;margin-bottom:12px;"></div>
+                            <div style="display:flex;gap:8px;margin-bottom:10px;">
+                                <input id="cp-in" class="inp" placeholder="كود خصم (جرّب FOX20)" style="margin:0;padding:8px 10px;text-transform:uppercase;" oninput="recalc()">
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:#070e1f;border-radius:14px;border:1.5px solid rgba(0,245,155,0.4);">
+                                <span style="font-weight:800;">الإجمالي الصافي:</span>
+                                <strong id="sum-total" style="font-size:24px;color:#00f59b;">0 ج.م</strong>
+                            </div>
+                            <div class="save-banner">
+                                <div style="font-size:12px;color:#a7f3d0;">💰 مقارنة بالبرامج ذات الاشتراك الشهري (750 ج.م/شهر لمدة سنتين = 18,000 ج.م):</div>
+                                <div id="sum-save" style="font-size:18px;font-weight:900;color:#00f59b;margin-top:4px;">هتوفر 0 ج.م!</div>
+                            </div>
+                            <a id="btn-wa-order" href="#" target="_blank" class="btn-main btn-wa" style="width:100%;justify-content:center;font-size:15px;">💬 إرسال هذا العرض وطلب التفعيل واتساب</a>
+                            <a id="btn-dl-trial" href="./index.html" class="btn-main btn-ghost" style="width:100%;justify-content:center;margin-top:8px;">⬇️ تحميل التجربة المجانية 24 ساعة أولاً</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="fox-shared-footer"></div>
+    </div>
+
+    <script src="./fox-pages-shell.js"></script>
+    <script>
+        const SYSTEMS = [
+            { id: 'fox-pos',    ic: '🛒', name: 'FOX POS (محلات وسوبر ماركت)', dl: 'https://seka74.github.io/fox-pos/',    prices: { basic: 3500, pro: 4900, vip: 6500 } },
+            { id: 'fox-cafe',   ic: '☕', name: 'FOX Cafe (كافيهات ومطاعم)',   dl: 'https://seka74.github.io/fox-cafe/',   prices: { basic: 4000, pro: 5500, vip: 7000 } },
+            { id: 'fox-cyber',  ic: '🎮', name: 'FOX Cyber (بلايستيشن وسايبر)',dl: 'https://seka74.github.io/fox-cyber/',  prices: { basic: 3500, pro: 4800, vip: 6200 } },
+            { id: 'fox-mobile', ic: '📱', name: 'FOX Mobile (موبايل وصيانة)',  dl: 'https://seka74.github.io/fox-mobile/', prices: { basic: 3800, pro: 5200, vip: 6800 } },
+            { id: 'fox-dental', ic: '🦷', name: 'FOX Dental (عيادات الأسنان)', dl: 'https://seka74.github.io/fox-dental/', prices: { basic: 4500, pro: 6000, vip: 7500 } },
+            { id: 'fox-gym',    ic: '🏋️', name: 'FOX Gym (الجيم والنوادي)',    dl: 'https://seka74.github.io/fox-gym/',    prices: { basic: 3800, pro: 5200, vip: 6800 } },
+        ];
+        const TIERS = [
+            { id: 'basic', name: 'Basic أساسية', desc: 'أوفلاين 100% جهاز واحد مدى الحياة' },
+            { id: 'pro',   name: 'Pro احترافية', desc: 'LAN + Drive + تليجرام + ورديات' },
+            { id: 'vip',   name: 'VIP الشاملة',  desc: 'كل Pro + متابعة الموبايل VIP' },
+        ];
+        const ADDONS = [
+            { id: 'live',     ic: '👑', name: 'تطبيق الموبايل لايف (FOX Live v3 2-Way)', month: 150, q3: 390, y1: 1200, life: 2200 },
+            { id: 'scanner',  ic: '📱', name: 'سكانر الباركود من الموبايل (Phone Scanner)', month: 80, q3: 200, y1: 600, life: 1000 },
+            { id: 'radar',    ic: '🛡️', name: 'رادار كشف السرقة والتلاعب (Anti-Theft)', month: 90, q3: 220, y1: 700, life: 1200 },
+            { id: 'ai',       ic: '🧠', name: 'مستشار الأعمال الذكي (AI Insights)', month: 80, q3: 200, y1: 600, life: 1000 },
+            { id: 'display',  ic: '🖥️', name: 'شاشة العميل التانية (Customer Display)', month: 70, q3: 180, y1: 500, life: 900 },
+            { id: 'qrmenu',   ic: '🍽️', name: 'منيو QR الرقمي + QR أسفل الفواتير', month: 70, q3: 180, y1: 500, life: 900 },
+        ];
+        const DUR_LBL = { none: 'غير مضاف', month: 'شهر واحد', q3: '3 شهور', y1: 'سنة كاملة', life: 'مدى الحياة ♾️' };
+
+        let selSys = SYSTEMS[0].id, selTier = 'basic';
+        const selAddons = {}; ADDONS.forEach(a => selAddons[a.id] = 'none');
+
+        function renderPickers() {
+            document.getElementById('sys-opts').innerHTML = SYSTEMS.map(s => `
+                <div class="opt-card ${s.id === selSys ? 'sel' : ''}" onclick="selSys='${s.id}';renderPickers();recalc()">
+                    <div style="font-size:28px;">${s.ic}</div>
+                    <div style="font-weight:900;font-size:13px;margin-top:4px;">${s.name}</div>
+                </div>`).join('');
+            const curS = SYSTEMS.find(s => s.id === selSys);
+            document.getElementById('tier-opts').innerHTML = TIERS.map(t => `
+                <div class="opt-card ${t.id === selTier ? 'sel' : ''}" onclick="selTier='${t.id}';renderPickers();recalc()">
+                    <div style="font-weight:900;color:#00f59b;">${t.name}</div>
+                    <div style="font-size:11px;color:#94a3b8;margin:4px 0;">${t.desc}</div>
+                    <div style="font-weight:900;font-size:16px;color:#fff;">${curS.prices[t.id].toLocaleString('en-US')} ج.م</div>
+                </div>`).join('');
+            document.getElementById('addon-opts').innerHTML = ADDONS.map(a => `
+                <div class="addon-row">
+                    <div style="font-weight:800;font-size:13.5px;">${a.ic} ${a.name}</div>
+                    <select class="inp" style="width:auto;margin:0;padding:6px 10px;font-size:12.5px;" onchange="selAddons['${a.id}']=this.value;recalc()">
+                        <option value="none" ${selAddons[a.id]==='none'?'selected':''}>— بدون —</option>
+                        <option value="month" ${selAddons[a.id]==='month'?'selected':''}>شهر (${a.month} ج.م)</option>
+                        <option value="q3" ${selAddons[a.id]==='q3'?'selected':''}>3 شهور (${a.q3} ج.م)</option>
+                        <option value="y1" ${selAddons[a.id]==='y1'?'selected':''}>سنة (${a.y1} ج.م)</option>
+                        <option value="life" ${selAddons[a.id]==='life'?'selected':''}>مدى الحياة (${a.life} ج.م)</option>
+                    </select>
+                </div>`).join('');
+        }
+
+        function recalc() {
+            const s = SYSTEMS.find(x => x.id === selSys);
+            const t = TIERS.find(x => x.id === selTier);
+            let sub = s.prices[selTier];
+            const lines = [`<div style="display:flex;justify-content:space-between;"><span>${s.ic} ${s.name} (${t.name})</span><strong>${sub.toLocaleString('en-US')} ج.م</strong></div>`];
+            const waAddons = [];
+            for (const a of ADDONS) {
+                const dur = selAddons[a.id];
+                if (dur && dur !== 'none') {
+                    const p = a[dur];
+                    sub += p;
+                    lines.push(`<div style="display:flex;justify-content:space-between;color:#fde68a;"><span>+ ${a.name} (${DUR_LBL[dur]})</span><strong>${p.toLocaleString('en-US')} ج.م</strong></div>`);
+                    waAddons.push(`- ${a.name} (${DUR_LBL[dur]}): ${p} ج.م`);
+                }
+            }
+            const cp = (document.getElementById('cp-in').value || '').trim().toUpperCase();
+            let disc = 0;
+            if (cp === 'FOX20') {
+                disc = Math.round(sub * 0.10);
+                lines.push(`<div style="display:flex;justify-content:space-between;color:#34d399;"><span>🎁 خصم كوبون FOX20 (10%)</span><strong>-${disc.toLocaleString('en-US')} ج.م</strong></div>`);
+            }
+            const total = Math.max(0, sub - disc);
+            const save = Math.max(0, 18000 - total);
+            document.getElementById('sum-lines').innerHTML = lines.join('');
+            document.getElementById('sum-total').textContent = `${total.toLocaleString('en-US')} ج.م`;
+            document.getElementById('sum-save').textContent = `هتوفر ${save.toLocaleString('en-US')} ج.م في أول سنتين! 🔥`;
+            document.getElementById('btn-dl-trial').href = s.dl;
+
+            const msg = `السلام عليكم م/ السيد علام، عملت عرض سعر من حاسبة موقع FOX Systems:\n`
+                + `• السيستم: ${s.name}\n• الباقة: ${t.name} (مدى الحياة)\n`
+                + (waAddons.length ? `• الإضافات المختارة:\n${waAddons.join('\n')}\n` : '')
+                + (disc > 0 ? `• كوبون الخصم: FOX20 (-${disc} ج.م)\n` : '')
+                + `• الإجمالي النهائي: ${total.toLocaleString('en-US')} ج.م\nعايز أبدأ التفعيل والتجربة!`;
+            document.getElementById('btn-wa-order').href = `https://wa.me/201558565832?text=${encodeURIComponent(msg)}`;
+        }
+        renderPickers(); recalc();
+    </script>
+</body>
+</html>
