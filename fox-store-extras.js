@@ -64,6 +64,7 @@
                                     <option value="fox-cyber">🎮 بلايستيشن PS5 / سايبر / لاونج</option>
                                     <option value="fox-mobile">📱 محل موبايل / مركز صيانة / إكسسوارات</option>
                                     <option value="fox-dental">🦷 عيادة أو مركز أسنان</option>
+                                    <option value="fox-gym">🏋️ جيم / نادي رياضي / مركز لياقة</option>
                                 </select>
                             </div>
                             <div>
@@ -263,7 +264,7 @@
         const pcs = document.getElementById('qz-pcs').value;
         const live = document.getElementById('qz-live').value;
         const tier = live === 'yes' ? 'vip' : (pcs === 'multi' ? 'pro' : 'basic');
-        const names = { 'fox-pos': 'FOX POS — ERP', 'fox-cafe': 'FOX Cafe & Restaurant', 'fox-cyber': 'FOX Cyber & PS5', 'fox-mobile': 'FOX Mobile & Repair', 'fox-dental': 'FOX Dental Clinic' };
+        const names = { 'fox-pos': 'FOX POS — ERP', 'fox-cafe': 'FOX Cafe & Restaurant', 'fox-cyber': 'FOX Cyber & PS5', 'fox-mobile': 'FOX Mobile & Repair', 'fox-dental': 'FOX Dental Clinic', 'fox-gym': 'FOX Gym & Fitness Club' };
         const tierAr = { basic: 'Basic الأساسية', pro: 'Pro الاحترافية (شبكة LAN + Drive)', vip: 'VIP الشاملة (متابعة الموبايل لايف كل 5 ثواني 👑)' };
         const box = document.getElementById('qz-res');
         box.innerHTML = `
