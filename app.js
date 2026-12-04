@@ -18,6 +18,7 @@
         'fox-cyber':  { imageUrl: './assets/cards/fox-cyber.jpg',  demoVideo: './assets/demos/fox-cyber.mp4' },
         'fox-mobile': { imageUrl: './assets/cards/fox-mobile.jpg', demoVideo: './assets/demos/fox-mobile.mp4' },
         'fox-dental': { imageUrl: './assets/cards/fox-dental.jpg', demoVideo: './assets/demos/fox-dental.mp4' },
+        'fox-gym':    { imageUrl: './assets/cards/fox-gym.jpg',    demoVideo: './assets/demos/fox-gym.mp4' },
     };
 
     const SYSTEM_TIER_COPY = {
