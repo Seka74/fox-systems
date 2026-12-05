@@ -57,6 +57,10 @@ window.FOX_CATALOG = {
         { code: 'FOX20', type: 'percent', value: 20, active: true, label: 'خصم 20% بمناسبة الإطلاق' },
         { code: 'VIP500', type: 'fixed', value: 500, active: true, label: 'خصم 500 ج.م على باقات VIP' },
     ],
+    marketers: [
+        // يضاف هنا أكواد المسوّقين من لوحة الأدمن (admin.html -> 🤝 المسوّقين والأكواد)
+        // مثال: { code: 'AHMED10', name: 'أحمد محمد', phone: '01000000000', discountPct: 10, commissionPct: 25, active: true, createdAt: '2026-12-05' }
+    ],
     liveSystems: [
         {
             id: 'fox-pos',
