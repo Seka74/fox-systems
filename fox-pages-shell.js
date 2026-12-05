@@ -6,6 +6,36 @@
  * - Mobile Bottom App Bar + Floating Back-to-Top Neon Button on ALL 6 pages
  */
 (function () {
+    // 0. Global Marketer Referral Code Capture (?ref=CODE or ?code=CODE) — persists 30 days across ALL pages
+    const REF_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+    (function captureRef() {
+        try {
+            const sp = new URLSearchParams(location.search);
+            const raw = (sp.get('ref') || sp.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+            if (raw && raw.length >= 2 && raw.length <= 24) {
+                localStorage.setItem('fox_ref_code', raw);
+                localStorage.setItem('fox_ref_ts', String(Date.now()));
+            }
+        } catch {}
+    })();
+    window.FOX_GET_REF = function () {
+        try {
+            const c = (localStorage.getItem('fox_ref_code') || '').trim().toUpperCase();
+            const ts = Number(localStorage.getItem('fox_ref_ts') || 0);
+            if (!c) return '';
+            if (ts && (Date.now() - ts) > REF_TTL_MS) {
+                localStorage.removeItem('fox_ref_code');
+                localStorage.removeItem('fox_ref_ts');
+                return '';
+            }
+            return c;
+        } catch { return ''; }
+    };
+    window.FOX_CLEAR_REF = function () {
+        try { localStorage.removeItem('fox_ref_code'); localStorage.removeItem('fox_ref_ts'); } catch {}
+        document.getElementById('fox-ref-banner')?.remove();
+    };
+
     const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     const cartCount = (() => { try { return JSON.parse(localStorage.getItem('fox_store_cart') || '[]').length; } catch { return 0; } })();
 
@@ -97,5 +127,17 @@
         b.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         document.body.appendChild(b);
         window.addEventListener('scroll', () => { b.classList.toggle('show', window.scrollY > 340); }, { passive: true });
+    }
+
+    // 5. Active Partner Referral Banner (shown on any page when ?ref=CODE is stored)
+    const activeRef = window.FOX_GET_REF();
+    if (activeRef && !document.getElementById('fox-ref-banner')) {
+        const refBar = document.createElement('div');
+        refBar.id = 'fox-ref-banner';
+        refBar.style.cssText = 'background:linear-gradient(90deg,rgba(0,245,155,0.16),rgba(0,229,255,0.14));border-bottom:1px solid rgba(0,245,155,0.45);color:#d1fae5;padding:7px 14px;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;';
+        refBar.innerHTML = `<span>🎁 كود خصم المسوّق <strong style="color:#00f59b;font-family:var(--mono,monospace);direction:ltr;display:inline-block;">${activeRef}</strong> مفعّل تلقائياً — خصم إضافي محفوظ على طلبك في السلة وحاسبة الأسعار!</span><button onclick="FOX_CLEAR_REF()" title="إلغاء الكود" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:6px;padding:1px 7px;cursor:pointer;font-size:12px;">×</button>`;
+        const headerEl = document.querySelector('.store-header');
+        if (headerEl && headerEl.parentNode) headerEl.parentNode.insertBefore(refBar, headerEl.nextSibling);
+        else document.body.insertBefore(refBar, document.body.firstChild);
     }
 })();
