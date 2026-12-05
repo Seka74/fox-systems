@@ -57,6 +57,7 @@
                             <input id="pt-name" class="inp" placeholder="الاسم الكامل *">
                             <input id="pt-phone" class="inp" placeholder="رقم الواتساب *">
                             <input id="pt-city" class="inp" placeholder="المحافظة / المدينة *">
+                            <input id="pt-code" class="inp" placeholder="الكود الشخصي المقترح ليك (اختياري، مثال: AHMED10)" style="text-transform:uppercase;">
                             <select id="pt-role" class="inp">
                                 <option>مسوّق أونلاين / سوشيال ميديا (من البيت)</option>
                                 <option>سيلز ميداني / مبيعات حرة</option>
@@ -77,7 +78,8 @@
                 <div class="sec-head"><h2>مميزات شريك <span>FOX Systems</span></h2></div>
                 <div class="specs-grid">
                     <div class="spec-card"><div style="font-size:32px;">💰</div><strong style="color:#00f59b;display:block;margin:6px 0;">عمولة 25% فورية</strong><p style="font-size:13px;color:var(--muted);">استلم عمولتك فوراً وقت التفعيل بدون انتظار نهاية الشهر.</p></div>
-                    <div class="spec-card"><div style="font-size:32px;">🎬</div><strong style="color:#00f2ff;display:block;margin:6px 0;">فيديوهات وديزاينات جاهزة</strong><p style="font-size:13px;color:var(--muted);">بنسلمك فيديوهات الديمو الـ 5 والتصاميم عشان تسوّق بيها بسهولة.</p></div>
+                    <div class="spec-card"><div style="font-size:32px;">🎟️</div><strong style="color:#ff7a18;display:block;margin:6px 0;">كود خصم ورابط تتبّع خاص بك</strong><p style="font-size:13px;color:var(--muted);">بنفعّلك كودك الشخصي (<code style="color:#00f2ff;">?ref=YOURCODE</code>) يدي عميلك خصم 10% ويثبّت عمولتك تلقائياً 100%!</p></div>
+                    <div class="spec-card"><div style="font-size:32px;">🎬</div><strong style="color:#00f2ff;display:block;margin:6px 0;">شنطة المسوّق جاهزة بالكامل</strong><p style="font-size:13px;color:var(--muted);">بنسلمك فيديوهات الديمو والريلز والتصاميم والسكريبتات الجاهزة للـ 6 أنظمة.</p></div>
                     <div class="spec-card"><div style="font-size:32px;">🛠️</div><strong style="color:#ffd166;display:block;margin:6px 0;">الدعم الفني علينا بالكامل</strong><p style="font-size:13px;color:var(--muted);">أنت بتجيب العميل وإحنا بنتولى التفعيل والتحديثات والدعم.</p></div>
                     <div class="spec-card"><div style="font-size:32px;">🏅</div><strong style="color:#c06eff;display:block;margin:6px 0;">شهادة ترخيص رسمية للعميل</strong><p style="font-size:13px;color:var(--muted);">عميلك بيستلم شهادة ضمان رسمية ترفع مصداقيتك قدامه 100%.</p></div>
                 </div>
@@ -101,9 +103,10 @@
             const n = document.getElementById('pt-name').value.trim();
             const ph = document.getElementById('pt-phone').value.trim();
             const c = document.getElementById('pt-city').value.trim();
+            const code = (document.getElementById('pt-code')?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
             const r = document.getElementById('pt-role').value;
             if (!n || !ph) return alert('اكتب اسمك ورقم الواتساب');
-            const msg = `السلام عليكم م/ السيد علام 🤝\nطلب انضمام كـ *موزع معتمد لـ FOX Systems*\n👤 الاسم: ${n}\n📱 الواتساب: ${ph}\n📍 المحافظة: ${c || '-'}\n💼 المجال: ${r}`;
+            const msg = `السلام عليكم م/ السيد علام 🤝\nطلب انضمام كـ *موزع معتمد لـ FOX Systems*\n👤 الاسم: ${n}\n📱 الواتساب: ${ph}\n📍 المحافظة: ${c || '-'}\n💼 المجال: ${r}` + (code ? `\n🎟️ الكود المقترح: ${code}` : '');
             window.open(`https://wa.me/201558565832?text=${encodeURIComponent(msg)}`, '_blank');
         }
         calcPartner();
