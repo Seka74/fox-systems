@@ -3,12 +3,65 @@
  */
 (function () {
     let catalog = JSON.parse(JSON.stringify(window.FOX_CATALOG || {}));
+    try {
+        const ov = JSON.parse(localStorage.getItem('fox_cms_override') || 'null');
+        if (ov) {
+            if (Array.isArray(ov.coupons)) catalog.coupons = ov.coupons;
+            if (Array.isArray(ov.marketers)) catalog.marketers = ov.marketers;
+        }
+    } catch {}
     let cardTiers = {};
     let activeCat = 'all';
     let cart = JSON.parse(localStorage.getItem('fox_store_cart') || '[]');
     let coupon = null;
     let currentUser = null;
     let fbAuth = null, fbDb = null;
+
+    function getActiveRefCode() {
+        try {
+            const sp = new URLSearchParams(location.search);
+            const raw = (sp.get('ref') || sp.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+            if (raw && raw.length >= 2 && raw.length <= 24) {
+                localStorage.setItem('fox_ref_code', raw);
+                localStorage.setItem('fox_ref_ts', String(Date.now()));
+                return raw;
+            }
+            if (typeof window.FOX_GET_REF === 'function') return window.FOX_GET_REF();
+            return (localStorage.getItem('fox_ref_code') || '').trim().toUpperCase();
+        } catch { return ''; }
+    }
+
+    function resolveDiscountCode(rawCode) {
+        const c = String(rawCode || '').trim().toUpperCase();
+        if (!c) return null;
+        const m = (catalog.marketers || []).find(x => x.active !== false && String(x.code || '').trim().toUpperCase() === c);
+        if (m) {
+            return {
+                code: String(m.code).trim().toUpperCase(),
+                type: 'percent',
+                value: Number(m.discountPct ?? 10),
+                isMarketer: true,
+                marketerName: m.name || 'مسوّق FOX',
+                marketerPhone: m.phone || '',
+                commissionPct: Number(m.commissionPct ?? 25),
+            };
+        }
+        const cp = (catalog.coupons || []).find(x => x.active !== false && String(x.code || '').trim().toUpperCase() === c);
+        if (cp) return { ...cp, code: String(cp.code).trim().toUpperCase(), isMarketer: false };
+        return null;
+    }
+
+    function autoApplyRefCode() {
+        if (coupon) return;
+        const ref = getActiveRefCode();
+        if (!ref) return;
+        const matched = resolveDiscountCode(ref);
+        if (matched) {
+            coupon = matched;
+            const inp = document.getElementById('cp-in');
+            if (inp && !inp.value) inp.value = matched.code;
+        }
+    }
 
     const num = (n) => Number(n || 0).toLocaleString('en-US');
 
@@ -78,8 +131,10 @@
                         catalog.liveSystems = [...d.liveSystems, ...missing];
                     }
                     if (Array.isArray(d.coupons)) catalog.coupons = d.coupons;
+                    if (Array.isArray(d.marketers)) catalog.marketers = d.marketers;
                     if (Array.isArray(d.hardwareItems)) catalog.hardwareItems = d.hardwareItems;
                     if (d.hardwareEnabled !== undefined) catalog.hardwareEnabled = d.hardwareEnabled;
+                    autoApplyRefCode();
                     renderStore();
                 }
             });
@@ -289,36 +344,74 @@
         document.getElementById('cart-cnt').textContent = cart.length;
         openCart();
     };
-    window.openCart = () => { renderCart(); document.getElementById('cart-drawer').classList.remove('hidden'); if (currentUser && !document.getElementById('co-name').value) document.getElementById('co-name').value = currentUser.name; };
+    window.openCart = () => { autoApplyRefCode(); renderCart(); document.getElementById('cart-drawer').classList.remove('hidden'); if (currentUser && !document.getElementById('co-name').value) document.getElementById('co-name').value = currentUser.name; };
     window.closeCart = () => document.getElementById('cart-drawer').classList.add('hidden');
     window.openAuth = () => { updateAuthUI(); document.getElementById('auth-modal').classList.remove('hidden'); };
     window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
     function renderCart() {
         const l = document.getElementById('cart-list'), sum = document.getElementById('cart-sum');
+        const cpInp = document.getElementById('cp-in');
+        if (cpInp && coupon && !cpInp.value) cpInp.value = coupon.code;
         if (!cart.length) { l.innerHTML = '<div style="text-align:center;color:#64748b;padding:30px;">السلة فارغة حالياً</div>'; sum.innerHTML = 'الإجمالي: <strong>0 ج.م</strong>'; return; }
         l.innerHTML = cart.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#0e1a30;padding:10px;border-radius:10px;margin-bottom:8px;"><div><strong>${x.title}</strong><div style="color:var(--green);font-size:13px;font-family:var(--mono);">${num(x.price)} ج.م</div></div><button style="background:var(--red);color:#fff;border:none;border-radius:7px;padding:4px 9px;cursor:pointer;" onclick="cart.splice(${i},1);localStorage.setItem('fox_store_cart',JSON.stringify(cart));document.getElementById('cart-cnt').textContent=cart.length;renderCart()">حذف</button></div>`).join('');
         const sub = cart.reduce((a, b) => a + b.price, 0);
         const disc = coupon ? (coupon.type === 'percent' ? Math.round(sub * coupon.value / 100) : Math.min(sub, Number(coupon.value))) : 0;
-        sum.innerHTML = `<div>المجموع: <strong class="font-mono">${num(sub)} ج.م</strong></div>${disc>0?`<div style="color:var(--gold);">خصم (${coupon.code}): <strong>-${num(disc)} ج.م</strong></div>`:''}<div style="font-size:17px;color:var(--green);margin-top:4px;">الإجمالي: <strong style="font-family:var(--mono);">${num(Math.max(0,sub-disc))} ج.م</strong></div>`;
+        const discLabel = coupon?.isMarketer
+            ? `🤝 كود المسوّق (${coupon.code} — خصم ${coupon.value}%)`
+            : `🎁 خصم (${coupon?.code || ''})`;
+        sum.innerHTML = `<div>المجموع: <strong class="font-mono">${num(sub)} ج.م</strong></div>${disc>0?`<div style="color:var(--gold);">${discLabel}: <strong>-${num(disc)} ج.م</strong></div>`:''}<div style="font-size:17px;color:var(--green);margin-top:4px;">الإجمالي: <strong style="font-family:var(--mono);">${num(Math.max(0,sub-disc))} ج.م</strong></div>`;
     }
     window.applyCoupon = () => {
         const c = (document.getElementById('cp-in').value || '').trim().toUpperCase();
-        coupon = (catalog.coupons || []).find(x => x.active !== false && x.code.toUpperCase() === c) || null;
-        alert(coupon ? `تم تطبيق كوبون ${coupon.code} بنجاح!` : 'كوبون غير صالح');
+        coupon = resolveDiscountCode(c);
+        if (coupon?.isMarketer) {
+            try { localStorage.setItem('fox_ref_code', coupon.code); localStorage.setItem('fox_ref_ts', String(Date.now())); } catch {}
+            alert(`✅ تم تطبيق كود المسوّق ${coupon.code} بنجاح — خصم ${coupon.value}%!`);
+        } else {
+            alert(coupon ? `✅ تم تطبيق كوبون ${coupon.code} بنجاح!` : '❌ كود غير صالح أو غير مفعّل');
+        }
         renderCart();
     };
     window.checkoutOrder = async () => {
         if (!cart.length) return alert('السلة فارغة!');
         const name = document.getElementById('co-name').value.trim(), phone = document.getElementById('co-phone').value.trim();
         if (!name || !phone) return alert('أدخل الاسم ورقم الواتساب');
+        autoApplyRefCode();
         const sub = cart.reduce((a, b) => a + b.price, 0);
         const disc = coupon ? (coupon.type === 'percent' ? Math.round(sub * coupon.value / 100) : Math.min(sub, Number(coupon.value))) : 0;
         const total = Math.max(0, sub - disc);
+        const marketerCommission = coupon?.isMarketer ? Math.round(total * (coupon.commissionPct || 25) / 100) : 0;
         const orderNo = 'FOX-' + Math.floor(100000 + Math.random() * 900000);
-        const obj = { orderNo, customerName: name, customerPhone: phone, customerEmail: currentUser?.email || 'زائر', items: cart, subtotal: sub, discount: disc, coupon: coupon?.code || '', total, paymentMethod: document.getElementById('co-pay').value, status: 'جديد', createdAt: new Date().toISOString() };
+        const obj = {
+            orderNo,
+            customerName: name,
+            customerPhone: phone,
+            customerEmail: currentUser?.email || 'زائر',
+            items: cart,
+            subtotal: sub,
+            discount: disc,
+            coupon: coupon?.code || '',
+            marketerCode: coupon?.isMarketer ? coupon.code : '',
+            marketerName: coupon?.isMarketer ? coupon.marketerName : '',
+            marketerPhone: coupon?.isMarketer ? coupon.marketerPhone : '',
+            marketerCommissionPct: coupon?.isMarketer ? (coupon.commissionPct || 25) : 0,
+            marketerCommission,
+            total,
+            paymentMethod: document.getElementById('co-pay').value,
+            status: 'جديد',
+            createdAt: new Date().toISOString()
+        };
+        try {
+            const loc = JSON.parse(localStorage.getItem('fox_local_orders') || '[]');
+            loc.unshift(obj);
+            localStorage.setItem('fox_local_orders', JSON.stringify(loc.slice(0, 100)));
+        } catch {}
         if (fbDb) { try { await fbDb.collection('orders').doc(orderNo).set(obj); } catch {} }
-        const msg = `السلام عليكم م/ السيد علام\nطلب جديد من متجر FOX Systems:\n• رقم الطلب: ${orderNo}\n• الاسم: ${name}\n• المنتجات:\n${cart.map(i=>`- ${i.title} (${num(i.price)} EGP)`).join('\n')}\n• الإجمالي: ${num(total)} EGP`;
+        const refLine = coupon?.isMarketer
+            ? `\n• كود المسوّق: ${coupon.code} (${coupon.marketerName} — عمولة ${coupon.commissionPct || 25}%: ${num(marketerCommission)} ج.م)`
+            : (coupon ? `\n• كوبون الخصم: ${coupon.code} (-${num(disc)} ج.م)` : '');
+        const msg = `السلام عليكم م/ السيد علام\nطلب جديد من متجر FOX Systems:\n• رقم الطلب: ${orderNo}\n• الاسم: ${name}\n• المنتجات:\n${cart.map(i=>`- ${i.title} (${num(i.price)} EGP)`).join('\n')}${refLine}\n• الإجمالي النهائي: ${num(total)} EGP`;
         cart = []; coupon = null; localStorage.setItem('fox_store_cart', '[]'); closeCart(); renderStore();
         window.open(`https://wa.me/201558565832?text=${encodeURIComponent(msg)}`, '_blank');
     };
@@ -396,6 +489,7 @@
         })(0);
     }
 
+    autoApplyRefCode();
     initFirebase();
     renderStore();
 })();
