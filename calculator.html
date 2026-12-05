@@ -53,9 +53,10 @@
                         <div class="prod-card" style="--c-acc:#00f59b; padding:20px !important;">
                             <h3 style="color:#00f59b;margin-bottom:12px;">🧾 ملخص عرض السعر الفوري</h3>
                             <div id="sum-lines" style="display:grid;gap:8px;font-size:13.5px;margin-bottom:12px;"></div>
-                            <div style="display:flex;gap:8px;margin-bottom:10px;">
-                                <input id="cp-in" class="inp" placeholder="كود خصم (جرّب FOX20)" style="margin:0;padding:8px 10px;text-transform:uppercase;" oninput="recalc()">
+                            <div style="display:flex;gap:8px;margin-bottom:6px;">
+                                <input id="cp-in" class="inp" placeholder="كود خصم أو كود مسوّق (مثال: FOX20)" style="margin:0;padding:8px 10px;text-transform:uppercase;" oninput="recalc()">
                             </div>
+                            <div id="cp-status" style="font-size:12px;margin-bottom:10px;min-height:16px;"></div>
                             <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:#070e1f;border-radius:14px;border:1.5px solid rgba(0,245,155,0.4);">
                                 <span style="font-weight:800;">الإجمالي الصافي:</span>
                                 <strong id="sum-total" style="font-size:24px;color:#00f59b;">0 ج.م</strong>
@@ -74,8 +75,74 @@
         <div id="fox-shared-footer"></div>
     </div>
 
+    <script src="./firebase-config.js"></script>
+    <script src="./systems-data.js"></script>
     <script src="./fox-pages-shell.js"></script>
     <script>
+        let LIVE_COUPONS = JSON.parse(JSON.stringify(window.FOX_CATALOG?.coupons || [
+            { code: 'FOX20', type: 'percent', value: 20, active: true, label: 'خصم 20% بمناسبة الإطلاق' },
+            { code: 'VIP500', type: 'fixed', value: 500, active: true, label: 'خصم 500 ج.م على باقات VIP' },
+        ]));
+        let LIVE_MARKETERS = JSON.parse(JSON.stringify(window.FOX_CATALOG?.marketers || []));
+        try {
+            const ov = JSON.parse(localStorage.getItem('fox_cms_override') || 'null');
+            if (ov) {
+                if (Array.isArray(ov.coupons)) LIVE_COUPONS = ov.coupons;
+                if (Array.isArray(ov.marketers)) LIVE_MARKETERS = ov.marketers;
+            }
+        } catch {}
+
+        function decodeFsVal(v) {
+            if (!v || typeof v !== 'object') return undefined;
+            if ('stringValue' in v) return v.stringValue;
+            if ('integerValue' in v) return Number(v.integerValue);
+            if ('doubleValue' in v) return Number(v.doubleValue);
+            if ('booleanValue' in v) return Boolean(v.booleanValue);
+            if ('nullValue' in v) return null;
+            if ('arrayValue' in v) return (v.arrayValue.values || []).map(decodeFsVal);
+            if ('mapValue' in v) {
+                const out = {};
+                for (const [k, fv] of Object.entries(v.mapValue.fields || {})) out[k] = decodeFsVal(fv);
+                return out;
+            }
+            return undefined;
+        }
+
+        async function loadLiveCatalogCodes() {
+            const pid = window.FOX_FIREBASE_CONFIG?.config?.projectId || 'fox-systems-store';
+            try {
+                const r = await fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/store_config/catalog`);
+                if (!r.ok) return;
+                const doc = await r.json();
+                const fields = doc.fields || {};
+                const cps = decodeFsVal(fields.coupons);
+                const mks = decodeFsVal(fields.marketers);
+                if (Array.isArray(cps)) LIVE_COUPONS = cps;
+                if (Array.isArray(mks)) LIVE_MARKETERS = mks;
+                recalc();
+            } catch {}
+        }
+
+        function resolveCalcCode(raw) {
+            const c = String(raw || '').trim().toUpperCase();
+            if (!c) return null;
+            const m = LIVE_MARKETERS.find(x => x && x.active !== false && String(x.code || '').trim().toUpperCase() === c);
+            if (m) {
+                return {
+                    code: String(m.code).trim().toUpperCase(),
+                    type: 'percent',
+                    value: Number(m.discountPct ?? 10),
+                    isMarketer: true,
+                    marketerName: m.name || 'مسوّق FOX',
+                    marketerPhone: m.phone || '',
+                    commissionPct: Number(m.commissionPct ?? 25),
+                };
+            }
+            const cp = LIVE_COUPONS.find(x => x && x.active !== false && String(x.code || '').trim().toUpperCase() === c);
+            if (cp) return { ...cp, code: String(cp.code).trim().toUpperCase(), isMarketer: false };
+            return null;
+        }
+
         const SYSTEMS = [
             { id: 'fox-pos',    ic: '🛒', name: 'FOX POS (محلات وسوبر ماركت)', dl: 'https://seka74.github.io/fox-pos/',    prices: { basic: 3500, pro: 4900, vip: 6500 } },
             { id: 'fox-cafe',   ic: '☕', name: 'FOX Cafe (كافيهات ومطاعم)',   dl: 'https://seka74.github.io/fox-cafe/',   prices: { basic: 4000, pro: 5500, vip: 7000 } },
@@ -143,11 +210,26 @@
                     waAddons.push(`- ${a.name} (${DUR_LBL[dur]}): ${p} ج.م`);
                 }
             }
-            const cp = (document.getElementById('cp-in').value || '').trim().toUpperCase();
+            const cpRaw = (document.getElementById('cp-in').value || '').trim().toUpperCase();
+            const matched = resolveCalcCode(cpRaw);
+            const stEl = document.getElementById('cp-status');
             let disc = 0;
-            if (cp === 'FOX20') {
-                disc = Math.round(sub * 0.10);
-                lines.push(`<div style="display:flex;justify-content:space-between;color:#34d399;"><span>🎁 خصم كوبون FOX20 (10%)</span><strong>-${disc.toLocaleString('en-US')} ج.م</strong></div>`);
+            if (matched) {
+                disc = matched.type === 'percent'
+                    ? Math.round(sub * Number(matched.value || 0) / 100)
+                    : Math.min(sub, Number(matched.value || 0));
+                if (matched.isMarketer) {
+                    lines.push(`<div style="display:flex;justify-content:space-between;color:#34d399;"><span>🤝 كود المسوّق ${matched.code} (خصم ${matched.value}%)</span><strong>-${disc.toLocaleString('en-US')} ج.م</strong></div>`);
+                    if (stEl) stEl.innerHTML = `<span style="color:#00f59b;font-weight:800;">✅ كود المسوّق ${matched.code} مفعّل — خصم ${matched.value}% على إجمالي عرض السعر!</span>`;
+                } else {
+                    const unitLbl = matched.type === 'percent' ? `${matched.value}%` : `${matched.value} ج.م`;
+                    lines.push(`<div style="display:flex;justify-content:space-between;color:#34d399;"><span>🎁 خصم كوبون ${matched.code} (${unitLbl})</span><strong>-${disc.toLocaleString('en-US')} ج.م</strong></div>`);
+                    if (stEl) stEl.innerHTML = `<span style="color:#00f59b;font-weight:800;">✅ كوبون ${matched.code} مفعّل بنجاح!</span>`;
+                }
+            } else if (cpRaw) {
+                if (stEl) stEl.innerHTML = `<span style="color:#fbbf24;">⚠️ الكود "${cpRaw}" غير مسجل حالياً (جرّب FOX20 أو كود مسوّق معتمد)</span>`;
+            } else {
+                if (stEl) stEl.innerHTML = '';
             }
             const total = Math.max(0, sub - disc);
             const save = Math.max(0, 18000 - total);
@@ -156,14 +238,22 @@
             document.getElementById('sum-save').textContent = `هتوفر ${save.toLocaleString('en-US')} ج.م في أول سنتين! 🔥`;
             document.getElementById('btn-dl-trial').href = s.dl;
 
+            const commAmt = matched?.isMarketer ? Math.round(total * (matched.commissionPct || 25) / 100) : 0;
+            const discWaLine = matched?.isMarketer
+                ? `• كود المسوّق: ${matched.code} (${matched.marketerName} — خصم ${matched.value}%: -${disc} ج.م | عمولة ${matched.commissionPct || 25}%: ${commAmt.toLocaleString('en-US')} ج.م)\n`
+                : (disc > 0 ? `• كوبون الخصم: ${matched.code} (-${disc} ج.م)\n` : '');
             const msg = `السلام عليكم م/ السيد علام، عملت عرض سعر من حاسبة موقع FOX Systems:\n`
                 + `• السيستم: ${s.name}\n• الباقة: ${t.name} (مدى الحياة)\n`
                 + (waAddons.length ? `• الإضافات المختارة:\n${waAddons.join('\n')}\n` : '')
-                + (disc > 0 ? `• كوبون الخصم: FOX20 (-${disc} ج.م)\n` : '')
+                + discWaLine
                 + `• الإجمالي النهائي: ${total.toLocaleString('en-US')} ج.م\nعايز أبدأ التفعيل والتجربة!`;
             document.getElementById('btn-wa-order').href = `https://wa.me/201558565832?text=${encodeURIComponent(msg)}`;
         }
-        renderPickers(); recalc();
+        (function initCalcRef() {
+            const savedRef = typeof window.FOX_GET_REF === 'function' ? window.FOX_GET_REF() : '';
+            if (savedRef) document.getElementById('cp-in').value = savedRef;
+        })();
+        renderPickers(); recalc(); loadLiveCatalogCodes();
     </script>
 </body>
 </html>
