@@ -66,6 +66,7 @@
         <div class="tabs">
             <button class="tab active" data-p="products" onclick="showTab('t-prices',this)">💰 المنتجات والأسعار</button>
             <button class="tab" data-p="coupons" onclick="showTab('t-coupons',this)">🎟️ الكوبونات والخصومات</button>
+            <button class="tab" data-p="owner" onclick="showTab('t-marketers',this)" style="color:#fbbf24;">🤝 المسوّقين والأكواد</button>
             <button class="tab" data-p="hardware" onclick="showTab('t-hardware',this)">🖨️ قسم الهاردوير</button>
             <button class="tab" data-p="orders" onclick="showTab('t-orders',this)">📦 الطلبات</button>
             <button class="tab" data-p="customers" onclick="showTab('t-users',this)">👥 العملاء والتنزيلات</button>
@@ -105,6 +106,33 @@
             <table><thead><tr><th>الكود</th><th>النوع</th><th>القيمة</th><th>إجراء</th></tr></thead><tbody id="ed-cp-tbody"></tbody></table>
         </div>
 
+        <!-- 2.5 MARKETERS & REFERRAL CODES (OWNER) -->
+        <div id="t-marketers" class="card hidden" style="border-color:rgba(251,191,36,0.45);">
+            <h3 style="margin-bottom:6px; color:#fbbf24;">🤝 نظام أكواد المسوّقين والعمولات (Referral Codes — 25%)</h3>
+            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:12px;">اعمل كود شخصي لكل مسوّق (مثل <span class="mono" style="color:#00e5ff;">AHMED10</span>) وابعتله رابطه المباشر — أي عميل يدخل من الرابط أو يكتب الكود في السلة أو حاسبة الأسعار ياخد الخصم تلقائياً والطلب يتسجل باسم المسوّق وبعمولته!</p>
+            <div class="grid" style="margin-bottom:14px;">
+                <div class="kpi"><div>المسوّقين النشطين</div><div class="v" id="mk-k-cnt" style="color:#00e5ff;">0</div></div>
+                <div class="kpi"><div>طلبات المسوّقين</div><div class="v" id="mk-k-ords" style="color:#fbbf24;">0</div></div>
+                <div class="kpi"><div>إجمالي مبيعاتهم</div><div class="v" id="mk-k-sales" style="color:#00e676;">0</div></div>
+                <div class="kpi"><div>إجمالي العمولات (ج.م)</div><div class="v" id="mk-k-comm" style="color:#ff6b2b;">0</div></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1.2fr 1fr 0.9fr 0.65fr 0.65fr auto; gap:8px; margin-bottom:12px;">
+                <input id="mk-name" class="inp" placeholder="اسم المسوّق *">
+                <input id="mk-phone" class="inp" placeholder="واتساب / فودافون كاش">
+                <input id="mk-code" class="inp mono" placeholder="AHMED10 *" style="text-transform:uppercase;">
+                <input id="mk-disc" type="number" class="inp" value="10" min="0" max="50" title="خصم العميل %" placeholder="خصم %">
+                <input id="mk-comm" type="number" class="inp" value="25" min="1" max="60" title="عمولة المسوّق %" placeholder="عمولة %">
+                <button class="btn btn-g" onclick="addMarketer()">➕ إضافة مسوّق</button>
+            </div>
+            <div style="font-size:11.5px; color:#94a3b8; margin-bottom:10px;">💡 بعد إضافة أو تعديل أي مسوّق اضغط زر <strong>«💾 حفظ ونشر التعديلات للمتجر»</strong> فوق عشان الكود يشتغل فوراً في المتجر وحاسبة الأسعار!</div>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>الكود</th><th>المسوّق / المحفظة</th><th>الخصم / العمولة</th><th>الطلبات والمبيعات</th><th>العمولة المستحقة</th><th>روابط وإجراءات</th></tr></thead>
+                    <tbody id="ed-mk-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
         <!-- 3. HARDWARE -->
         <div id="t-hardware" class="card hidden">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -124,7 +152,7 @@
         <!-- 4. ORDERS -->
         <div id="t-orders" class="card hidden">
             <h3 style="color:#00e676; margin-bottom:8px;">📦 إدارة الطلبات</h3>
-            <table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الهاتف / الإيميل</th><th>المنتجات</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="ed-ords-tbody"></tbody></table>
+            <div style="overflow-x:auto;"><table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الهاتف / الإيميل</th><th>المنتجات</th><th>الإجمالي / المسوّق</th><th>الحالة</th></tr></thead><tbody id="ed-ords-tbody"></tbody></table></div>
         </div>
 
         <!-- 5. CUSTOMERS & DOWNLOADS -->
@@ -160,7 +188,7 @@
             <div style="display:grid; grid-template-columns:1.2fr 1fr 1fr 0.8fr 1fr auto; gap:8px; margin-bottom:12px;">
                 <input id="crm-name" class="inp" placeholder="اسم العميل / المحل">
                 <input id="crm-phone" class="inp" placeholder="رقم الواتساب">
-                <select id="crm-sys" class="inp"><option>FOX POS</option><option>FOX Cafe</option><option>FOX Cyber</option><option>FOX Mobile</option><option>FOX Dental</option></select>
+                <select id="crm-sys" class="inp"><option>FOX POS</option><option>FOX Cafe</option><option>FOX Cyber</option><option>FOX Mobile</option><option>FOX Dental</option><option>FOX Gym</option></select>
                 <select id="crm-tier" class="inp"><option>Basic</option><option>Pro</option><option>VIP</option></select>
                 <input id="crm-code" class="inp mono" placeholder="FOX-XXXX-XXXX">
                 <button class="btn btn-g" onclick="addCrmClient()">➕ تسجيل</button>
@@ -203,6 +231,7 @@
         let catalog = JSON.parse(JSON.stringify(window.FOX_CATALOG));
         let teamMembers = JSON.parse(localStorage.getItem('fox_team_members') || '[]');
         let revokedMap = JSON.parse(localStorage.getItem('fox_revoked_map') || '{}');
+        let loadedOrders = JSON.parse(localStorage.getItem('fox_local_orders') || '[]');
         let fbDb = null, fbAuth = null, isOwner = true, myPerms = { products: true, coupons: true, hardware: true, orders: true, customers: true };
 
         function mergeLiveSystems(savedList) {
@@ -275,8 +304,8 @@
         }
 
         function showTab(id, btn) {
-            ['t-prices','t-coupons','t-hardware','t-orders','t-users','t-team','t-kill'].forEach(t => document.getElementById(t).classList.add('hidden'));
-            document.getElementById(id).classList.remove('hidden');
+            ['t-prices','t-coupons','t-marketers','t-hardware','t-orders','t-users','t-crm','t-academy','t-team','t-kill'].forEach(t => document.getElementById(t)?.classList.add('hidden'));
+            document.getElementById(id)?.classList.remove('hidden');
             document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }
@@ -308,6 +337,94 @@
             }).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">سجّل أول عميل فعلي ليك هنا</td></tr>';
             if (!Array.isArray(catalog.academyVideos)) catalog.academyVideos = JSON.parse(localStorage.getItem('fox_academy_videos') || '[]');
             document.getElementById('ed-ac-tbody').innerHTML = catalog.academyVideos.map((v, i) => `<tr><td>${v.cat||'-'}</td><td><strong>${v.title}</strong></td><td><input class="inp" style="font-size:12px;" value="${v.youtubeUrl||''}" placeholder="https://youtu.be/..." onchange="catalog.academyVideos[${i}].youtubeUrl=this.value.trim()"></td><td><button class="btn btn-d" onclick="catalog.academyVideos.splice(${i},1);renderAdmin()">حذف</button></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">أضف أول درس من قناتك على يوتيوب فوق</td></tr>';
+            renderMarketers();
+        }
+        function renderMarketers() {
+            if (!Array.isArray(catalog.marketers)) catalog.marketers = [];
+            const num = n => Number(n || 0).toLocaleString('en-US');
+            let totalOrds = 0, totalSales = 0, totalComm = 0, activeCnt = 0;
+            const rows = catalog.marketers.map((m, i) => {
+                const code = String(m.code || '').trim().toUpperCase();
+                const isAct = m.active !== false;
+                if (isAct) activeCnt++;
+                const mOrds = (loadedOrders || []).filter(o => String(o.marketerCode || o.coupon || '').trim().toUpperCase() === code);
+                const mSales = mOrds.reduce((a, o) => a + Number(o.total || 0), 0);
+                const mComm = mOrds.reduce((a, o) => a + Number(o.marketerCommission || Math.round(Number(o.total || 0) * Number(m.commissionPct || 25) / 100)), 0);
+                totalOrds += mOrds.length; totalSales += mSales; totalComm += mComm;
+                return `<tr style="${isAct ? '' : 'opacity:0.55;'}">
+                    <td>
+                        <div class="mono" style="color:#00e5ff;font-weight:900;font-size:14px;">${code}</div>
+                        <button class="btn" style="margin-top:4px;padding:3px 8px;font-size:11px;background:${isAct?'rgba(0,230,118,0.18)':'rgba(255,59,92,0.18)'};color:${isAct?'#00e676':'#ff6b81'};" onclick="toggleMarketer(${i})">${isAct ? '✅ نشط' : '⏸️ متوقف'}</button>
+                    </td>
+                    <td><strong>${m.name || '-'}</strong><div class="mono" style="font-size:11.5px;color:#94a3b8;">${m.phone || 'بدون رقم'}</div></td>
+                    <td><span style="color:#00e676;font-weight:800;">خصم ${m.discountPct ?? 10}%</span><br><span style="color:#fbbf24;font-weight:800;">عمولة ${m.commissionPct ?? 25}%</span></td>
+                    <td><strong>${mOrds.length} طلب</strong><div style="font-size:12px;color:#cbd5e1;">${num(mSales)} ج.م</div></td>
+                    <td style="color:#ff6b2b;font-weight:900;font-size:15px;">${num(mComm)} ج.م</td>
+                    <td>
+                        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                            <button class="btn btn-c" style="padding:5px 9px;font-size:11.5px;" onclick="copyRefLink('${code}','store')" title="نسخ رابط المتجر المباشر">🔗 المتجر</button>
+                            <button class="btn btn-p" style="padding:5px 9px;font-size:11.5px;" onclick="copyRefLink('${code}','calc')" title="نسخ رابط حاسبة الأسعار">🧮 الحاسبة</button>
+                            <button class="btn btn-g" style="padding:5px 9px;font-size:11.5px;" onclick="sendMarketerCodeWa(${i})" title="إرسال الكود والروابط للمسوّق واتساب">💬 واتساب</button>
+                            <button class="btn btn-d" style="padding:5px 9px;font-size:11.5px;" onclick="catalog.marketers.splice(${i},1);renderMarketers()">حذف</button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+            document.getElementById('mk-k-cnt').textContent = activeCnt;
+            document.getElementById('mk-k-ords').textContent = totalOrds;
+            document.getElementById('mk-k-sales').textContent = num(totalSales);
+            document.getElementById('mk-k-comm').textContent = num(totalComm);
+            document.getElementById('ed-mk-tbody').innerHTML = rows || '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px;">أضف أول مسوّق من الفورم فوق عشان يطلعله كود ورابط خاص فوراً!</td></tr>';
+        }
+        function addMarketer() {
+            const name = document.getElementById('mk-name').value.trim();
+            const phone = document.getElementById('mk-phone').value.trim();
+            const code = document.getElementById('mk-code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+            const discountPct = Number(document.getElementById('mk-disc').value);
+            const commissionPct = Number(document.getElementById('mk-comm').value);
+            if (!name || !code || code.length < 2) return alert('أدخل اسم المسوّق وكود صحيح (حروف وأرقام إنجليزية، مثال: AHMED10)');
+            if (!Array.isArray(catalog.marketers)) catalog.marketers = [];
+            if (catalog.marketers.some(m => String(m.code || '').toUpperCase() === code)) return alert('هذا الكود موجود بالفعل!');
+            catalog.marketers.unshift({
+                code,
+                name,
+                phone,
+                discountPct: Number.isFinite(discountPct) ? discountPct : 10,
+                commissionPct: Number.isFinite(commissionPct) && commissionPct > 0 ? commissionPct : 25,
+                active: true,
+                createdAt: new Date().toISOString().slice(0, 10)
+            });
+            ['mk-name','mk-phone','mk-code'].forEach(i => document.getElementById(i).value = '');
+            renderMarketers();
+        }
+        function toggleMarketer(idx) {
+            if (!catalog.marketers?.[idx]) return;
+            catalog.marketers[idx].active = catalog.marketers[idx].active === false ? true : false;
+            renderMarketers();
+        }
+        function copyRefLink(code, kind) {
+            const base = 'https://seka74.github.io/fox-systems/';
+            const url = kind === 'calc' ? `${base}calculator.html?ref=${encodeURIComponent(code)}` : `${base}?ref=${encodeURIComponent(code)}`;
+            if (navigator.clipboard?.writeText) {
+                navigator.clipboard.writeText(url).then(() => alert(`✅ تم نسخ الرابط:\n${url}`)).catch(() => prompt('انسخ الرابط:', url));
+            } else prompt('انسخ الرابط:', url);
+        }
+        function sendMarketerCodeWa(idx) {
+            const m = catalog.marketers?.[idx]; if (!m) return;
+            const code = String(m.code || '').toUpperCase();
+            const storeUrl = `https://seka74.github.io/fox-systems/?ref=${encodeURIComponent(code)}`;
+            const calcUrl = `https://seka74.github.io/fox-systems/calculator.html?ref=${encodeURIComponent(code)}`;
+            const msg = `أهلاً بك يا ${m.name} في فريق شركاء FOX Systems 🦊🔥\n\n`
+                + `✅ تم تفعيل الكود الشخصي الخاص بك:\n`
+                + `🎟️ كود الخصم: ${code}\n`
+                + `🎁 خصم لعميلك: ${m.discountPct ?? 10}%\n`
+                + `💰 عمولتك الفورية: ${m.commissionPct ?? 25}% كاش وقت التفعيل\n\n`
+                + `🔗 رابط المتجر المباشر بكودك:\n${storeUrl}\n\n`
+                + `🧮 رابط حاسبة الأسعار بكودك:\n${calcUrl}\n\n`
+                + `أي عميل يدخل من رابطك أو يكتب كودك ${code} بياخد الخصم تلقائياً والطلب بيتسجل باسمك فوراً! بالتوفيق يا بطل 💪`;
+            const ph = String(m.phone || '').replace(/\D/g, '');
+            const target = ph ? (ph.startsWith('2') ? ph : '2' + ph) : '';
+            window.open(`https://wa.me/${target}?text=${encodeURIComponent(msg)}`, '_blank');
         }
         function addCrmClient() {
             const name = document.getElementById('crm-name').value.trim(); const phone = document.getElementById('crm-phone').value.trim();
@@ -342,10 +459,17 @@
                     const oSnap = await fbDb.collection('orders').orderBy('createdAt', 'desc').limit(100).get(); if (!oSnap.empty) ords = oSnap.docs.map(d => d.data());
                 } catch {}
             }
+            loadedOrders = ords;
             document.getElementById('k-users').textContent = users.length; document.getElementById('k-dls').textContent = dls.length; document.getElementById('k-ords').textContent = ords.length;
             document.getElementById('ed-users-tbody').innerHTML = users.map(u => `<tr><td>${u.name||'-'}</td><td style="color:#00e5ff;">${u.email}</td><td>${u.provider||'email'}</td><td>${(u.lastSeen||'').slice(0,16)}</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">لا يوجد عملاء بعد</td></tr>';
             document.getElementById('ed-dls-tbody').innerHTML = dls.map(d => `<tr><td>${(d.at||'').slice(0,16)}</td><td>${d.email}</td><td><strong>${d.systemTitle}</strong></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;color:#64748b;">لا توجد تنزيلات بعد</td></tr>';
-            document.getElementById('ed-ords-tbody').innerHTML = ords.map(o => `<tr><td class="mono">${o.orderNo}</td><td>${o.customerName}</td><td>${o.customerPhone}<br><small>${o.customerEmail}</small></td><td>${(o.items||[]).map(i=>i.title).join('، ')}</td><td style="color:#00e676;font-weight:900;">${o.total} ج.م</td><td>${o.status}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">لا توجد طلبات بعد</td></tr>';
+            document.getElementById('ed-ords-tbody').innerHTML = ords.map(o => {
+                const mkBadge = o.marketerCode
+                    ? `<div style="margin-top:4px;font-size:11.5px;color:#fbbf24;">🤝 ${o.marketerCode} (${o.marketerName || 'مسوّق'}) — عمولة: <strong>${Number(o.marketerCommission || 0).toLocaleString('en-US')} ج.م</strong></div>`
+                    : (o.coupon ? `<div style="margin-top:3px;font-size:11px;color:#94a3b8;">🎟️ ${o.coupon}</div>` : '');
+                return `<tr><td class="mono">${o.orderNo}</td><td>${o.customerName}</td><td>${o.customerPhone}<br><small>${o.customerEmail}</small></td><td>${(o.items||[]).map(i=>i.title).join('، ')}</td><td style="color:#00e676;font-weight:900;">${Number(o.total||0).toLocaleString('en-US')} ج.م${mkBadge}</td><td>${o.status}</td></tr>`;
+            }).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">لا توجد طلبات بعد</td></tr>';
+            renderMarketers();
         }
 
         function addSystemProduct() {
@@ -366,14 +490,23 @@
         function downloadRevokedJson() { const blob = new Blob([JSON.stringify({ updatedAt: new Date().toISOString(), revoked: revokedMap }, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'revoked.json'; a.click(); }
         async function saveCatalogCloud() {
             catalog.announcement = document.getElementById('ed-ann').value; catalog.hardwareEnabled = document.getElementById('ed-hw-en').checked;
-            localStorage.setItem('fox_cms_override', JSON.stringify({ announcement: catalog.announcement, liveSystems: catalog.liveSystems, coupons: catalog.coupons, hardwareItems: catalog.hardwareItems, hardwareEnabled: catalog.hardwareEnabled, academyVideos: catalog.academyVideos || [] }));
+            const payload = {
+                announcement: catalog.announcement,
+                liveSystems: catalog.liveSystems,
+                coupons: catalog.coupons,
+                marketers: catalog.marketers || [],
+                hardwareItems: catalog.hardwareItems,
+                hardwareEnabled: catalog.hardwareEnabled,
+                academyVideos: catalog.academyVideos || []
+            };
+            localStorage.setItem('fox_cms_override', JSON.stringify(payload));
             localStorage.setItem('fox_academy_videos', JSON.stringify(catalog.academyVideos || []));
             localStorage.setItem('fox_team_members', JSON.stringify(teamMembers));
             if (fbDb) {
                 try {
-                    await fbDb.collection('store_config').doc('catalog').set({ announcement: catalog.announcement, liveSystems: catalog.liveSystems, coupons: catalog.coupons, hardwareItems: catalog.hardwareItems, hardwareEnabled: catalog.hardwareEnabled, academyVideos: catalog.academyVideos || [], updatedAt: new Date().toISOString() }, { merge: true });
+                    await fbDb.collection('store_config').doc('catalog').set({ ...payload, updatedAt: new Date().toISOString() }, { merge: true });
                     if (isOwner) await fbDb.collection('store_config').doc('team').set({ members: teamMembers, updatedAt: new Date().toISOString() });
-                    return alert('✅ تم حفظ ونشر التعديلات أونلاين على المتجر فوراً!');
+                    return alert('✅ تم حفظ ونشر التعديلات والأكواد أونلاين على المتجر فوراً!');
                 } catch (e) { return alert('خطأ: ' + e.message); }
             }
             alert('✅ تم الحفظ محلياً (اربط Firebase للنشر المباشر لكل الزوار!)');
