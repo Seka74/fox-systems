@@ -1,0 +1,464 @@
+/**
+ * FOX Systems — Global GeoIP, Anti-VPN Shield, Mandatory Country Gate & Dynamic Localization Engine (v1.0)
+ * - Auto-detects visitor country/city via IP + blocks VPN/Proxy/Timezone-spoofing
+ * - Mandatory Country Confirmation Gate (Login optional)
+ * - Dynamic Pricing, Currency, Dialect (Egyptian / Gulf / Arab / English LTR), Compliance Badges & Payment Methods
+ * - Admin Preview Mode: append ?preview=SA | AE | KW | IQ | JO | LY | EG | US to any URL
+ */
+(function () {
+    const PROFILES = {
+        EG: {
+            code: 'EG', flag: '🇪🇬', nameAr: 'مصر', nameEn: 'Egypt',
+            currency: 'ج.م', currencyCode: 'EGP', rate: 1, roundTo: 50,
+            dialect: 'eg', lang: 'ar', dir: 'rtl',
+            compliance: '⚡ النسخة المصرية — أوفلاين 100% + ترخيص مدى الحياة بدون اشتراكات شهرية',
+            cardTag: '🇪🇬 متوافق مع السوق المصري (إنستاباي • فودافون كاش)',
+            payments: [
+                'إنستاباي (InstaPay — 01558565832)',
+                'فودافون كاش (01558565832)',
+                'تحويل بنكي مباشر',
+                'Airtm (دفع إلكتروني فوري)',
+            ],
+            monthlyComp: 750,
+        },
+        SA: {
+            code: 'SA', flag: '🇸🇦', nameAr: 'المملكة العربية السعودية', nameEn: 'Saudi Arabia',
+            currency: 'ر.س', currencyCode: 'SAR', rate: 0.42, roundTo: 50,
+            dialect: 'gulf', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة السعودية الرسمية — تدعم ضريبة 15% + QR فاتورة زاتكا (ZATCA) + مدى',
+            cardTag: '🇸🇦 النسخة السعودية (ZATCA QR + ضريبة 15%)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 299,
+        },
+        AE: {
+            code: 'AE', flag: '🇦🇪', nameAr: 'الإمارات العربية المتحدة', nameEn: 'UAE',
+            currency: 'د.إ', currencyCode: 'AED', rate: 0.40, roundTo: 50,
+            dialect: 'gulf', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة الإماراتية — متوافقة مع ضريبة القيمة المضافة VAT 5% والعمل أوفلاين 100%',
+            cardTag: '🇦🇪 النسخة الإماراتية (VAT 5% + سحابة لايف)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 290,
+        },
+        KW: {
+            code: 'KW', flag: '🇰🇼', nameAr: 'الكويت', nameEn: 'Kuwait',
+            currency: 'د.ك', currencyCode: 'KWD', rate: 0.036, roundTo: 5,
+            dialect: 'gulf', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة الكويتية — تدعم KNET وضريبة 0% + ترخيص دائم مدى الحياة',
+            cardTag: '🇰🇼 النسخة الكويتية (KNET + ضريبة 0%)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 25,
+        },
+        QA: {
+            code: 'QA', flag: '🇶🇦', nameAr: 'قطر', nameEn: 'Qatar',
+            currency: 'ر.ق', currencyCode: 'QAR', rate: 0.40, roundTo: 50,
+            dialect: 'gulf', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة القطرية — ترخيص دائم مدى الحياة بدون اشتراكات شهرية',
+            cardTag: '🇶🇦 النسخة القطرية (أوفلاين + متابعة الجوال)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 290,
+        },
+        OM: {
+            code: 'OM', flag: '🇴🇲', nameAr: 'سلطنة عُمان', nameEn: 'Oman',
+            currency: 'ر.ع', currencyCode: 'OMR', rate: 0.042, roundTo: 5,
+            dialect: 'gulf', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة العُمانية — ضريبة VAT 5% اختيارية + ترخيص دائم مدى الحياة',
+            cardTag: '🇴🇲 النسخة العُمانية (VAT 5% + أوفلاين)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 30,
+        },
+        BH: {
+            code: 'BH', flag: '🇧🇭', nameAr: 'البحرين', nameEn: 'Bahrain',
+            currency: 'د.ب', currencyCode: 'BHD', rate: 0.040, roundTo: 5,
+            dialect: 'gulf', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة البحرينية — ترخيص دائم مدى الحياة + متابعة الجوال لايف',
+            cardTag: '🇧🇭 النسخة البحرينية (VAT 10% + أوفلاين)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 30,
+        },
+        IQ: {
+            code: 'IQ', flag: '🇮🇶', nameAr: 'العراق', nameEn: 'Iraq',
+            currency: '$', currencyCode: 'USD', rate: 0.075, roundTo: 10,
+            dialect: 'arab', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة العراقية — يعمل أوفلاين 100% حتى عند انقطاع الإنترنت والكهرباء + ترخيص دائم',
+            cardTag: '🇮🇶 النسخة العراقية (أوفلاين 100% • دينار/دولار)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 60,
+        },
+        JO: {
+            code: 'JO', flag: '🇯🇴', nameAr: 'الأردن', nameEn: 'Jordan',
+            currency: '$', currencyCode: 'USD', rate: 0.080, roundTo: 10,
+            dialect: 'arab', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة الأردنية — تدعم الدينار الأردني و CliQ + ترخيص دائم مدى الحياة',
+            cardTag: '🇯🇴 النسخة الأردنية (JOD • CliQ • أوفلاين)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 65,
+        },
+        LY: {
+            code: 'LY', flag: '🇱🇾', nameAr: 'ليبيا', nameEn: 'Libya',
+            currency: '$', currencyCode: 'USD', rate: 0.072, roundTo: 10,
+            dialect: 'arab', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة الليبية — يعمل أوفلاين 100% بدون إنترنت وبترخيص دائم مدى الحياة',
+            cardTag: '🇱🇾 النسخة الليبية (أوفلاين 100% • دينار ليبي)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 55,
+        },
+        ARAB: {
+            code: 'ARAB', flag: '🌍', nameAr: 'الدول العربية', nameEn: 'Arab World',
+            currency: '$', currencyCode: 'USD', rate: 0.068, roundTo: 10,
+            dialect: 'arab', lang: 'ar', dir: 'rtl',
+            compliance: '✅ النسخة العربية الدولية — أوفلاين 100% + اختيار عملة بلدك + ترخيص دائم',
+            cardTag: '🌍 النسخة العربية الدولية (أوفلاين 100%)',
+            payments: [
+                'Airtm (دفع دولي فوري)',
+                'تحويل بنكي دولي (SWIFT / IBAN)',
+            ],
+            monthlyComp: 55,
+        },
+        GLOBAL: {
+            code: 'GLOBAL', flag: '🌐', nameAr: 'العالم (النسخة الدولية)', nameEn: 'International',
+            currency: '$', currencyCode: 'USD', rate: 0.095, roundTo: 10,
+            dialect: 'en', lang: 'en', dir: 'ltr',
+            compliance: '✅ Global Edition — 100% Offline Desktop + Live Mobile Control (Lifetime License)',
+            cardTag: '🌐 Global Edition (Multi-Currency + VAT Ready)',
+            payments: [
+                'Airtm (Instant Global Payment)',
+                'International Bank Transfer (SWIFT / IBAN)',
+            ],
+            monthlyComp: 79,
+        },
+    };
+
+    const ARAB_CODES = new Set(['EG','SA','AE','KW','QA','OM','BH','IQ','JO','LY','YE','SD','DZ','MA','TN','PS','LB','SY','MR','SO','DJ','KM']);
+    const VPN_ISP_RE = /nordvpn|expressvpn|surfshark|mullvad|proton|cyberghost|windscribe|private internet|pia|digitalocean|amazon|aws|google cloud|hetzner|ovh|linode|vultr|cloudflare warp|m247|datacamp|leaseweb|choopa|scaleway|contabo|tor exit/i;
+
+    const EN_SYSTEMS = {
+        'fox-pos':    { title: 'FOX POS — ERP Edition', subtitle: 'Complete Retail, Inventory & Accounting System', desc: 'For supermarkets, retail stores, clothing shops, and wholesale businesses.' },
+        'fox-cafe':   { title: 'FOX Cafe & Restaurant', subtitle: 'Tables, Kitchen KDS, Delivery & Recipe Costing', desc: 'For cafes, restaurants, takeaway, and delivery operations.' },
+        'fox-cyber':  { title: 'FOX Cyber & PlayStation', subtitle: 'PS5/PS4 Rooms, PC Gaming Lounge & Buffet POS', desc: 'Live minute timers, single/multi switching, VIP wallets & tournaments.' },
+        'fox-mobile': { title: 'FOX Mobile & Repair', subtitle: 'IMEI Inventory, Repair Tickets & Technician Commissions', desc: 'Unified phone sales, repair center tracking, and WhatsApp alerts.' },
+        'fox-dental': { title: 'FOX Dental Clinic', subtitle: '32-Tooth FDI Chart, Installments, Lab & Prescriptions', desc: 'Complete offline dental clinic ERP with X-ray archive & appointments.' },
+        'fox-gym':    { title: 'FOX Gym & Fitness', subtitle: 'QR Access Gate, Subscriptions, InBody & PT Commissions', desc: 'Full gym management with freeze tracking, lockers & supplement bar.' },
+    };
+
+    const GULF_SYSTEMS = {
+        'fox-pos':    { subtitle: 'نظام نقاط البيع والمخزون والمحاسبة الشامل (ضريبي)', desc: 'للأسواق المركزية، التموينات، محلات التجزئة والجملة — يدعم الضريبة والباركود.' },
+        'fox-cafe':   { subtitle: 'نظام إدارة المقاهي والمطاعم والمطبخ السحابي', desc: 'للمقاهي والمطاعم والطلبات الخارجية والتوصيل مع خصم الخامات آلياً.' },
+        'fox-cyber':  { subtitle: 'نظام إدارة صالات الألعاب والبلايستيشن واللاونج', desc: 'لصالات PS5 و PC وغرف VIP والبلياردو مع بوفيه مدمج ومحافظ عملاء.' },
+        'fox-mobile': { subtitle: 'نظام محلات الجوالات ومراكز الصيانة بالـ IMEI', desc: 'بيع الأجهزة والإكسسوارات وتذاكر الصيانة مع تنبيهات واتساب فورية للعميل.' },
+        'fox-dental': { subtitle: 'نظام إدارة عيادات ومراكز طب الأسنان المتكامل', desc: 'خريطة 32 سن تفاعلية، خطط العلاج والأقساط، المختبرات، وأرشيف الأشعة.' },
+        'fox-gym':    { subtitle: 'نظام إدارة الأندية الرياضية واللياقة البدنية', desc: 'بوابة دخول QR، إدارة الاشتراكات والتجميد، المدربين والعمولات، وبار المكملات.' },
+    };
+
+    const state = {
+        ready: false,
+        vpnBlocked: false,
+        vpnReason: '',
+        countryCode: 'EG',
+        countryName: 'مصر',
+        city: '',
+        ip: '',
+        profile: PROFILES.EG,
+        customRates: {},
+        listeners: [],
+    };
+
+    function getProfileFor(code) {
+        const c = String(code || 'EG').toUpperCase();
+        if (PROFILES[c]) return PROFILES[c];
+        if (ARAB_CODES.has(c)) return { ...PROFILES.ARAB, code: c };
+        return { ...PROFILES.GLOBAL, code: c || 'GLOBAL' };
+    }
+
+    function convertPrice(egpAmount) {
+        const base = Number(egpAmount || 0);
+        if (!base) return 0;
+        const p = state.profile;
+        const mult = Number(state.customRates[p.code] || p.rate || 1);
+        const raw = base * mult;
+        const step = p.roundTo || 10;
+        return Math.max(step, Math.round(raw / step) * step);
+    }
+
+    function formatPrice(egpAmount, alreadyConverted = false) {
+        const val = alreadyConverted ? Math.round(Number(egpAmount || 0)) : convertPrice(egpAmount);
+        const numStr = val.toLocaleString('en-US');
+        return state.profile.currency === '$' ? `$${numStr}` : `${numStr} ${state.profile.currency}`;
+    }
+
+    function applyDocumentLang() {
+        const isEn = state.profile.lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'ar';
+        document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+    }
+
+    function renderVpnShield(reason) {
+        if (document.getElementById('fox-vpn-shield')) return;
+        const el = document.createElement('div');
+        el.id = 'fox-vpn-shield';
+        el.style.cssText = 'position:fixed;inset:0;z-index:1000000;background:radial-gradient(circle at top,#1c0a18,#040814 65%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Cairo,system-ui,sans-serif;direction:rtl;color:#f1f5f9;';
+        el.innerHTML = `
+            <div style="max-width:480px;width:100%;background:#0c1426;border:2px solid #ff3b5c;border-radius:22px;padding:28px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,0.8),0 0 36px rgba(255,59,92,0.25);">
+                <div style="font-size:52px;margin-bottom:8px;">🛡️</div>
+                <h2 style="color:#ff5c7c;font-size:22px;margin-bottom:8px;">تم اكتشاف اتصال VPN أو Proxy</h2>
+                <p style="font-size:13.5px;color:#cbd5e1;line-height:1.75;margin-bottom:14px;">
+                    لضمان عرض <strong>النسخة الرسمية والأسعار الصحيحة لبلدك</strong> وحماية المتجر، لا يُسمح بالدخول عبر VPN أو Proxy أو اتصالات غير مباشرة.
+                </p>
+                <div style="background:rgba(255,59,92,0.12);border:1px solid rgba(255,59,92,0.35);border-radius:12px;padding:10px;font-size:12px;color:#fda4af;margin-bottom:16px;">
+                    يرجى إيقاف تطبيق الـ VPN والاتصال بشبكة <strong>الواي فاي (Wi-Fi)</strong> أو <strong>بيانات الهاتف (Mobile Data)</strong> العادية ثم الضغط على إعادة الفحص.
+                </div>
+                <button onclick="location.reload()" style="width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,#00e5ff,#0284c7);color:#02131f;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;">🔄 أوقفت الـ VPN — إعادة الفحص الآن</button>
+            </div>`;
+        document.body.appendChild(el);
+    }
+
+    function renderCountryGate() {
+        if (sessionStorage.getItem('fox_geo_confirmed') === state.profile.code) return;
+        if (document.getElementById('fox-country-gate')) return;
+        const p = state.profile;
+        const isEn = p.lang === 'en';
+        const el = document.createElement('div');
+        el.id = 'fox-country-gate';
+        el.style.cssText = `position:fixed;inset:0;z-index:999990;background:radial-gradient(circle at top right,rgba(0,229,255,0.18),rgba(4,9,20,0.96) 55%),rgba(4,9,20,0.97);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif;direction:${p.dir};color:#f1f5f9;`;
+        el.innerHTML = `
+            <div style="max-width:500px;width:100%;background:#0b1428;border:1.5px solid rgba(0,229,255,0.55);border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,0.75),0 0 40px rgba(0,229,255,0.2);">
+                <img src="./assets/fox-logo.jpg" alt="FOX Systems" style="width:68px;height:68px;border-radius:50%;border:2px solid #00e5ff;margin-bottom:10px;box-shadow:0 0 24px rgba(0,229,255,0.4);" onerror="this.style.display='none'">
+                <div style="display:inline-block;padding:4px 14px;border-radius:99px;background:rgba(0,230,118,0.15);border:1px solid rgba(0,230,118,0.45);color:#00e676;font-size:12px;font-weight:900;margin-bottom:10px;">
+                    ${isEn ? '📍 Country Verified Automatically' : '📍 تم تحديد دولتك تلقائياً بنجاح'}
+                </div>
+                <div style="font-size:44px;line-height:1.1;margin:4px 0;">${p.flag}</div>
+                <h2 style="font-size:22px;color:#fff;margin:6px 0;">
+                    ${isEn ? `Welcome to FOX Systems — ${state.countryName || p.nameEn}` : `أهلاً بك في FOX Systems — ${state.countryName || p.nameAr}`}
+                </h2>
+                <p style="font-size:13px;color:#94a3b8;margin-bottom:14px;line-height:1.6;">
+                    ${isEn
+                        ? `Prices & features are automatically customized for <strong>${state.countryName || p.nameEn}</strong> in <strong>${p.currencyCode}</strong>.`
+                        : `تم تجهيز المتجر تلقائياً بأسعار وعملة <strong>${state.countryName || p.nameAr} (${p.currency})</strong> وبمتطلبات السوق المحلي في بلدك.`}
+                </p>
+                <div style="background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.32);border-radius:14px;padding:11px 14px;font-size:12.5px;color:#bae6fd;font-weight:800;margin-bottom:12px;">
+                    ${p.compliance}
+                </div>
+                <div style="font-size:12px;color:#94a3b8;margin-bottom:16px;">
+                    ${isEn ? '💳 Payment Methods: ' : '💳 طرق الدفع المتاحة لدولتك: '}
+                    <strong style="color:#fbbf24;">${p.payments.slice(0, 3).join(' • ')}</strong>
+                </div>
+                <button id="fox-geo-enter-btn" style="width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#00e5ff,#0284c7);color:#02131f;font-weight:900;font-size:15.5px;cursor:pointer;font-family:inherit;margin-bottom:10px;">
+                    ${isEn ? `🚀 Enter Store (${p.currencyCode} Pricing)` : `🚀 دخول للمتجر الآن (أسعار ${p.nameAr})`}
+                </button>
+                <button id="fox-geo-google-btn" style="width:100%;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.07);color:#f1f5f9;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;">
+                    ${isEn ? '🔐 Quick Google Sign-In (Optional — Save Orders)' : '🔐 تسجيل دخول سريع بحساب Google (اختياري)'}
+                </button>
+            </div>`;
+        document.body.appendChild(el);
+
+        document.getElementById('fox-geo-enter-btn').onclick = () => {
+            sessionStorage.setItem('fox_geo_confirmed', p.code);
+            el.remove();
+            renderGeoRibbon();
+        };
+        document.getElementById('fox-geo-google-btn').onclick = () => {
+            sessionStorage.setItem('fox_geo_confirmed', p.code);
+            el.remove();
+            renderGeoRibbon();
+            if (typeof window.loginGoogle === 'function') window.loginGoogle();
+            else if (typeof window.openAuth === 'function') window.openAuth();
+        };
+    }
+
+    function renderGeoRibbon() {
+        const p = state.profile;
+        let bar = document.getElementById('fox-geo-ribbon');
+        if (!bar) {
+            bar = document.createElement('div');
+            bar.id = 'fox-geo-ribbon';
+            bar.style.cssText = 'background:linear-gradient(90deg,rgba(14,165,233,0.18),rgba(0,245,155,0.14));border-bottom:1px solid rgba(0,229,255,0.35);padding:6px 14px;font-size:12.5px;font-weight:800;color:#e0f2fe;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;';
+            const hdr = document.querySelector('.store-header');
+            if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(bar, hdr.nextSibling);
+        }
+        bar.innerHTML = `<span>${p.flag} <strong>${p.lang === 'en' ? (state.countryName || p.nameEn) : (state.countryName || p.nameAr)}</strong> (${p.currencyCode})</span><span style="opacity:0.5;">|</span><span>${p.compliance}</span>`;
+    }
+
+    function notifyAll() {
+        applyDocumentLang();
+        if (sessionStorage.getItem('fox_geo_confirmed') === state.profile.code) renderGeoRibbon();
+        state.listeners.forEach(fn => { try { fn(window.FOX_GEO); } catch {} });
+    }
+
+    async function detectVisitorGeo() {
+        const sp = new URLSearchParams(location.search);
+        const preview = (sp.get('preview') || sp.get('country') || '').trim().toUpperCase();
+        const isPreview = Boolean(preview);
+
+        // Load cached geo if fresh (15 min) & not previewing
+        if (!isPreview) {
+            try {
+                const cached = JSON.parse(sessionStorage.getItem('fox_geo_cache') || 'null');
+                if (cached && (Date.now() - cached.ts) < 900000 && !cached.vpnBlocked) {
+                    Object.assign(state, cached, { profile: getProfileFor(cached.countryCode), ready: true });
+                    notifyAll();
+                    renderCountryGate();
+                    return;
+                }
+            } catch {}
+        }
+
+        if (isPreview) {
+            const p = getProfileFor(preview);
+            state.countryCode = p.code;
+            state.countryName = p.lang === 'en' ? p.nameEn : p.nameAr;
+            state.city = 'Preview';
+            state.profile = p;
+            state.ready = true;
+            sessionStorage.setItem('fox_geo_confirmed', p.code);
+            notifyAll();
+            return;
+        }
+
+        // Live IP + Anti-VPN Check (ipwho.is with 4s timeout)
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 4500);
+        try {
+            const r = await fetch('https://ipwho.is/', { signal: ctrl.signal });
+            clearTimeout(tm);
+            const d = await r.json();
+            if (d && d.success !== false && d.country_code) {
+                const cc = String(d.country_code).toUpperCase();
+                const ispStr = `${d.connection?.isp || ''} ${d.connection?.org || ''} ${d.connection?.domain || ''}`;
+                const browserTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
+                const ipTz = d.timezone?.id || '';
+                const isExplicitVpn = Boolean(d.security?.vpn || d.security?.proxy || d.security?.tor);
+                const isDatacenter = VPN_ISP_RE.test(ispStr);
+                const isEgyptSpoof = (cc === 'EG' && browserTz && !/Cairo|Egypt/i.test(browserTz) && (isDatacenter || !/Africa\//i.test(browserTz)));
+
+                if (isExplicitVpn || isDatacenter || isEgyptSpoof) {
+                    state.vpnBlocked = true;
+                    state.vpnReason = isExplicitVpn ? 'VPN/Proxy' : isDatacenter ? 'Datacenter IP' : 'Timezone Mismatch';
+                    state.ready = true;
+                    renderVpnShield(state.vpnReason);
+                    return;
+                }
+
+                const prof = getProfileFor(cc);
+                state.countryCode = cc;
+                state.countryName = prof.lang === 'en' ? (d.country || prof.nameEn) : (PROFILES[cc]?.nameAr || d.country || prof.nameAr);
+                state.city = d.city || '';
+                state.ip = d.ip || '';
+                state.profile = prof;
+                state.ready = true;
+                try {
+                    sessionStorage.setItem('fox_geo_cache', JSON.stringify({
+                        countryCode: state.countryCode, countryName: state.countryName, city: state.city, ip: state.ip, vpnBlocked: false, ts: Date.now()
+                    }));
+                } catch {}
+                notifyAll();
+                renderCountryGate();
+                return;
+            }
+        } catch {} finally { clearTimeout(tm); }
+
+        // Fallback if GeoIP API is unreachable -> default Egypt cleanly without breaking site
+        state.profile = PROFILES.EG;
+        state.countryCode = 'EG';
+        state.countryName = 'مصر';
+        state.ready = true;
+        notifyAll();
+        renderCountryGate();
+    }
+
+    window.FOX_GEO = {
+        PROFILES,
+        get state() { return state; },
+        get profile() { return state.profile; },
+        get isEn() { return state.profile.lang === 'en'; },
+        get dialect() { return state.profile.dialect; },
+        convertPrice,
+        formatPrice,
+        setCustomRates(ratesObj) {
+            if (ratesObj && typeof ratesObj === 'object') {
+                state.customRates = ratesObj;
+                notifyAll();
+            }
+        },
+        localizeSystem(sys) {
+            const d = state.profile.dialect;
+            if (d === 'en' && EN_SYSTEMS[sys.id]) return { ...sys, ...EN_SYSTEMS[sys.id] };
+            if (d === 'gulf' && GULF_SYSTEMS[sys.id]) return { ...sys, ...GULF_SYSTEMS[sys.id] };
+            return sys;
+        },
+        getHeroCopy() {
+            const p = state.profile;
+            if (p.lang === 'en') {
+                return {
+                    badge: p.compliance,
+                    h1: '<span>FOX Systems</span> Official Store<br>Enterprise Offline POS & ERP Systems — Lifetime License',
+                    p: 'Supermarkets, Cafes & Restaurants, Gaming Lounges, Mobile Repair Shops, Dental Clinics & Gyms — choose <strong>Basic</strong>, <strong>Pro</strong>, or <strong>VIP</strong> with a full 24-hour free trial!',
+                    cta1: '⚡ Explore Systems & Pricing',
+                    cta2: '🧮 Interactive Price Calculator',
+                    cta3: '🎮 Live Demo Sandbox',
+                };
+            }
+            if (p.dialect === 'gulf') {
+                return {
+                    badge: p.compliance,
+                    h1: `متجر <span>FOX Systems</span> الرسمي — ${p.flag} ${p.nameAr}<br>أنظمة نقاط بيع وإدارة أعمال بترخيص دائم مدى الحياة`,
+                    p: 'للتموينات والأسواق، المقاهي والمطاعم، صالات الألعاب، محلات الجوالات، عيادات الأسنان، والأندية الرياضية — اختر بين <strong>Basic</strong> أو <strong>Pro</strong> أو <strong>VIP</strong> وجرّب مجاناً 24 ساعة قبل الدفع!',
+                    cta1: '⚡ تصفح الأنظمة والأسعار الآن',
+                    cta2: '🧮 حاسبة الأسعار الفورية',
+                    cta3: '🎮 جرّب الكاشير لايف الآن',
+                };
+            }
+            if (p.dialect === 'arab') {
+                return {
+                    badge: p.compliance,
+                    h1: `متجر <span>FOX Systems</span> الرسمي — ${p.flag} ${state.countryName || p.nameAr}<br>أنظمة كاشير وإدارة أعمال أوفلاين 100% بترخيص دائم`,
+                    p: 'للمحلات والسوبر ماركت، المطاعم والكافيهات، البلايستيشن، الموبايلات، عيادات الأسنان، والجيم — بدون اشتراكات شهرية وبأسعار مخصصة لبلدك مع تجربة مجانية 24 ساعة!',
+                    cta1: '⚡ تصفح الأنظمة والأسعار الآن',
+                    cta2: '🧮 حاسبة الأسعار الفورية',
+                    cta3: '🎮 جرّب الكاشير لايف الآن',
+                };
+            }
+            return null; // Default Egyptian copy already in HTML
+        },
+        onReady(fn) {
+            state.listeners.push(fn);
+            if (state.ready) { try { fn(window.FOX_GEO); } catch {} }
+        },
+        getVisitorMeta() {
+            return {
+                countryCode: state.countryCode,
+                countryName: state.countryName,
+                city: state.city,
+                currency: state.profile.currencyCode,
+            };
+        },
+    };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', detectVisitorGeo);
+    else detectVisitorGeo();
+})();
