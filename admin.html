@@ -7,29 +7,66 @@
     <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #040814; --surface: #0b1428; --surface2: #0f1d38;
+            --cyan: #00f2ff; --orange: #ff7a18; --green: #00f59b; --gold: #ffd166; --red: #ff3b5c;
+            --border: rgba(0, 242, 255, 0.24); --muted: #94a3b8;
+            --display: 'Changa', 'Cairo', sans-serif; --mono: 'Orbitron', Consolas, monospace;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { min-height: 100vh; background: #050914; color: #f1f5f9; font-family: 'Cairo', sans-serif; padding: 18px; }
-        .wrap { max-width: 1240px; margin: 0 auto; }
-        .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #0c1426; border: 1.5px solid rgba(0,229,255,0.38); border-radius: 18px; padding: 16px 20px; margin-bottom: 18px; }
-        .top h1 { font-family: 'Changa', sans-serif; font-size: 22px; color: #00e5ff; }
-        .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-        .tab { background: #0f1a30; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12); padding: 9px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; font-family: inherit; }
-        .tab.active { background: linear-gradient(135deg, #00e5ff, #0284c7); color: #02131f; border-color: #00e5ff; }
-        .card { background: #0c1426; border: 1px solid rgba(0,229,255,0.22); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
-        .kpi { background: #101c34; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; }
-        .kpi .v { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; color: #00e676; }
-        .inp { width: 100%; background: #070d1a; color: #fff; border: 1px solid rgba(0,229,255,0.28); border-radius: 9px; padding: 8px 10px; font-family: inherit; }
-        .btn { padding: 8px 14px; border-radius: 9px; border: none; font-weight: 800; cursor: pointer; font-family: inherit; }
-        .btn-p { background: linear-gradient(135deg, #ff6b2b, #e64a19); color: #fff; }
-        .btn-c { background: linear-gradient(135deg, #00e5ff, #0284c7); color: #02131f; }
-        .btn-g { background: #00e676; color: #032112; }
-        .btn-d { background: #ff3b5c; color: #fff; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-        th, td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: right; }
-        th { color: #7dd3fc; background: #101c34; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 85% 8%, rgba(0, 242, 255, 0.14), transparent 38%),
+                        radial-gradient(circle at 12% 20%, rgba(255, 122, 24, 0.10), transparent 42%),
+                        var(--bg);
+            color: #f8fafc; font-family: 'Cairo', sans-serif; padding: 20px 16px 40px;
+        }
+        .wrap { max-width: 1280px; margin: 0 auto; }
+        .top {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+            background: linear-gradient(135deg, rgba(14, 26, 51, 0.94), rgba(8, 16, 34, 0.96));
+            border: 1.5px solid rgba(0, 242, 255, 0.42); border-radius: 22px; padding: 18px 22px;
+            margin-bottom: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 242, 255, 0.12);
+        }
+        .top h1 { font-family: var(--display); font-size: 23px; background: linear-gradient(90deg, #fff, var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; background: rgba(11, 20, 40, 0.72); padding: 10px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); }
+        .tab {
+            background: rgba(15, 29, 56, 0.85); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 9px 15px; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer;
+            font-family: inherit; transition: all 0.18s ease;
+        }
+        .tab:hover { border-color: rgba(0, 242, 255, 0.5); color: #fff; transform: translateY(-1px); }
+        .tab.active { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #02131f !important; border-color: var(--cyan); box-shadow: 0 6px 20px rgba(0, 242, 255, 0.28); }
+        .card {
+            background: linear-gradient(180deg, rgba(13, 24, 48, 0.94), rgba(8, 15, 32, 0.96));
+            border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 18px;
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+        }
+        .card h3 { font-family: var(--display); font-size: 17.5px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+        .kpi {
+            background: linear-gradient(145deg, #0e1c38, #081226); border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 16px; padding: 16px; transition: transform 0.18s ease;
+        }
+        .kpi:hover { transform: translateY(-2px); border-color: rgba(0, 242, 255, 0.45); }
+        .kpi .v { font-family: var(--mono); font-size: 26px; font-weight: 900; color: var(--green); margin-top: 4px; }
+        .inp {
+            width: 100%; background: #060d1d; color: #f8fafc; border: 1.5px solid rgba(0, 242, 255, 0.26);
+            border-radius: 11px; padding: 9px 12px; font-family: inherit; font-size: 13.5px; transition: border-color 0.15s;
+        }
+        .inp:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 242, 255, 0.14); }
+        .btn { padding: 9px 16px; border-radius: 11px; border: none; font-weight: 900; font-size: 13px; cursor: pointer; font-family: inherit; transition: transform 0.14s ease, filter 0.14s; }
+        .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .btn-p { background: linear-gradient(135deg, var(--orange), #ea580c); color: #fff; box-shadow: 0 6px 18px rgba(255, 122, 24, 0.25); }
+        .btn-c { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #02131f; box-shadow: 0 6px 18px rgba(0, 242, 255, 0.22); }
+        .btn-g { background: linear-gradient(135deg, var(--green), #059669); color: #032112; box-shadow: 0 6px 18px rgba(0, 245, 155, 0.22); }
+        .btn-d { background: linear-gradient(135deg, var(--red), #be123c); color: #fff; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; border-radius: 12px; overflow: hidden; }
+        th, td { padding: 11px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); text-align: right; }
+        th { color: #7dd3fc; background: #10203e; font-family: var(--display); font-size: 13px; }
+        tr:hover td { background: rgba(0, 242, 255, 0.04); }
         .hidden { display: none !important; }
-        .mono { font-family: 'Orbitron', monospace; direction: ltr; unicode-bidi: embed; }
+        .mono { font-family: var(--mono); direction: ltr; unicode-bidi: embed; }
         .perm-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0; font-size: 13px; }
     </style>
 </head>
@@ -65,6 +102,7 @@
 
         <div class="tabs">
             <button class="tab active" data-p="products" onclick="showTab('t-prices',this)">💰 المنتجات والأسعار</button>
+            <button class="tab" data-p="products" onclick="showTab('t-countries',this)" style="color:#00f2ff;">🌍 أسعار الدول</button>
             <button class="tab" data-p="coupons" onclick="showTab('t-coupons',this)">🎟️ الكوبونات والخصومات</button>
             <button class="tab" data-p="owner" onclick="showTab('t-marketers',this)" style="color:#fbbf24;">🤝 المسوّقين والأكواد</button>
             <button class="tab" data-p="hardware" onclick="showTab('t-hardware',this)">🖨️ قسم الهاردوير</button>
@@ -91,6 +129,20 @@
                 <input id="ns-p" type="number" class="inp" placeholder="Pro">
                 <input id="ns-v" type="number" class="inp" placeholder="VIP">
                 <button class="btn btn-g" onclick="addSystemProduct()">➕ إضافة</button>
+            </div>
+        </div>
+
+        <!-- 1.5 GLOBAL COUNTRY PRICING -->
+        <div id="t-countries" class="card hidden" style="border-color:rgba(0,242,255,0.45);">
+            <h3 style="margin-bottom:6px; color:#00f2ff;">🌍 التحكم في أسعار السيستمات لكل دولة حول العالم</h3>
+            <p style="font-size:13px; color:#94a3b8; margin-bottom:14px;">عدّل معامل التحويل لكل دولة وشوف السعر النهائي لباقة <strong>FOX POS (Pro = 4,000 ج.م)</strong> لحظياً! بعد التعديل اضغط <strong>«💾 حفظ ونشر التعديلات للمتجر»</strong> فوق عشان الأسعار تتحدّث فوراً لكل الزوار.</p>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr><th>الدولة</th><th>العملة</th><th>معامل التسعير (من الجنيه)</th><th>مثال: سعر Basic (3,000 ج.م)</th><th>مثال: سعر Pro (4,000 ج.م)</th><th>مثال: سعر VIP (5,000 ج.م)</th><th>معاينة المتجر</th></tr>
+                    </thead>
+                    <tbody id="ed-countries-tbody"></tbody>
+                </table>
             </div>
         </div>
 
@@ -310,7 +362,7 @@
         }
 
         function showTab(id, btn) {
-            ['t-prices','t-coupons','t-marketers','t-hardware','t-orders','t-users','t-crm','t-academy','t-team','t-kill'].forEach(t => document.getElementById(t)?.classList.add('hidden'));
+            ['t-prices','t-countries','t-coupons','t-marketers','t-hardware','t-orders','t-users','t-crm','t-academy','t-team','t-kill'].forEach(t => document.getElementById(t)?.classList.add('hidden'));
             document.getElementById(id)?.classList.remove('hidden');
             document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -344,6 +396,39 @@
             if (!Array.isArray(catalog.academyVideos)) catalog.academyVideos = JSON.parse(localStorage.getItem('fox_academy_videos') || '[]');
             document.getElementById('ed-ac-tbody').innerHTML = catalog.academyVideos.map((v, i) => `<tr><td>${v.cat||'-'}</td><td><strong>${v.title}</strong></td><td><input class="inp" style="font-size:12px;" value="${v.youtubeUrl||''}" placeholder="https://youtu.be/..." onchange="catalog.academyVideos[${i}].youtubeUrl=this.value.trim()"></td><td><button class="btn btn-d" onclick="catalog.academyVideos.splice(${i},1);renderAdmin()">حذف</button></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">أضف أول درس من قناتك على يوتيوب فوق</td></tr>';
             renderMarketers();
+            renderCountryPricing();
+        }
+        const COUNTRY_META = [
+            { code: 'SA', label: '🇸🇦 السعودية', curr: 'ر.س', defRate: 0.42, roundTo: 50 },
+            { code: 'AE', label: '🇦🇪 الإمارات', curr: 'د.إ', defRate: 0.40, roundTo: 50 },
+            { code: 'KW', label: '🇰🇼 الكويت',   curr: 'د.ك', defRate: 0.036, roundTo: 5 },
+            { code: 'QA', label: '🇶🇦 قطر',      curr: 'ر.ق', defRate: 0.40, roundTo: 50 },
+            { code: 'OM', label: '🇴🇲 عُمان',    curr: 'ر.ع', defRate: 0.042, roundTo: 5 },
+            { code: 'BH', label: '🇧🇭 البحرين',  curr: 'د.ب', defRate: 0.040, roundTo: 5 },
+            { code: 'IQ', label: '🇮🇶 العراق',   curr: '$',   defRate: 0.075, roundTo: 10 },
+            { code: 'JO', label: '🇯🇴 الأردن',   curr: '$',   defRate: 0.080, roundTo: 10 },
+            { code: 'LY', label: '🇱🇾 ليبيا',    curr: '$',   defRate: 0.072, roundTo: 10 },
+            { code: 'ARAB', label: '🌍 باقي الدول العربية', curr: '$', defRate: 0.068, roundTo: 10 },
+            { code: 'GLOBAL', label: '🌐 أوروبا وأمريكا (إنجليزي)', curr: '$', defRate: 0.095, roundTo: 10 },
+        ];
+        function renderCountryPricing() {
+            if (!catalog.countryRates || typeof catalog.countryRates !== 'object') catalog.countryRates = {};
+            const calc = (egp, rate, step) => Math.max(step, Math.round((egp * rate) / step) * step).toLocaleString('en-US');
+            const tb = document.getElementById('ed-countries-tbody');
+            if (!tb) return;
+            tb.innerHTML = COUNTRY_META.map(c => {
+                const r = Number(catalog.countryRates[c.code] || c.defRate);
+                const fmt = (n) => c.curr === '$' ? `$${n}` : `${n} ${c.curr}`;
+                return `<tr>
+                    <td><strong>${c.label}</strong></td>
+                    <td class="mono" style="color:#00f2ff;">${c.curr}</td>
+                    <td><input type="number" step="0.002" min="0.005" max="5" class="inp mono" style="width:120px;" value="${r}" oninput="catalog.countryRates['${c.code}']=Number(this.value)||${c.defRate};renderCountryPricing()"></td>
+                    <td class="mono" style="color:#cbd5e1;">${fmt(calc(3000, r, c.roundTo))}</td>
+                    <td class="mono" style="color:#00f59b;font-weight:900;">${fmt(calc(4000, r, c.roundTo))}</td>
+                    <td class="mono" style="color:#ffd166;font-weight:900;">${fmt(calc(5000, r, c.roundTo))}</td>
+                    <td><a href="./index.html?preview=${c.code==='GLOBAL'?'US':c.code}" target="_blank" class="btn btn-c" style="text-decoration:none;padding:5px 10px;font-size:11.5px;">👁️ معاينة</a></td>
+                </tr>`;
+            }).join('');
         }
         function renderMarketers() {
             if (!Array.isArray(catalog.marketers)) catalog.marketers = [];
@@ -521,6 +606,7 @@
                 liveSystems: catalog.liveSystems,
                 coupons: catalog.coupons,
                 marketers: catalog.marketers || [],
+                countryRates: catalog.countryRates || {},
                 hardwareItems: catalog.hardwareItems,
                 hardwareEnabled: catalog.hardwareEnabled,
                 academyVideos: catalog.academyVideos || []
