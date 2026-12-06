@@ -64,6 +64,28 @@
     }
 
     const num = (n) => Number(n || 0).toLocaleString('en-US');
+    const geoConv = (egp) => window.FOX_GEO ? window.FOX_GEO.convertPrice(egp) : Number(egp || 0);
+    const geoFmt  = (amt, already = true) => window.FOX_GEO ? window.FOX_GEO.formatPrice(amt, already) : `${num(amt)} ج.م`;
+    const geoCurr = () => window.FOX_GEO ? window.FOX_GEO.profile.currency : 'ج.م';
+
+    function applyGeoUI() {
+        const g = window.FOX_GEO;
+        if (!g) return;
+        const hc = g.getHeroCopy();
+        if (hc) {
+            const b = document.querySelector('.hero-badge'); if (b) b.textContent = hc.badge;
+            const h = document.querySelector('.hero h1'); if (h) h.innerHTML = hc.h1;
+            const p = document.querySelector('.hero p'); if (p) p.innerHTML = hc.p;
+            const ctas = document.querySelectorAll('.hero-ctas a');
+            if (ctas[0]) ctas[0].textContent = hc.cta1;
+            if (ctas[1]) { ctas[1].textContent = hc.cta2; ctas[1].href = './calculator.html'; }
+            if (ctas[2]) { ctas[2].textContent = hc.cta3; ctas[2].href = './sandbox.html'; }
+        }
+        const paySel = document.getElementById('co-pay');
+        if (paySel && Array.isArray(g.profile.payments)) {
+            paySel.innerHTML = g.profile.payments.map(m => `<option value="${m}">${m}</option>`).join('');
+        }
+    }
 
     const DEFAULT_SYS_MEDIA = {
         'fox-pos':    { imageUrl: './assets/cards/fox-pos.jpg',    demoVideo: './assets/demos/fox-pos.mp4' },
@@ -116,7 +138,8 @@
             fbAuth.getRedirectResult().catch(() => {});
             fbAuth.onAuthStateChanged(async (u) => {
                 if (u) {
-                    currentUser = { uid: u.uid, name: u.displayName || u.email.split('@')[0], email: u.email, provider: u.providerData?.[0]?.providerId || 'email' };
+                    const gm = window.FOX_GEO ? window.FOX_GEO.getVisitorMeta() : { countryCode: 'EG', countryName: 'مصر', city: '', currency: 'EGP' };
+                    currentUser = { uid: u.uid, name: u.displayName || u.email.split('@')[0], email: u.email, provider: u.providerData?.[0]?.providerId || 'email', ...gm };
                     try { await fbDb.collection('users').doc(u.uid).set({ ...currentUser, lastSeen: new Date().toISOString() }, { merge: true }); } catch {}
                 } else currentUser = null;
                 updateAuthUI();
@@ -132,6 +155,7 @@
                     }
                     if (Array.isArray(d.coupons)) catalog.coupons = d.coupons;
                     if (Array.isArray(d.marketers)) catalog.marketers = d.marketers;
+                    if (d.countryRates && window.FOX_GEO) window.FOX_GEO.setCustomRates(d.countryRates);
                     if (Array.isArray(d.hardwareItems)) catalog.hardwareItems = d.hardwareItems;
                     if (d.hardwareEnabled !== undefined) catalog.hardwareEnabled = d.hardwareEnabled;
                     autoApplyRefCode();
@@ -184,10 +208,12 @@
             return catOk && qOk;
         });
 
-        document.getElementById('systems-grid').innerHTML = sysList.map(s => {
+        document.getElementById('systems-grid').innerHTML = sysList.map(rawSys => {
+            const s = window.FOX_GEO ? window.FOX_GEO.localizeSystem(rawSys) : rawSys;
+            const isEn = window.FOX_GEO?.isEn;
             const t = cardTiers[s.id] || 'pro';
-            const price = Number(s.prices?.[t] || 3000);
-            const oldP = Number(s.oldPrices?.[t] || 0);
+            const price = geoConv(Number(s.prices?.[t] || 3000));
+            const oldP = geoConv(Number(s.oldPrices?.[t] || 0));
             const discPct = oldP > price ? Math.round(((oldP - price) / oldP) * 100) : 0;
             const customList = SYSTEM_TIER_COPY[s.id]?.[t] || s.features || [];
             const liCls = t === 'vip' ? 'tier-vip-li' : t === 'pro' ? 'tier-extra-li' : '';
@@ -197,20 +223,22 @@
             const demoSrc = s.demoVideo || defMedia.demoVideo || '';
             const acc = s.accent || '#00f2ff';
             const saveAmt = oldP > price ? (oldP - price) : 0;
+            const cardTag = window.FOX_GEO?.profile?.cardTag || '';
             const imgHtml = coverSrc ? `
                 <div class="card-cover-wrap" ${demoSrc ? `onclick="openDemoVideo('${s.id}')"` : ''}>
-                    ${discPct > 0 ? `<span class="disc-tag">🔥 خصم -${discPct}%</span>` : ''}
+                    ${discPct > 0 ? `<span class="disc-tag">🔥 ${isEn ? `Save -${discPct}%` : `خصم -${discPct}%`}</span>` : ''}
                     <img src="${coverSrc}" alt="${s.title}" loading="lazy" class="card-cover-img">
                     <div class="card-cover-gloss"></div>
                     <span class="card-ver-pill">⚡ ${s.badge}</span>
-                    ${demoSrc ? `<span class="card-play-pill"><span class="play-dot">▶</span> شاهد الديمو (60 ثانية)</span>` : ''}
-                </div>` : `${discPct > 0 ? `<span class="disc-tag">🔥 خصم -${discPct}%</span>` : ''}<div class="prod-cat">⚡ ${s.badge}</div>`;
+                    ${demoSrc ? `<span class="card-play-pill"><span class="play-dot">▶</span> ${isEn ? 'Watch 60s Demo' : 'شاهد الديمو (60 ثانية)'}</span>` : ''}
+                </div>` : `${discPct > 0 ? `<span class="disc-tag">🔥 -${discPct}%</span>` : ''}<div class="prod-cat">⚡ ${s.badge}</div>`;
             return `
             <article class="prod-card" style="--c-acc:${acc};">
                 ${imgHtml}
                 <div class="card-head-block">
                     <h3>${s.title}</h3>
                     <div class="prod-sub">${s.subtitle}</div>
+                    ${cardTag ? `<div style="margin-top:6px;display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.3);color:#7dd3fc;">${cardTag}</div>` : ''}
                 </div>
                 <div class="card-tiers">
                     <button class="ct-btn ${t==='basic'?'active':''}" data-t="basic" onclick="setCardTier('${s.id}','basic')">🥉 Basic</button>
@@ -219,18 +247,18 @@
                 </div>
                 <div class="price-box">
                     <div class="price-main-row">
-                        <span class="p-now">${num(price)} <small>ج.م</small></span>
-                        ${oldP > price ? `<span class="p-old">بدل ${num(oldP)} ج.م</span>` : ''}
+                        <span class="p-now">${geoFmt(price, true)}</span>
+                        ${oldP > price ? `<span class="p-old">${isEn ? 'Was ' : 'بدل '}${geoFmt(oldP, true)}</span>` : ''}
                     </div>
-                    ${saveAmt > 0 ? `<span class="p-save">وفّرت ${num(saveAmt)} ج.م ✨</span>` : ''}
+                    ${saveAmt > 0 ? `<span class="p-save">${isEn ? `You save ${geoFmt(saveAmt, true)} ✨` : `وفّرت ${geoFmt(saveAmt, true)} ✨`}</span>` : ''}
                 </div>
                 <ul class="feat-list">${featHtml}</ul>
                 <div class="card-btns">
-                    <button class="btn-main btn-orange" style="padding:10px 12px;font-size:13.5px;" onclick="addCart('${s.id}','system','${t}')">🛒 أضف للسلة</button>
-                    <button class="btn-main btn-cyan" style="padding:10px 12px;font-size:13.5px;" onclick="downloadTrial('${s.id}','${s.title}','${s.downloadPage}')">⬇️ تجربة 24h</button>
+                    <button class="btn-main btn-orange" style="padding:10px 12px;font-size:13.5px;" onclick="addCart('${s.id}','system','${t}')">${isEn ? '🛒 Add to Cart' : '🛒 أضف للسلة'}</button>
+                    <button class="btn-main btn-cyan" style="padding:10px 12px;font-size:13.5px;" onclick="downloadTrial('${s.id}','${s.title}','${s.downloadPage}')">${isEn ? '⬇️ 24h Free Trial' : '⬇️ تجربة 24h'}</button>
                 </div>
-                ${demoSrc ? `<button class="btn-main btn-demo-vid" style="width:100%;margin-top:9px;padding:9px 12px;font-size:13.5px;" onclick="openDemoVideo('${s.id}')">🎬 مشاهدة فيديو الديمو من قلب السيستم</button>` : ''}
-                <button class="btn-main btn-ghost" style="width:100%;margin-top:8px;padding:8px;font-size:12.5px;" onclick="openDetail('${s.id}')">🔍 مقارنة الباقات الثلاثة بالتفصيل</button>
+                ${demoSrc ? `<button class="btn-main btn-demo-vid" style="width:100%;margin-top:9px;padding:9px 12px;font-size:13.5px;" onclick="openDemoVideo('${s.id}')">${isEn ? '🎬 Watch Live System Demo' : '🎬 مشاهدة فيديو الديمو من قلب السيستم'}</button>` : ''}
+                <button class="btn-main btn-ghost" style="width:100%;margin-top:8px;padding:8px;font-size:12.5px;" onclick="openDetail('${s.id}')">${isEn ? '🔍 Compare All 3 Tiers' : '🔍 مقارنة الباقات الثلاثة بالتفصيل'}</button>
             </article>`;
         }).join('') || '<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:30px;">لا توجد نتائج مطابقة للبحث</div>';
 
@@ -335,10 +363,10 @@
     window.addCart = (id, kind, tier) => {
         if (kind === 'system') {
             const s = (catalog.liveSystems || []).find(x => x.id === id); if (!s) return;
-            cart.push({ id, title: `${s.title} (${tier.toUpperCase()})`, price: Number(s.prices?.[tier] || 0) });
+            cart.push({ id, title: `${s.title} (${tier.toUpperCase()})`, price: geoConv(Number(s.prices?.[tier] || 0)), currency: geoCurr() });
         } else {
             const h = (catalog.hardwareItems || []).find(x => x.id === id); if (!h) return;
-            cart.push({ id, title: h.name, price: Number(h.price || 0) });
+            cart.push({ id, title: h.name, price: geoConv(Number(h.price || 0)), currency: geoCurr() });
         }
         localStorage.setItem('fox_store_cart', JSON.stringify(cart));
         document.getElementById('cart-cnt').textContent = cart.length;
@@ -354,13 +382,13 @@
         const cpInp = document.getElementById('cp-in');
         if (cpInp && coupon && !cpInp.value) cpInp.value = coupon.code;
         if (!cart.length) { l.innerHTML = '<div style="text-align:center;color:#64748b;padding:30px;">السلة فارغة حالياً</div>'; sum.innerHTML = 'الإجمالي: <strong>0 ج.م</strong>'; return; }
-        l.innerHTML = cart.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#0e1a30;padding:10px;border-radius:10px;margin-bottom:8px;"><div><strong>${x.title}</strong><div style="color:var(--green);font-size:13px;font-family:var(--mono);">${num(x.price)} ج.م</div></div><button style="background:var(--red);color:#fff;border:none;border-radius:7px;padding:4px 9px;cursor:pointer;" onclick="cart.splice(${i},1);localStorage.setItem('fox_store_cart',JSON.stringify(cart));document.getElementById('cart-cnt').textContent=cart.length;renderCart()">حذف</button></div>`).join('');
+        l.innerHTML = cart.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#0e1a30;padding:10px;border-radius:10px;margin-bottom:8px;"><div><strong>${x.title}</strong><div style="color:var(--green);font-size:13px;font-family:var(--mono);">${geoFmt(x.price, true)}</div></div><button style="background:var(--red);color:#fff;border:none;border-radius:7px;padding:4px 9px;cursor:pointer;" onclick="cart.splice(${i},1);localStorage.setItem('fox_store_cart',JSON.stringify(cart));document.getElementById('cart-cnt').textContent=cart.length;renderCart()">حذف</button></div>`).join('');
         const sub = cart.reduce((a, b) => a + b.price, 0);
-        const disc = coupon ? (coupon.type === 'percent' ? Math.round(sub * coupon.value / 100) : Math.min(sub, Number(coupon.value))) : 0;
+        const disc = coupon ? (coupon.type === 'percent' ? Math.round(sub * coupon.value / 100) : Math.min(sub, geoConv(Number(coupon.value)))) : 0;
         const discLabel = coupon?.isMarketer
             ? `🤝 كود المسوّق (${coupon.code} — خصم ${coupon.value}%)`
             : `🎁 خصم (${coupon?.code || ''})`;
-        sum.innerHTML = `<div>المجموع: <strong class="font-mono">${num(sub)} ج.م</strong></div>${disc>0?`<div style="color:var(--gold);">${discLabel}: <strong>-${num(disc)} ج.م</strong></div>`:''}<div style="font-size:17px;color:var(--green);margin-top:4px;">الإجمالي: <strong style="font-family:var(--mono);">${num(Math.max(0,sub-disc))} ج.م</strong></div>`;
+        sum.innerHTML = `<div>المجموع: <strong class="font-mono">${geoFmt(sub, true)}</strong></div>${disc>0?`<div style="color:var(--gold);">${discLabel}: <strong>-${geoFmt(disc, true)}</strong></div>`:''}<div style="font-size:17px;color:var(--green);margin-top:4px;">الإجمالي: <strong style="font-family:var(--mono);">${geoFmt(Math.max(0,sub-disc), true)}</strong></div>`;
     }
     window.applyCoupon = () => {
         const c = (document.getElementById('cp-in').value || '').trim().toUpperCase();
@@ -383,11 +411,17 @@
         const total = Math.max(0, sub - disc);
         const marketerCommission = coupon?.isMarketer ? Math.round(total * (coupon.commissionPct || 25) / 100) : 0;
         const orderNo = 'FOX-' + Math.floor(100000 + Math.random() * 900000);
+        const gm = window.FOX_GEO ? window.FOX_GEO.getVisitorMeta() : { countryCode: 'EG', countryName: 'مصر', city: '', currency: 'EGP' };
+        const payMethod = document.getElementById('co-pay').value;
         const obj = {
             orderNo,
             customerName: name,
             customerPhone: phone,
             customerEmail: currentUser?.email || 'زائر',
+            countryCode: gm.countryCode,
+            countryName: gm.countryName,
+            city: gm.city,
+            currency: gm.currency,
             items: cart,
             subtotal: sub,
             discount: disc,
@@ -398,7 +432,7 @@
             marketerCommissionPct: coupon?.isMarketer ? (coupon.commissionPct || 25) : 0,
             marketerCommission,
             total,
-            paymentMethod: document.getElementById('co-pay').value,
+            paymentMethod: payMethod,
             status: 'جديد',
             createdAt: new Date().toISOString()
         };
@@ -409,14 +443,15 @@
         } catch {}
         if (fbDb) { try { await fbDb.collection('orders').doc(orderNo).set(obj); } catch {} }
         const refLine = coupon?.isMarketer
-            ? `\n• كود المسوّق: ${coupon.code} (${coupon.marketerName} — عمولة ${coupon.commissionPct || 25}%: ${num(marketerCommission)} ج.م)`
-            : (coupon ? `\n• كوبون الخصم: ${coupon.code} (-${num(disc)} ج.م)` : '');
-        const msg = `السلام عليكم م/ السيد علام\nطلب جديد من متجر FOX Systems:\n• رقم الطلب: ${orderNo}\n• الاسم: ${name}\n• المنتجات:\n${cart.map(i=>`- ${i.title} (${num(i.price)} EGP)`).join('\n')}${refLine}\n• الإجمالي النهائي: ${num(total)} EGP`;
+            ? `\n• كود المسوّق: ${coupon.code} (${coupon.marketerName} — عمولة ${coupon.commissionPct || 25}%: ${geoFmt(marketerCommission, true)})`
+            : (coupon ? `\n• كوبون الخصم: ${coupon.code} (-${geoFmt(disc, true)})` : '');
+        const msg = `السلام عليكم م/ السيد علام\nطلب جديد من متجر FOX Systems:\n• رقم الطلب: ${orderNo}\n• الدولة: ${window.FOX_GEO?.profile?.flag || '🇪🇬'} ${gm.countryName} (${gm.currency})\n• الاسم: ${name}\n• طريقة الدفع: ${payMethod}\n• المنتجات:\n${cart.map(i=>`- ${i.title} (${geoFmt(i.price, true)})`).join('\n')}${refLine}\n• الإجمالي النهائي: ${geoFmt(total, true)}`;
         cart = []; coupon = null; localStorage.setItem('fox_store_cart', '[]'); closeCart(); renderStore();
         window.open(`https://wa.me/201558565832?text=${encodeURIComponent(msg)}`, '_blank');
     };
     window.downloadTrial = async (id, title, url) => {
-        if (fbDb) { try { await fbDb.collection('downloads').add({ systemId: id, systemTitle: title, email: currentUser?.email || 'زائر', at: new Date().toISOString() }); } catch {} }
+        const gm = window.FOX_GEO ? window.FOX_GEO.getVisitorMeta() : { countryCode: 'EG', countryName: 'مصر', city: '', currency: 'EGP' };
+        if (fbDb) { try { await fbDb.collection('downloads').add({ systemId: id, systemTitle: title, email: currentUser?.email || 'زائر', ...gm, at: new Date().toISOString() }); } catch {} }
         window.open(url, '_blank');
     };
 
@@ -491,5 +526,6 @@
 
     autoApplyRefCode();
     initFirebase();
+    if (window.FOX_GEO) window.FOX_GEO.onReady(() => { applyGeoUI(); renderStore(); });
     renderStore();
 })();
