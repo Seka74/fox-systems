@@ -77,6 +77,7 @@
 
     <script src="./firebase-config.js"></script>
     <script src="./systems-data.js"></script>
+    <script src="./fox-geo.js"></script>
     <script src="./fox-pages-shell.js"></script>
     <script>
         let LIVE_COUPONS = JSON.parse(JSON.stringify(window.FOX_CATALOG?.coupons || [
@@ -158,13 +159,13 @@
         ];
         const ADDONS = [
             { id: 'live',     ic: '👑', name: 'تطبيق الموبايل لايف (FOX Live v3 2-Way)', month: 150, q3: 390, y1: 1200, life: 2200 },
-            { id: 'scanner',  ic: '📱', name: 'سكانر الباركود من الموبايل (Phone Scanner)', month: 80, q3: 200, y1: 600, life: 1000 },
+            { id: 'scanner',  ic: '📱', name: 'سكانر الباركود من الموبايل (HTTPS مباشر)', month: 80, q3: 200, y1: 600, life: 1000 },
             { id: 'radar',    ic: '🛡️', name: 'رادار كشف السرقة والتلاعب (Anti-Theft)', month: 90, q3: 220, y1: 700, life: 1200 },
             { id: 'ai',       ic: '🧠', name: 'مستشار الأعمال الذكي (AI Insights)', month: 80, q3: 200, y1: 600, life: 1000 },
-            { id: 'display',  ic: '🖥️', name: 'شاشة العميل التانية (Customer Display)', month: 70, q3: 180, y1: 500, life: 900 },
-            { id: 'qrmenu',   ic: '🍽️', name: 'منيو QR الرقمي + QR أسفل الفواتير', month: 70, q3: 180, y1: 500, life: 900 },
         ];
         const DUR_LBL = { none: 'غير مضاف', month: 'شهر واحد', q3: '3 شهور', y1: 'سنة كاملة', life: 'مدى الحياة ♾️' };
+        const gConv = (n) => window.FOX_GEO ? window.FOX_GEO.convertPrice(n) : Number(n || 0);
+        const gFmt  = (n, converted = true) => window.FOX_GEO ? window.FOX_GEO.formatPrice(n, converted) : `${Number(n || 0).toLocaleString('en-US')} ج.م`;
 
         let selSys = SYSTEMS[0].id, selTier = 'basic';
         const selAddons = {}; ADDONS.forEach(a => selAddons[a.id] = 'none');
@@ -180,17 +181,17 @@
                 <div class="opt-card ${t.id === selTier ? 'sel' : ''}" onclick="selTier='${t.id}';renderPickers();recalc()">
                     <div style="font-weight:900;color:#00f59b;">${t.name}</div>
                     <div style="font-size:11px;color:#94a3b8;margin:4px 0;">${t.desc}</div>
-                    <div style="font-weight:900;font-size:16px;color:#fff;">${curS.prices[t.id].toLocaleString('en-US')} ج.م</div>
+                    <div style="font-weight:900;font-size:16px;color:#fff;">${gFmt(gConv(curS.prices[t.id]), true)}</div>
                 </div>`).join('');
             document.getElementById('addon-opts').innerHTML = ADDONS.map(a => `
                 <div class="addon-row">
                     <div style="font-weight:800;font-size:13.5px;">${a.ic} ${a.name}</div>
                     <select class="inp" style="width:auto;margin:0;padding:6px 10px;font-size:12.5px;" onchange="selAddons['${a.id}']=this.value;recalc()">
                         <option value="none" ${selAddons[a.id]==='none'?'selected':''}>— بدون —</option>
-                        <option value="month" ${selAddons[a.id]==='month'?'selected':''}>شهر (${a.month} ج.م)</option>
-                        <option value="q3" ${selAddons[a.id]==='q3'?'selected':''}>3 شهور (${a.q3} ج.م)</option>
-                        <option value="y1" ${selAddons[a.id]==='y1'?'selected':''}>سنة (${a.y1} ج.م)</option>
-                        <option value="life" ${selAddons[a.id]==='life'?'selected':''}>مدى الحياة (${a.life} ج.م)</option>
+                        <option value="month" ${selAddons[a.id]==='month'?'selected':''}>شهر (${gFmt(gConv(a.month), true)})</option>
+                        <option value="q3" ${selAddons[a.id]==='q3'?'selected':''}>3 شهور (${gFmt(gConv(a.q3), true)})</option>
+                        <option value="y1" ${selAddons[a.id]==='y1'?'selected':''}>سنة (${gFmt(gConv(a.y1), true)})</option>
+                        <option value="life" ${selAddons[a.id]==='life'?'selected':''}>مدى الحياة (${gFmt(gConv(a.life), true)})</option>
                     </select>
                 </div>`).join('');
         }
@@ -198,16 +199,16 @@
         function recalc() {
             const s = SYSTEMS.find(x => x.id === selSys);
             const t = TIERS.find(x => x.id === selTier);
-            let sub = s.prices[selTier];
-            const lines = [`<div style="display:flex;justify-content:space-between;"><span>${s.ic} ${s.name} (${t.name})</span><strong>${sub.toLocaleString('en-US')} ج.م</strong></div>`];
+            let sub = gConv(s.prices[selTier]);
+            const lines = [`<div style="display:flex;justify-content:space-between;"><span>${s.ic} ${s.name} (${t.name})</span><strong>${gFmt(sub, true)}</strong></div>`];
             const waAddons = [];
             for (const a of ADDONS) {
                 const dur = selAddons[a.id];
                 if (dur && dur !== 'none') {
-                    const p = a[dur];
+                    const p = gConv(a[dur]);
                     sub += p;
-                    lines.push(`<div style="display:flex;justify-content:space-between;color:#fde68a;"><span>+ ${a.name} (${DUR_LBL[dur]})</span><strong>${p.toLocaleString('en-US')} ج.م</strong></div>`);
-                    waAddons.push(`- ${a.name} (${DUR_LBL[dur]}): ${p} ج.م`);
+                    lines.push(`<div style="display:flex;justify-content:space-between;color:#fde68a;"><span>+ ${a.name} (${DUR_LBL[dur]})</span><strong>${gFmt(p, true)}</strong></div>`);
+                    waAddons.push(`- ${a.name} (${DUR_LBL[dur]}): ${gFmt(p, true)}`);
                 }
             }
             const cpRaw = (document.getElementById('cp-in').value || '').trim().toUpperCase();
@@ -217,13 +218,13 @@
             if (matched) {
                 disc = matched.type === 'percent'
                     ? Math.round(sub * Number(matched.value || 0) / 100)
-                    : Math.min(sub, Number(matched.value || 0));
+                    : Math.min(sub, gConv(Number(matched.value || 0)));
                 if (matched.isMarketer) {
-                    lines.push(`<div style="display:flex;justify-content:space-between;color:#34d399;"><span>🤝 كود المسوّق ${matched.code} (خصم ${matched.value}%)</span><strong>-${disc.toLocaleString('en-US')} ج.م</strong></div>`);
+                    lines.push(`<div style="display:flex;justify-content:space-between;color:#34d399;"><span>🤝 كود المسوّق ${matched.code} (خصم ${matched.value}%)</span><strong>-${gFmt(disc, true)}</strong></div>`);
                     if (stEl) stEl.innerHTML = `<span style="color:#00f59b;font-weight:800;">✅ كود المسوّق ${matched.code} مفعّل — خصم ${matched.value}% على إجمالي عرض السعر!</span>`;
                 } else {
-                    const unitLbl = matched.type === 'percent' ? `${matched.value}%` : `${matched.value} ج.م`;
-                    lines.push(`<div style="display:flex;justify-content:space-between;color:#34d399;"><span>🎁 خصم كوبون ${matched.code} (${unitLbl})</span><strong>-${disc.toLocaleString('en-US')} ج.م</strong></div>`);
+                    const unitLbl = matched.type === 'percent' ? `${matched.value}%` : gFmt(gConv(matched.value), true);
+                    lines.push(`<div style="display:flex;justify-content:space-between;color:#34d399;"><span>🎁 خصم كوبون ${matched.code} (${unitLbl})</span><strong>-${gFmt(disc, true)}</strong></div>`);
                     if (stEl) stEl.innerHTML = `<span style="color:#00f59b;font-weight:800;">✅ كوبون ${matched.code} مفعّل بنجاح!</span>`;
                 }
             } else if (cpRaw) {
@@ -232,27 +233,31 @@
                 if (stEl) stEl.innerHTML = '';
             }
             const total = Math.max(0, sub - disc);
-            const save = Math.max(0, 18000 - total);
+            const comp24 = (window.FOX_GEO?.profile?.monthlyComp || 750) * 24;
+            const save = Math.max(0, comp24 - total);
             document.getElementById('sum-lines').innerHTML = lines.join('');
-            document.getElementById('sum-total').textContent = `${total.toLocaleString('en-US')} ج.م`;
-            document.getElementById('sum-save').textContent = `هتوفر ${save.toLocaleString('en-US')} ج.م في أول سنتين! 🔥`;
+            document.getElementById('sum-total').textContent = gFmt(total, true);
+            document.getElementById('sum-save').textContent = `هتوفر ${gFmt(save, true)} في أول سنتين! 🔥`;
             document.getElementById('btn-dl-trial').href = s.dl;
 
+            const gm = window.FOX_GEO ? window.FOX_GEO.getVisitorMeta() : { countryName: 'مصر', currency: 'EGP' };
             const commAmt = matched?.isMarketer ? Math.round(total * (matched.commissionPct || 25) / 100) : 0;
             const discWaLine = matched?.isMarketer
-                ? `• كود المسوّق: ${matched.code} (${matched.marketerName} — خصم ${matched.value}%: -${disc} ج.م | عمولة ${matched.commissionPct || 25}%: ${commAmt.toLocaleString('en-US')} ج.م)\n`
-                : (disc > 0 ? `• كوبون الخصم: ${matched.code} (-${disc} ج.م)\n` : '');
+                ? `• كود المسوّق: ${matched.code} (${matched.marketerName} — خصم ${matched.value}%: -${gFmt(disc, true)} | عمولة ${matched.commissionPct || 25}%: ${gFmt(commAmt, true)})\n`
+                : (disc > 0 ? `• كوبون الخصم: ${matched.code} (-${gFmt(disc, true)})\n` : '');
             const msg = `السلام عليكم م/ السيد علام، عملت عرض سعر من حاسبة موقع FOX Systems:\n`
+                + `• الدولة: ${window.FOX_GEO?.profile?.flag || '🇪🇬'} ${gm.countryName} (${gm.currency})\n`
                 + `• السيستم: ${s.name}\n• الباقة: ${t.name} (مدى الحياة)\n`
                 + (waAddons.length ? `• الإضافات المختارة:\n${waAddons.join('\n')}\n` : '')
                 + discWaLine
-                + `• الإجمالي النهائي: ${total.toLocaleString('en-US')} ج.م\nعايز أبدأ التفعيل والتجربة!`;
+                + `• الإجمالي النهائي: ${gFmt(total, true)}\nعايز أبدأ التفعيل والتجربة!`;
             document.getElementById('btn-wa-order').href = `https://wa.me/201558565832?text=${encodeURIComponent(msg)}`;
         }
         (function initCalcRef() {
             const savedRef = typeof window.FOX_GET_REF === 'function' ? window.FOX_GET_REF() : '';
             if (savedRef) document.getElementById('cp-in').value = savedRef;
         })();
+        if (window.FOX_GEO) window.FOX_GEO.onReady(() => { renderPickers(); recalc(); });
         renderPickers(); recalc(); loadLiveCatalogCodes();
     </script>
 </body>
