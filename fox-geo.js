@@ -243,36 +243,43 @@
         if (document.getElementById('fox-country-gate')) return;
         const p = state.profile;
         const isEn = p.lang === 'en';
+        const countryTitle = isEn ? (state.countryName || p.nameEn) : (state.countryName || p.nameAr);
         const el = document.createElement('div');
         el.id = 'fox-country-gate';
-        el.style.cssText = `position:fixed;inset:0;z-index:999990;background:radial-gradient(circle at top right,rgba(0,229,255,0.18),rgba(4,9,20,0.96) 55%),rgba(4,9,20,0.97);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,system-ui,sans-serif;direction:${p.dir};color:#f1f5f9;`;
+        el.style.cssText = `position:fixed;inset:0;z-index:999990;background:radial-gradient(circle at 50% 15%,rgba(0,229,255,0.18),rgba(4,9,20,0.96) 60%),rgba(4,9,20,0.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Cairo,system-ui,sans-serif;direction:${p.dir};color:#f1f5f9;`;
         el.innerHTML = `
-            <div style="max-width:500px;width:100%;background:#0b1428;border:1.5px solid rgba(0,229,255,0.55);border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,0.75),0 0 40px rgba(0,229,255,0.2);">
-                <img src="./assets/fox-logo.jpg" alt="FOX Systems" style="width:68px;height:68px;border-radius:50%;border:2px solid #00e5ff;margin-bottom:10px;box-shadow:0 0 24px rgba(0,229,255,0.4);" onerror="this.style.display='none'">
-                <div style="display:inline-block;padding:4px 14px;border-radius:99px;background:rgba(0,230,118,0.15);border:1px solid rgba(0,230,118,0.45);color:#00e676;font-size:12px;font-weight:900;margin-bottom:10px;">
-                    ${isEn ? '📍 Country Verified Automatically' : '📍 تم تحديد دولتك تلقائياً بنجاح'}
+            <div style="max-width:430px;width:100%;background:linear-gradient(180deg,#0e1a33 0%,#081022 100%);border:1.5px solid rgba(0,229,255,0.45);border-radius:26px;padding:28px 24px 24px;text-align:center;box-shadow:0 28px 80px rgba(0,0,0,0.78),0 0 42px rgba(0,229,255,0.16);position:relative;overflow:hidden;">
+                <div style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:220px;height:120px;background:radial-gradient(circle,rgba(0,229,255,0.28),transparent 70%);pointer-events:none;"></div>
+
+                <img src="./assets/fox-logo.jpg" alt="FOX Systems" style="width:72px;height:72px;border-radius:50%;border:2.5px solid #00e5ff;box-shadow:0 0 26px rgba(0,229,255,0.42);margin:0 auto 12px;display:block;object-fit:cover;" onerror="this.style.display='none'">
+
+                <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;background:rgba(0,230,118,0.12);border:1px solid rgba(0,230,118,0.42);color:#6ee7b7;font-size:13px;font-weight:900;margin-bottom:14px;">
+                    <span style="font-size:18px;line-height:1;">${p.flag}</span>
+                    <span>${countryTitle}</span>
+                    <span style="opacity:0.45;">•</span>
+                    <span style="font-family:Consolas,monospace;color:#00e5ff;">${p.currencyCode}</span>
                 </div>
-                <div style="font-size:44px;line-height:1.1;margin:4px 0;">${p.flag}</div>
-                <h2 style="font-size:22px;color:#fff;margin:6px 0;">
-                    ${isEn ? `Welcome to FOX Systems — ${state.countryName || p.nameEn}` : `أهلاً بك في FOX Systems — ${state.countryName || p.nameAr}`}
+
+                <h2 style="font-size:22px;font-weight:900;color:#fff;margin:0 0 8px;line-height:1.35;">
+                    ${isEn ? 'Welcome to FOX Systems' : 'أهلاً بك في FOX Systems'}
                 </h2>
-                <p style="font-size:13px;color:#94a3b8;margin-bottom:14px;line-height:1.6;">
+                <p style="font-size:13.5px;color:#94a3b8;margin:0 0 16px;line-height:1.65;">
                     ${isEn
-                        ? `Prices & features are automatically customized for <strong>${state.countryName || p.nameEn}</strong> in <strong>${p.currencyCode}</strong>.`
-                        : `تم تجهيز المتجر تلقائياً بأسعار وعملة <strong>${state.countryName || p.nameAr} (${p.currency})</strong> وبمتطلبات السوق المحلي في بلدك.`}
+                        ? `Your store is customized for <strong>${countryTitle}</strong> with local <strong>${p.currencyCode}</strong> pricing.`
+                        : `تم ضبط المتجر والأسعار تلقائياً لـ <strong>${countryTitle}</strong> بعملة <strong>(${p.currency})</strong>.`}
                 </p>
-                <div style="background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.32);border-radius:14px;padding:11px 14px;font-size:12.5px;color:#bae6fd;font-weight:800;margin-bottom:12px;">
+
+                <div style="background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.26);border-radius:14px;padding:11px 14px;font-size:12.5px;color:#bae6fd;font-weight:800;margin-bottom:20px;line-height:1.55;">
                     ${p.compliance}
                 </div>
-                <div style="font-size:12px;color:#94a3b8;margin-bottom:16px;">
-                    ${isEn ? '💳 Payment Methods: ' : '💳 طرق الدفع المتاحة لدولتك: '}
-                    <strong style="color:#fbbf24;">${p.payments.slice(0, 3).join(' • ')}</strong>
-                </div>
-                <button id="fox-geo-enter-btn" style="width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#00e5ff,#0284c7);color:#02131f;font-weight:900;font-size:15.5px;cursor:pointer;font-family:inherit;margin-bottom:10px;">
-                    ${isEn ? `🚀 Enter Store (${p.currencyCode} Pricing)` : `🚀 دخول للمتجر الآن (أسعار ${p.nameAr})`}
+
+                <button id="fox-geo-enter-btn" style="width:100%;padding:14px 18px;border-radius:14px;border:none;background:linear-gradient(135deg,#00e5ff 0%,#0284c7 100%);color:#02131f;font-weight:900;font-size:15.5px;cursor:pointer;font-family:inherit;margin-bottom:10px;box-shadow:0 8px 24px rgba(0,229,255,0.28);">
+                    ${isEn ? '🚀 Enter Official Store' : '🚀 دخول للمتجر الرسمي الآن'}
                 </button>
-                <button id="fox-geo-google-btn" style="width:100%;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.07);color:#f1f5f9;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;">
-                    ${isEn ? '🔐 Quick Google Sign-In (Optional — Save Orders)' : '🔐 تسجيل دخول سريع بحساب Google (اختياري)'}
+
+                <button id="fox-geo-google-btn" style="width:100%;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#f8fafc;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:9px;">
+                    <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/></svg>
+                    <span>${isEn ? 'Continue with Google (Optional)' : 'تسجيل الدخول بحساب Google (اختياري)'}</span>
                 </button>
             </div>`;
         document.body.appendChild(el);
