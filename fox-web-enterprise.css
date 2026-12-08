@@ -1,0 +1,328 @@
+/* ==========================================================================
+   FOX Systems Website — Genuine Human-Crafted Enterprise Storefront (v4.3)
+   Targets every actual class in store-pro.css to completely eliminate AI neon/glow/gradients.
+   Palette inspired directly by FOX logo: Burnt Orange #EA580C + Steel Blue #2563EB + Teal #0D9488 on Matte Slate #0B0F17
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Readex+Pro:wght@400;600&display=swap');
+
+:root {
+  --bg: #0B0F17 !important;
+  --bg-2: #111827 !important;
+  --surface: #111827 !important;
+  --card: #111827 !important;
+  --border: #263245 !important;
+  --text: #F8FAFC !important;
+  --muted: #94A3B8 !important;
+  --orange: #EA580C !important;
+  --cyan: #0D9488 !important;
+  --primary: #EA580C !important;
+  --display: 'Plus Jakarta Sans', 'Readex Pro', 'Segoe UI', Tahoma, sans-serif !important;
+  --mono: 'Plus Jakarta Sans', 'Segoe UI', sans-serif !important;
+  --radius: 6px !important;
+}
+
+/* Force crisp Plus Jakarta Sans + Readex Pro & geometric English digits on EVERY element & price */
+body, h1, h2, h3, h4, h5, h6, p, a, span, div, strong, button, input, select, td, th,
+.price, .old-price, .p-price, .card-price, .tier-price, .cart-pill, .step3-num, .num, .ltr {
+  font-family: 'Plus Jakarta Sans', 'Readex Pro', 'Segoe UI', Tahoma, sans-serif !important;
+  font-variant-numeric: tabular-nums lining-nums !important;
+}
+
+*, *::before, *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html, body {
+  font-family: 'Plus Jakarta Sans', 'Readex Pro', 'Segoe UI', Tahoma, sans-serif !important;
+  font-variant-numeric: tabular-nums lining-nums !important;
+  font-weight: 400 !important;
+  background: #0B0F17 !important;
+  background-image: none !important;
+  color: #F8FAFC !important;
+}
+
+/* Completely hide top geo country strip and decorative AI backgrounds */
+#fox-geo-ribbon, .fox-fixed-bg, #circuit-bg, .tech-bg-icons, .fox-bg-halo, .hero-bg, .bg-glow, .glow-orb {
+  display: none !important;
+}
+
+svg.lucide {
+  width: 16px; height: 16px; stroke-width: 1.5; stroke: currentColor; fill: none;
+  vertical-align: -2px; display: inline-block; flex-shrink: 0;
+}
+
+/* Promo Bar — Flat Editorial Slate */
+.promo-bar, #promo-ribbon {
+  background: #161F30 !important;
+  background-image: none !important;
+  border-bottom: 1px solid #263245 !important;
+  color: #CBD5E1 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  padding: 8px 16px !important;
+  box-shadow: none !important;
+}
+
+/* Sticky Store Header */
+.store-header {
+  background: #0F1522 !important;
+  background-image: none !important;
+  border-bottom: 1px solid #263245 !important;
+  box-shadow: none !important;
+}
+.brand-link img {
+  border-radius: 6px !important;
+  border: 1px solid #334155 !important;
+  box-shadow: none !important;
+}
+.brand-name { font-family: 'IBM Plex Sans Arabic', sans-serif !important; font-weight: 600 !important; }
+.brand-name .o { color: #EA580C !important; text-shadow: none !important; }
+.brand-name .c { color: #F8FAFC !important; text-shadow: none !important; }
+
+.search-wrap input {
+  background: #0B0F17 !important;
+  border: 1px solid #334155 !important;
+  border-radius: 6px !important;
+  color: #F8FAFC !important;
+}
+.search-wrap button {
+  background: #EA580C !important;
+  background-image: none !important;
+  border: 1px solid #EA580C !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.h-btn {
+  background: #161F30 !important;
+  background-image: none !important;
+  border: 1px solid #334155 !important;
+  border-radius: 6px !important;
+  color: #F8FAFC !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+.h-btn:hover { background: #1E293B !important; border-color: #475569 !important; }
+.h-btn-cart {
+  background: #EA580C !important;
+  border-color: #EA580C !important;
+  color: #FFFFFF !important;
+}
+
+/* Sub-Nav — Clean Tab Bar (No Neon Pills!) */
+.sub-nav {
+  background: #0B0F17 !important;
+  border-top: 1px solid #263245 !important;
+}
+.sub-nav-inner a {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  color: #CBD5E1 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  padding: 6px 12px !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.sub-nav-inner a:hover {
+  background: #161F30 !important;
+  color: #F8FAFC !important;
+}
+.sub-nav-inner a.nav-active {
+  background: rgba(234, 88, 12, 0.14) !important;
+  border-color: rgba(234, 88, 12, 0.42) !important;
+  color: #FB923C !important;
+  font-weight: 600 !important;
+}
+
+/* Editorial Hero */
+.hero {
+  background: #0F1522 !important;
+  background-image: none !important;
+  border-bottom: 1px solid #263245 !important;
+  padding: 56px 0 48px !important;
+}
+.hero-badge {
+  background: #161F30 !important;
+  background-image: none !important;
+  border: 1px solid #334155 !important;
+  border-radius: 6px !important;
+  color: #CBD5E1 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.hero h1 {
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 36px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: #F8FAFC !important;
+  text-shadow: none !important;
+}
+.hero h1 span, .sec-head h2 span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: #EA580C !important;
+  color: #EA580C !important;
+}
+.hero p {
+  color: #94A3B8 !important;
+  font-size: 16px !important;
+  max-width: 720px !important;
+}
+
+/* Hero CTAs — Solid Cohesive Palette (Zero Gradients, Zero Floating Animations) */
+.float-anim { animation: none !important; transform: none !important; }
+.btn-main {
+  animation: none !important;
+  transform: none !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  padding: 11px 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+}
+.btn-orange { background: #EA580C !important; border: 1px solid #EA580C !important; color: #FFFFFF !important; }
+.btn-orange:hover { background: #C2410C !important; }
+.btn-cyan { background: #161F30 !important; border: 1px solid #334155 !important; color: #F8FAFC !important; }
+.btn-cyan:hover { background: #1E293B !important; border-color: #475569 !important; }
+.btn-demo-vid { background: #2563EB !important; border: 1px solid #2563EB !important; color: #FFFFFF !important; }
+.btn-demo-vid:hover { background: #1D4ED8 !important; }
+.btn-wa { background: #0D9488 !important; border: 1px solid #0D9488 !important; color: #FFFFFF !important; }
+.btn-wa:hover { background: #0F766E !important; }
+
+/* 3-Step Bar — Crisp Flat Cards */
+.step3-card {
+  background: #111827 !important;
+  background-image: none !important;
+  border: 1px solid #263245 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+.step3-num {
+  background: #161F30 !important;
+  background-image: none !important;
+  border: 1px solid #EA580C !important;
+  border-radius: 6px !important;
+  color: #FB923C !important;
+  box-shadow: none !important;
+}
+
+/* Filter Pills */
+.f-pill {
+  background: #111827 !important;
+  background-image: none !important;
+  border: 1px solid #263245 !important;
+  border-radius: 6px !important;
+  color: #CBD5E1 !important;
+  box-shadow: none !important;
+}
+.f-pill.active {
+  background: #EA580C !important;
+  border-color: #EA580C !important;
+  color: #FFFFFF !important;
+}
+
+/* Product Cards & Spec Portals */
+.prod-card, .system-card, .spec-card, .rev-card, .tier-card, .card, .fox-card, .drawer-panel {
+  background: #111827 !important;
+  background-image: none !important;
+  border: 1px solid #263245 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.prod-card:hover, .spec-card:hover {
+  border-color: #475569 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.spec-card {
+  text-decoration: none !important;
+  color: #F8FAFC !important;
+  text-align: right !important;
+  padding: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+.spec-ico {
+  width: 36px; height: 36px; border-radius: 6px;
+  background: #161F30; border: 1px solid #334155;
+  display: flex; align-items: center; justify-content: center;
+  color: #FB923C;
+}
+.spec-sub { font-size: 13px; color: #94A3B8; }
+
+/* Replace all multi-color rainbow top strips with clean solid single-color accents */
+.prod-card::before, .system-card::before, .tier-card::before, .card::before, .store-header::after, .fox-geo-banner::before {
+  background-image: none !important;
+  background: #EA580C !important;
+  height: 3px !important;
+}
+.prod-card:nth-child(3n+1)::before { background: #EA580C !important; }
+.prod-card:nth-child(3n+2)::before { background: #0D9488 !important; }
+.prod-card:nth-child(3n)::before   { background: #2563EB !important; }
+
+.ct-btn.active[data-t="basic"] { background: #334155 !important; background-image: none !important; color: #FFFFFF !important; }
+.ct-btn.active[data-t="pro"]   { background: #2563EB !important; background-image: none !important; color: #FFFFFF !important; }
+.ct-btn.active[data-t="vip"]   { background: #EA580C !important; background-image: none !important; color: #FFFFFF !important; }
+
+/* Perfectly Matched Floating WhatsApp & Facebook Dock Buttons */
+.dock {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  z-index: 950 !important;
+}
+.dock a, .dock .wa, .dock .fb {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background-image: none !important;
+  transition: transform 160ms ease, opacity 160ms ease !important;
+}
+.dock .wa { background: #0D9488 !important; }
+.dock .fb { background: #2563EB !important; }
+.dock a:hover { opacity: 0.92 !important; transform: translateY(-2px) !important; }
+.dock a svg { width: 22px !important; height: 22px !important; display: block !important; flex-shrink: 0 !important; }
+
+/* Footer */
+.footer, footer {
+  background: #0F1522 !important;
+  background-image: none !important;
+  border-top: 1px solid #263245 !important;
+}
+
+/* Hide any legacy reviews container */
+#reviews, .trust-strip { display: none !important; }
