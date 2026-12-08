@@ -7,31 +7,16 @@
     <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./store-pro.css">
+    <link rel="stylesheet" href="./fox-web-enterprise.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
-    <div class="fox-fixed-bg" aria-hidden="true">
-        <div class="fox-bg-halo"></div>
-        <img src="./assets/fox-logo.jpg" alt="" class="fox-bg-logo" onerror="this.style.display='none'">
-        <!-- Visible Floating Neon Lightning & Tech Background Icons -->
-        <div class="tech-bg-icons">
-            <svg class="t-ico ti-1" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-            <svg class="t-ico ti-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-            <svg class="t-ico ti-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            <svg class="t-ico ti-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <svg class="t-ico ti-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-            <svg class="t-ico ti-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            <svg class="t-ico ti-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-            <svg class="t-ico ti-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14M21 5v14"/></svg>
-        </div>
-    </div>
-    <canvas id="circuit-bg"></canvas>
-
     <div class="page-wrap">
         <div id="promo-ribbon" class="promo-bar"></div>
 
-        <!-- Amazon/Wuilt Style Sticky Store Header -->
+        <!-- Clean Enterprise Sticky Store Header -->
         <header class="store-header">
             <div class="header-main">
                 <a href="#" class="brand-link">
@@ -43,51 +28,44 @@
                 </a>
 
                 <div class="search-wrap">
-                    <input id="store-search" type="search" placeholder="ابحث عن سيستم كاشير، عيادة أسنان، كافيه، طابعة باركود..." oninput="renderStore()">
-                    <button onclick="document.getElementById('systems').scrollIntoView({behavior:'smooth'})">🔍 بحث</button>
+                    <input id="store-search" type="search" placeholder="ابحث عن سيستم كاشير، عيادة أسنان، كافيه، سنتر تعليمي، طابعة باركود..." oninput="renderStore()">
+                    <button onclick="document.getElementById('systems').scrollIntoView({behavior:'smooth'})"><i data-lucide="search"></i> بحث</button>
                 </div>
 
                 <div class="header-actions">
-                    <button id="btn-auth" class="h-btn" onclick="openAuth()">🔐 تسجيل الدخول</button>
-                    <a id="btn-admin" href="./admin.html" class="h-btn hidden" style="border-color:#fbbf24; color:#fbbf24;">⚙️ لوحة المتجر</a>
-                    <button class="h-btn h-btn-cart" onclick="openCart()">🛒 السلة <span id="cart-cnt" class="cart-pill">0</span></button>
+                    <button id="btn-auth" class="h-btn" onclick="openAuth()"><i data-lucide="log-in"></i> تسجيل الدخول</button>
+                    <a id="btn-admin" href="./admin.html" class="h-btn hidden"><i data-lucide="settings"></i> لوحة المتجر</a>
+                    <button class="h-btn h-btn-cart" onclick="openCart()"><i data-lucide="shopping-cart"></i> السلة <span id="cart-cnt" class="cart-pill">0</span></button>
                 </div>
             </div>
             <nav class="sub-nav">
                 <div class="sub-nav-inner">
-                    <a href="./index.html" class="nav-active">⚡ الرئيسية والأنظمة</a>
-                    <a href="./tools.html" style="color:#00f2ff;">🎯 اختار سيستمك وحاسبة التوفير</a>
-                    <a href="./why-fox.html">🔥 ليه FOX؟ والتحقق من الترخيص</a>
-                    <a href="./academy.html" style="color:#c084fc;">🎓 أكاديمية FOX (شروحات يوتيوب)</a>
-                    <a href="./hardware.html">🖨️ متجر الهاردوير</a>
-                    <a href="./partners.html" style="color:#ff7a18;">🤝 كن موزعاً (عمولة 25%)</a>
-                    <a href="#reviews">⭐ التقييمات</a>
-                    <a href="#contact">📞 تواصل معنا</a>
+                    <a href="./index.html" class="nav-active"><i data-lucide="layout-grid"></i> الرئيسية والأنظمة</a>
+                    <a href="./tools.html"><i data-lucide="calculator"></i> حاسبة التوفير واختيار السيستم</a>
+                    <a href="./why-fox.html"><i data-lucide="shield-check"></i> التحقق من الترخيص</a>
+                    <a href="./academy.html"><i data-lucide="play-circle"></i> أكاديمية الشرح</a>
+                    <a href="./hardware.html"><i data-lucide="printer"></i> متجر الهاردوير</a>
+                    <a href="./partners.html"><i data-lucide="users"></i> برنامج الشركاء (25%)</a>
+                    <a href="#contact"><i data-lucide="message-square"></i> تواصل معنا</a>
                 </div>
             </nav>
         </header>
 
-        <!-- Hero -->
+        <!-- Clean Editorial Enterprise Hero -->
         <section class="hero">
             <div class="container">
-                <div class="hero-badge">⚡ أوفلاين 100% + سحابة Google Drive + متابعة الموبايل VIP</div>
-                <h1>متجر <span>FOX Systems</span> الرسمي<br>أنظمة إدارة أعمال عالمية بـ 3 مستويات تناسب مشروعك</h1>
-                <p>سوبر ماركت، كافيهات ومطاعم، بلايستيشن، موبايلات وصيانة، وعيادات أسنان + هاردوير الكاشير — اختار بين <strong>Basic</strong> أو <strong>Pro</strong> أو <strong>VIP</strong> وجرّب مجاناً 24 ساعة قبل الشراء!</p>
+                <div class="hero-badge"><i data-lucide="hard-drive"></i> أنظمة أوفلاين بالكامل + نسخ احتياطي سحابي + متابعة من الموبايل</div>
+                <h1>أنظمة <span>FOX Systems</span> لإدارة الأعمال<br>ترخيص مدى الحياة بدون اشتراكات شهرية</h1>
+                <p>سبعة أنظمة متخصصة للسوبر ماركت، الكافيهات والمطاعم، البلايستيشن، الموبايلات والصيانة، عيادات الأسنان، الجيم، والسناتر التعليمية — اختر بين <strong>Basic</strong> أو <strong>Pro</strong> أو <strong>VIP</strong> وجرّب مجاناً 24 ساعة قبل الشراء.</p>
                 <div class="hero-ctas">
-                    <a href="#systems" class="btn-main btn-orange float-anim">⚡ تسوّق الأنظمة والأسعار الآن</a>
-                    <a href="./tools.html" class="btn-main btn-cyan">🎯 اعرف أنسب سيستم في 15 ثانية</a>
-                    <a href="./academy.html" class="btn-main btn-demo-vid">🎓 أكاديمية الشرح (يوتيوب)</a>
-                </div>
-                <div class="trust-strip">
-                    <div class="trust-item"><strong id="st-cnt">5+</strong><span>أنظمة متخصصة جاهزة</span></div>
-                    <div class="trust-item"><strong>Basic / Pro / VIP</strong><span>3 مستويات مرنة</span></div>
-                    <div class="trust-item"><strong>24H</strong><span>تجربة مجانية كاملة</span></div>
-                    <div class="trust-item"><strong>4.9 ★</strong><span>تقييم حقيقي في مصر</span></div>
+                    <a href="#systems" class="btn-main btn-orange"><i data-lucide="layers"></i> تصفّح الأنظمة والأسعار</a>
+                    <a href="./tools.html" class="btn-main btn-cyan"><i data-lucide="calculator"></i> احسب باقتك في 15 ثانية</a>
+                    <a href="./academy.html" class="btn-main btn-demo-vid"><i data-lucide="play-circle"></i> فيديوهات الشرح</a>
                 </div>
                 <div class="steps3-grid">
-                    <div class="step3-card"><div class="step3-num">1</div><div><strong style="color:#00f2ff;font-size:15px;">شاهد الديمو (60 ثانية)</strong><div style="font-size:12.5px;color:var(--muted);">افتح فيديو السيستم من قلبه وشوف الشاشات الحقيقية</div></div></div>
-                    <div class="step3-card"><div class="step3-num">2</div><div><strong style="color:#ffd166;font-size:15px;">جرّب مجاناً 24 ساعة</strong><div style="font-size:12.5px;color:var(--muted);">كل مزايا VIP والإضافات المتقدمة مفتوحة بدون ما تدفع جنيه</div></div></div>
-                    <div class="step3-card"><div class="step3-num">3</div><div><strong style="color:#00f59b;font-size:15px;">فعّل مدى الحياة بضمان</strong><div style="font-size:12.5px;color:var(--muted);">تستلم سيريال جهازك + شهادة ترخيص رسمية PDF ودعم مباشر</div></div></div>
+                    <div class="step3-card"><div class="step3-num">1</div><div><strong>شاهد الديمو الحقيقي</strong><div style="font-size:13px;color:var(--muted);">استعرض شاشات السيستم الحقيقية في دقيقة واحدة</div></div></div>
+                    <div class="step3-card"><div class="step3-num">2</div><div><strong>جرّب مجاناً 24 ساعة</strong><div style="font-size:13px;color:var(--muted);">حمّل النسخة الكاملة على جهازك بدون أي التزام مالي</div></div></div>
+                    <div class="step3-card"><div class="step3-num">3</div><div><strong>فعّل مدى الحياة</strong><div style="font-size:13px;color:var(--muted);">استلم سيريال جهازك وشهادة الترخيص الرسمية ودعم فني مباشر</div></div></div>
                 </div>
             </div>
         </section>
@@ -96,14 +74,14 @@
         <section id="systems" class="sec">
             <div class="container">
                 <div class="sec-head">
-                    <h2>أنظمة <span>FOX Systems</span> — اختر باقتك مباشرة من الكارت</h2>
-                    <p>بدّل بين 🥉 Basic و ⚡ Pro و 👑 VIP داخل كل كارت عشان تقارن السعر والمميزات وتضيف للسلة فوراً</p>
+                    <h2>أنظمة <span>FOX Systems</span></h2>
+                    <p>بدّل بين باقات Basic و Pro و VIP داخل كل نظام لمقارنة السعر والمميزات والإضافة المباشرة للسلة</p>
                 </div>
                 <div class="filter-bar">
                     <button class="f-pill active" data-cat="all">الكل</button>
                     <button class="f-pill" data-cat="retail">السوبر ماركت والمحلات</button>
                     <button class="f-pill" data-cat="hospitality">الكافيهات والبلايستيشن</button>
-                    <button class="f-pill" data-cat="services">الموبايلات وعيادات الأسنان</button>
+                    <button class="f-pill" data-cat="services">العيادات والجيم والسناتر والموبايلات</button>
                 </div>
                 <div id="systems-grid" class="prod-grid"></div>
             </div>
@@ -117,41 +95,33 @@
             </div>
         </section>
 
-        <!-- Dedicated Pages Quick Portals (Zero Repetition!) -->
+        <!-- Dedicated Pages Quick Portals -->
         <section id="portals" class="sec">
             <div class="container">
                 <div class="sec-head">
-                    <h2>اكتشف باقي أقسام <span>FOX Systems</span></h2>
-                    <p>كل قسم ليه صفحته المستقلة بأدواته وفلاتره الكاملة</p>
+                    <h2>أقسام <span>FOX Systems</span></h2>
+                    <p>الأدوات والصفحات المتخصصة لكل خدمة</p>
                 </div>
                 <div class="specs-grid">
-                    <a href="./tools.html" class="spec-card" style="text-decoration:none;color:inherit;text-align:center;"><div style="font-size:34px;">🎯</div><strong style="color:#00f2ff;display:block;margin:6px 0;font-size:16px;">اختار سيستمك وحاسبة التوفير</strong><div style="font-size:12.5px;color:var(--muted);">كويز 15 ثانية + احسب توفيرك ضد الاشتراكات</div></a>
-                    <a href="./academy.html" class="spec-card" style="text-decoration:none;color:inherit;text-align:center;"><div style="font-size:34px;">🎓</div><strong style="color:#c06eff;display:block;margin:6px 0;font-size:16px;">أكاديمية FOX ومركز المساعدة</strong><div style="font-size:12.5px;color:var(--muted);">فيديوهات شرح على يوتيوب + الأسئلة الشائعة</div></a>
-                    <a href="./hardware.html" class="spec-card" style="text-decoration:none;color:inherit;text-align:center;"><div style="font-size:34px;">🖨️</div><strong style="color:#ff7a18;display:block;margin:6px 0;font-size:16px;">متجر الهاردوير والكاشير</strong><div style="font-size:12.5px;color:var(--muted);">طابعات فواتير 80mm + باركود + باقة التشغيل</div></a>
-                    <a href="./partners.html" class="spec-card" style="text-decoration:none;color:inherit;text-align:center;"><div style="font-size:34px;">🤝</div><strong style="color:#00f59b;display:block;margin:6px 0;font-size:16px;">برنامج الموزعين (عمولة 25%)</strong><div style="font-size:12.5px;color:var(--muted);">احسب دخلك الشهري وقدّم كموزع معتمد</div></a>
-                    <a href="./why-fox.html" class="spec-card" style="text-decoration:none;color:inherit;text-align:center;"><div style="font-size:34px;">🏅</div><strong style="color:#ffd166;display:block;margin:6px 0;font-size:16px;">ليه FOX؟ والتحقق من الترخيص</strong><div style="font-size:12.5px;color:var(--muted);">مقارنة صريحة + فحص كود الجهاز + المواصفات</div></a>
+                    <a href="./tools.html" class="spec-card"><div class="spec-ico"><i data-lucide="calculator"></i></div><strong>اختيار السيستم وحاسبة التوفير</strong><div class="spec-sub">اختبار سريع وحساب التوفير مقابل الاشتراكات الشهرية</div></a>
+                    <a href="./academy.html" class="spec-card"><div class="spec-ico"><i data-lucide="play-circle"></i></div><strong>أكاديمية الشرح ومركز المساعدة</strong><div class="spec-sub">فيديوهات شرح عملية والأسئلة الشائعة</div></a>
+                    <a href="./hardware.html" class="spec-card"><div class="spec-ico"><i data-lucide="printer"></i></div><strong>متجر الهاردوير والكاشير</strong><div class="spec-sub">طابعات فواتير 80mm وقارئ باركود وأدراج كاشير</div></a>
+                    <a href="./partners.html" class="spec-card"><div class="spec-ico"><i data-lucide="users"></i></div><strong>برنامج الشركاء (عمولة 25%)</strong><div class="spec-sub">كود مسوّق شخصي وخصم 10% لعملائك</div></a>
+                    <a href="./why-fox.html" class="spec-card"><div class="spec-ico"><i data-lucide="shield-check"></i></div><strong>التحقق من الترخيص والمواصفات</strong><div class="spec-sub">فحص كود الجهاز ومواصفات التشغيل</div></a>
                 </div>
-            </div>
-        </section>
-
-        <!-- Reviews -->
-        <section id="reviews" class="sec">
-            <div class="container">
-                <div class="sec-head"><h2>تقييمات عملاء <span>FOX Systems</span> (4.9 ★)</h2></div>
-                <div id="reviews-grid" class="rev-grid"></div>
             </div>
         </section>
 
         <footer id="contact" class="footer">
             <div class="container">
-                <img src="./assets/fox-logo.jpg" style="width:64px; height:64px; border-radius:50%; border:2px solid var(--cyan); margin-bottom:10px;" onerror="this.style.display='none'">
-                <h2 style="font-family:var(--display); margin-bottom:6px;">تواصل مباشر مع م / السيد علام</h2>
-                <p style="color:var(--muted); margin-bottom:16px;">واتساب: 01558565832 • دعم فني وتفعيل فوري</p>
+                <img src="./assets/fox-logo.jpg" style="width:48px; height:48px; border-radius:6px; border:1px solid var(--border); margin-bottom:12px;" onerror="this.style.display='none'">
+                <h2 style="margin-bottom:6px; font-size:20px;">تواصل مباشر مع م / السيد علام</h2>
+                <p style="color:var(--muted); margin-bottom:16px; font-size:14px;">واتساب: <span class="ltr">01558565832</span> — دعم فني وتفعيل فوري</p>
                 <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
-                    <a href="https://wa.me/201558565832" target="_blank" class="btn-main btn-wa">💬 واتساب مباشر</a>
-                    <a href="https://www.facebook.com/elsayed.allam.33633" target="_blank" class="btn-main btn-cyan">📘 صفحة الفيسبوك</a>
+                    <a href="https://wa.me/201558565832" target="_blank" class="btn-main btn-wa"><i data-lucide="message-square"></i> واتساب مباشر</a>
+                    <a href="https://www.facebook.com/elsayed.allam.33633" target="_blank" class="btn-main btn-cyan"><i data-lucide="globe"></i> صفحة الفيسبوك</a>
                 </div>
-                <div style="font-size:12px; color:#64748b;">© 2026 FOX Systems Store — جميع الحقوق محفوظة</div>
+                <div style="font-size:12px; color:#64748b;">© 2026 FOX Systems — جميع الحقوق محفوظة</div>
             </div>
         </footer>
     </div>
@@ -256,5 +226,7 @@
     <script src="./fox-geo.js"></script>
     <script src="./app.js"></script>
     <script src="./fox-pages-shell.js"></script>
+  <script src="./lucide.min.js"></script>
+  <script src="./fox-clean-ui.js"></script>
 </body>
 </html>
