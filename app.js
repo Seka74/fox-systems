@@ -94,6 +94,7 @@
         'fox-mobile': { imageUrl: './assets/cards/fox-mobile.jpg', demoVideo: './assets/demos/fox-mobile.mp4' },
         'fox-dental': { imageUrl: './assets/cards/fox-dental.jpg', demoVideo: './assets/demos/fox-dental.mp4' },
         'fox-gym':    { imageUrl: './assets/cards/fox-gym.jpg',    demoVideo: './assets/demos/fox-gym.mp4' },
+        'fox-center': { imageUrl: './assets/cards/fox-center.jpg', demoVideo: './assets/demos/fox-center.mp4' },
     };
 
     const SYSTEM_TIER_COPY = {
@@ -124,8 +125,13 @@
         },
         'fox-gym': {
             basic: ['بوابة دخول فورية بالباركود والـ QR + كارت عضوية QR قابل للطباعة', 'باقات شهرية/سنوية/حصص + تجميد الاشتراكات (Freeze) بتمديد تلقائي', 'قياسات InBody + إدارة الكباتن والـ PT والعمولات + لوحة اللوكرز والمفاتيح', 'بار مكملات ومشروبات POS + خزنة وورديات + تنبيهات تجديد واتساب'],
-            pro: ['⚡ ربط بوابة الاستقبال ببار المكملات ومكتب الإدارة على شبكة LAN', '☁️ نسخ احتياطي تلقائي لقاعدة الأعضاء والاشتراكات على Google Drive و D:', '📲 تنبيه تليجرام فوري عند حذف حركة أو تعديل اشتراك أو خصم مرتفع', '⏰ فتح وتقفيل ورديات الجيم (صباحي/مسائي) تلقائياً بالمواعيد'],
-            vip: ['⚡ كل مزايا باقة PRO بالكامل (LAN + Drive + تليجرام + ورديات تلقائية)', '👑 تحكم ومتابعة شاملة من موبايلك عبر FOX Live v3 (مبيعات، خزنة، أصناف، ورديات)', '📊 تقارير أرباح الاشتراكات وبار المكملات وعمولات الكباتن لحظياً', '🛡️ سجل المحذوفات والتصفير الشامل للمالك + صلاحيات فريق العمل على الموبايل'],
+            pro: ['ربط بوابة الاستقبال ببار المكملات ومكتب الإدارة على شبكة LAN', 'نسخ احتياطي تلقائي لقاعدة الأعضاء والاشتراكات على Google Drive و D:', 'تنبيه تليجرام فوري عند حذف حركة أو تعديل اشتراك أو خصم مرتفع', 'ورديات تلقائية مستمرة وإقفال سريع للدرج'],
+            vip: ['كل مزايا باقة PRO بالكامل (LAN + Drive + تليجرام + ورديات تلقائية)', 'تحكم ومتابعة شاملة من موبايلك عبر FOX Live v3 (مبيعات، خزنة، ورديات)', 'تقارير أرباح الاشتراكات وبار المكملات وعمولات الكباتن لحظياً', 'سجل المحذوفات والتصفير الشامل للمالك + صلاحيات فريق العمل'],
+        },
+        'fox-center': {
+            basic: ['بوابة حضور بالباركود وكارنيه QR مع منع تكرار المسح (Anti-Passback)', 'دعم الحصة والاشتراك الشهري والكورسات + تسجيل الواجب ودرجة الكويز', 'كشف غياب تلقائي وإرسال تقارير الحضور والدرجات لولي الأمر عبر واتساب', 'منع تعارض القاعات + مخزن المذكرات + تسوية حسابات المدرسين بالنسب أو الإيجار'],
+            pro: ['ربط أجهزة السكرتارية والقاعات مع مكتب الإدارة على شبكة LAN', 'نسخ احتياطي تلقائي لقاعدة الطلاب والدرجات والحسابات على Google Drive', 'تنبيه تليجرام فوري عند حذف طالب أو تعديل دفعة أو خصم غير مصرح به', 'ورديات تلقائية مستمرة + دعم وضع المدرس المستقل أو السنتر متعدد المدرسين'],
+            vip: ['كل مزايا باقة PRO بالكامل (LAN + Drive + تليجرام + ورديات تلقائية)', 'متابعة عدد الحاضرين وإيرادات السنتر لحظة بلحظة من موبايلك عبر FOX Live v3', 'سجل المحذوفات والتصفير الشامل للمالك + تقارير التسويات الشهرية للمدرسين', 'سكانر الموبايل الرسمي HTTPS لقراءة كارنيهات الطلاب بدون أجهزة إضافية'],
         },
     };
 
@@ -199,8 +205,10 @@
 
     window.renderStore = () => {
         const q = (document.getElementById('store-search')?.value || '').toLowerCase().trim();
-        document.getElementById('promo-ribbon').textContent = catalog.announcement || '';
-        document.getElementById('st-cnt').textContent = `${(catalog.liveSystems || []).length}+`;
+        const promoEl = document.getElementById('promo-ribbon');
+        if (promoEl) promoEl.textContent = catalog.announcement || '';
+        const stCntEl = document.getElementById('st-cnt');
+        if (stCntEl) stCntEl.textContent = `${(catalog.liveSystems || []).length}+`;
 
         const sysList = (catalog.liveSystems || []).filter(s => {
             const catOk = activeCat === 'all' || s.category === activeCat;
@@ -289,7 +297,8 @@
 
         const specsEl = document.getElementById('specs-grid');
         if (specsEl) specsEl.innerHTML = (catalog.systemSpecs || []).map(sp => `<div class="spec-card" style="text-align:center;"><div style="font-size:30px;">${sp.icon}</div><div style="font-size:12.5px;color:var(--muted);">${sp.title}</div><strong style="color:var(--cyan);font-size:16px;display:block;margin:4px 0;font-family:var(--mono);">${sp.val}</strong><div style="font-size:12px;color:#cbd5e1;">${sp.note}</div></div>`).join('');
-        document.getElementById('reviews-grid').innerHTML = (catalog.reviews || []).map(r => `<div class="rev-card"><div style="color:var(--gold);margin-bottom:6px;">${'★'.repeat(r.rating||5)}</div><p style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;">"${r.text}"</p><strong>${r.name}</strong><div style="font-size:12px;color:var(--muted);">${r.role} • ${r.system}</div></div>`).join('');
+        const revEl = document.getElementById('reviews-grid');
+        if (revEl) revEl.innerHTML = (catalog.reviews || []).map(r => `<div class="rev-card"><div style="color:var(--gold);margin-bottom:6px;">${'★'.repeat(r.rating||5)}</div><p style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;">"${r.text}"</p><strong>${r.name}</strong><div style="font-size:12px;color:var(--muted);">${r.role} • ${r.system}</div></div>`).join('');
         document.getElementById('cart-cnt').textContent = cart.length;
         if (new URLSearchParams(location.search).get('openCart') === '1' && !window._autoCartOpened) {
             window._autoCartOpened = true;
