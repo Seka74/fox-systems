@@ -299,6 +299,9 @@
     }
 
     function renderGeoRibbon() {
+        const old = document.getElementById('fox-geo-ribbon');
+        if (old) old.remove();
+        return;
         const p = state.profile;
         let bar = document.getElementById('fox-geo-ribbon');
         if (!bar) {
