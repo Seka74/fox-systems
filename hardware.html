@@ -3,118 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🖨️ متجر الهاردوير ومستلزمات الكاشير — FOX Systems</title>
+    <title>متجر الهاردوير — Xprinter 233B و Xprinter 80T USB | FOX Systems</title>
     <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./store-pro.css">
-  <link rel="stylesheet" href="./fox-web-enterprise.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./fox-web-enterprise.css" />
+    <style>
+        .hw-two-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 980px;
+            margin: 0 auto 36px;
+        }
+        .hw-img-box {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #263245;
+            background: #0F1522;
+            margin-bottom: 16px;
+        }
+        .hw-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .hw-feats {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .hw-feats li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13.5px;
+            color: #CBD5E1;
+        }
+        .hw-feats svg { color: #0D9488; flex-shrink: 0; margin-top: 3px; }
+        .bundle-panel {
+            max-width: 980px;
+            margin: 0 auto 24px;
+            background: #111827;
+            border: 1px solid #263245;
+            border-top: 3px solid #EA580C;
+            border-radius: 6px;
+            padding: 28px;
+        }
+        .bundle-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+        .bundle-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #263245;
+            font-size: 14px;
+        }
+        .bundle-row:last-child { border-bottom: none; }
+        @media (max-width: 820px) {
+            .hw-two-grid, .bundle-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
-    <div class="fox-fixed-bg"><div class="fox-bg-halo"></div><img src="./assets/fox-logo.jpg" class="fox-bg-logo" alt="" onerror="this.style.display='none'"></div>
     <div class="page-wrap">
         <div id="fox-shared-header"></div>
 
-        <section class="hero" style="padding:36px 0 18px;">
+        <section class="hero" style="padding:40px 0 28px;">
             <div class="container">
-                <div class="hero-badge">🖨️ متوافقة 100% مع كل أنظمة FOX • ضمان وتجربة</div>
-                <h1>متجر <span>FOX Hardware</span> لمستلزمات الكاشير</h1>
-                <p>طابعات فواتير حرارية 80mm، طابعات استيكر باركود، مسدسات قارئ باركود 1D/2D، وأدراج كاشير معدنية — جاهزة للتشغيل الفوري والتوصيل لكل المحافظات.</p>
-                <div class="search-wrap" style="margin:18px auto 0; max-width:560px;">
-                    <input id="hw-q" type="search" placeholder="🔍 ابحث عن طابعة Xprinter، باركود، درج كاشير..." oninput="renderHw()">
-                    <button onclick="renderHw()">بحث</button>
-                </div>
+                <div class="hero-badge"><i data-lucide="printer"></i> هاردوير معتمد ومتوافق 100% مع كل أنظمة FOX Systems</div>
+                <h1>متجر <span>الهاردوير</span> الرسمي</h1>
+                <p>طابعة استيكر الباركود <strong>Xprinter XP-233B</strong> وطابعة الفواتير <strong>Xprinter XP-80T USB</strong> — متوافقتان للتشغيل الفوري، مع عرض خاص بخصم <strong>200 ج.م</strong> و<strong>شحن مجاني</strong> عند طلب الجهازين مع أي سيستم.</p>
             </div>
         </section>
 
-        <!-- Featured Turnkey Bundles -->
-        <section class="sec" style="padding:10px 0 24px;">
+        <!-- 2 Hardware Product Cards -->
+        <section class="sec" style="padding:28px 0 12px;">
             <div class="container">
-                <div class="sec-head" style="margin-bottom:18px;"><h2>🔥 باقات <span>«افتح مشروعك جاهز»</span> بخصم مجمّع</h2><p>السيستم + الهاردوير المتوافق 100% + تركيب وتدريب مجاني بضمان كامل</p></div>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px;">
-                    <div class="prod-card" style="--c-acc:#00f2ff; padding:22px !important;">
-                        <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(0,242,255,0.16);border:1px solid #00f2ff;color:#a5f3fc;font-size:12px;font-weight:900;margin-bottom:8px;">🛒 باقة السوبر ماركت والمحلات</span>
-                        <h3 style="font-size:19px; color:#fff; margin-bottom:8px;">FOX POS + طابعة 80mm + باركود + درج كاش</h3>
-                        <p style="font-size:13px; color:#cbd5e1; margin-bottom:14px;">كل اللي محلك محتاجه لتشغيل الكاشير والمخزن من أول دقيقة مع تركيب وتدريب مجاني.</p>
-                        <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85/%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1%20%D9%85%D8%A7%D8%B1%D9%83%D8%AA%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9" target="_blank" class="btn-main btn-cyan" style="width:100%; margin-top:auto;">💬 اسأل عن سعر الباقة المجمّعة</a>
-                    </div>
-                    <div class="prod-card" style="--c-acc:#ff7a18; padding:22px !important;">
-                        <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,122,24,0.18);border:1px solid #ff7a18;color:#ffd166;font-size:12px;font-weight:900;margin-bottom:8px;">☕ باقة الكافيهات والمطاعم</span>
-                        <h3 style="font-size:19px; color:#fff; margin-bottom:8px;">FOX Cafe + طابعة كاشير 80mm + طابعة مطبخ</h3>
-                        <p style="font-size:13px; color:#cbd5e1; margin-bottom:14px;">إدارة الصالة والبار والمطبخ (KDS) + منيو QR Code مجاني وتوصيل سريع لكل المحافظات.</p>
-                        <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85/%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%81%D9%8A%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9" target="_blank" class="btn-main btn-orange" style="width:100%; margin-top:auto;">💬 اسأل عن سعر الباقة المجمّعة</a>
-                    </div>
-                    <div class="prod-card" style="--c-acc:#00f59b; padding:22px !important;">
-                        <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(0,245,155,0.16);border:1px solid #00f59b;color:#a7f3d0;font-size:12px;font-weight:900;margin-bottom:8px;">📱 باقة الموبايلات والعيادات</span>
-                        <h3 style="font-size:19px; color:#fff; margin-bottom:8px;">FOX Mobile / Dental + طابعة فواتير + باركود</h3>
-                        <p style="font-size:13px; color:#cbd5e1; margin-bottom:14px;">إيصالات صيانة وروشتات احترافية + طباعة استيكرات باركود حقيقية + تجربة 24 ساعة مجاناً.</p>
-                        <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85/%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A3%D9%88%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA" target="_blank" class="btn-main" style="width:100%; margin-top:auto; background:linear-gradient(135deg,#00f59b,#0ea5e9); color:#031510;">💬 اسأل عن سعر الباقة المجمّعة</a>
-                    </div>
-                </div>
+                <div id="hw-grid" class="hw-two-grid"></div>
             </div>
         </section>
 
-        <section class="sec" style="padding-top:6px;">
+        <!-- Interactive Bundle Card: Any System + Both Printers (-200 EGP + Free Shipping) -->
+        <section class="sec" style="padding:12px 0 44px;">
             <div class="container">
-                <div class="filter-bar" id="hw-filters">
-                    <button class="f-pill active" data-c="all" onclick="setHwCat(this)">الكل</button>
-                    <button class="f-pill" data-c="فواتير" onclick="setHwCat(this)">🖨️ طابعات فواتير</button>
-                    <button class="f-pill" data-c="باركود" onclick="setHwCat(this)">🏷️ باركود وسكانر</button>
-                    <button class="f-pill" data-c="أدراج" onclick="setHwCat(this)">💵 أدراج كاشير</button>
+                <div class="bundle-panel">
+                    <div class="bundle-grid">
+                        <div>
+                            <div class="hero-badge" style="margin-bottom:12px;border-color:#0D9488;color:#2DD4BF;">
+                                <i data-lucide="truck"></i> عرض الباقة الكاملة — خصم 200 ج.م + شحن مجاني
+                            </div>
+                            <h2 style="font-size:22px;margin-bottom:8px;">باقة السيستم + الجهازين مع بعض</h2>
+                            <p style="font-size:14px;color:#94A3B8;margin-bottom:16px;">اختر السيستم والباقة المناسبة لنشاطك مع طابعة الاستيكرات Xprinter 233B وطابعة الفواتير Xprinter 80T USB، واستفد بخصم فوري 200 ج.م على الإجمالي وشحن مجاني لباب المكان.</p>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                                <div>
+                                    <label style="display:block;font-size:12px;color:#94A3B8;margin-bottom:4px;">اختر السيستم</label>
+                                    <select id="b-sys" onchange="calcBundle()" style="width:100%;height:38px;padding:0 10px;"></select>
+                                </div>
+                                <div>
+                                    <label style="display:block;font-size:12px;color:#94A3B8;margin-bottom:4px;">اختر المستوى</label>
+                                    <select id="b-tier" onchange="calcBundle()" style="width:100%;height:38px;padding:0 10px;">
+                                        <option value="basic">Basic</option>
+                                        <option value="pro" selected>Pro</option>
+                                        <option value="vip">VIP</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background:#0B0F17;border:1px solid #263245;border-radius:6px;padding:20px;">
+                            <div class="bundle-row"><span>السيستم (<span id="b-sys-lbl">FOX POS</span>)</span><strong id="b-sys-price" class="ltr">0 ج.م</strong></div>
+                            <div class="bundle-row"><span>Xprinter XP-233B (استيكر)</span><strong class="ltr">2,800 ج.م</strong></div>
+                            <div class="bundle-row"><span>Xprinter XP-80T USB (فواتير)</span><strong class="ltr">2,000 ج.م</strong></div>
+                            <div class="bundle-row" style="color:#2DD4BF;"><span>خصم الباقة الكاملة</span><strong class="ltr">- 200 ج.م</strong></div>
+                            <div class="bundle-row" style="color:#2DD4BF;"><span>الشحن والتوصيل</span><strong>شحن مجاني</strong></div>
+                            <div class="bundle-row" style="font-size:18px;padding-top:12px;margin-top:4px;border-top:1px solid #334155;">
+                                <strong>الإجمالي النهائي</strong>
+                                <strong id="b-total" style="color:#EA580C;" class="ltr">0 ج.م</strong>
+                            </div>
+                            <a id="b-wa" href="#" target="_blank" class="btn-main btn-orange" style="width:100%;justify-content:center;margin-top:14px;">
+                                <i data-lucide="message-square"></i> اطلب الباقة الكاملة (شحن مجاني)
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div id="hw-grid" class="prod-grid"></div>
             </div>
         </section>
 
         <div id="fox-shared-footer"></div>
     </div>
 
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-    <script src="./firebase-config.js"></script>
     <script src="./systems-data.js"></script>
+    <script src="./fox-geo.js"></script>
     <script src="./fox-pages-shell.js"></script>
     <script>
-        const num = n => Number(n || 0).toLocaleString('en-US');
-        let hwItems = window.FOX_CATALOG?.hardwareItems || [];
-        let hwCat = 'all';
-        function setHwCat(btn) { document.querySelectorAll('#hw-filters .f-pill').forEach(b => b.classList.remove('active')); btn.classList.add('active'); hwCat = btn.dataset.c; renderHw(); }
+        const fmt = n => Number(n || 0).toLocaleString('en-US');
+        const hwItems = window.FOX_CATALOG?.hardwareItems || [];
+        const systems = window.FOX_CATALOG?.liveSystems || [];
+
         function renderHw() {
-            const q = (document.getElementById('hw-q').value || '').toLowerCase().trim();
-            const list = hwItems.filter(h => {
-                if (h.available === false) return false;
-                const txt = `${h.name} ${h.category} ${h.specs || ''}`.toLowerCase();
-                return (hwCat === 'all' || txt.includes(hwCat)) && (!q || txt.includes(q));
-            });
-            document.getElementById('hw-grid').innerHTML = list.map(h => {
-                const disc = h.oldPrice > h.price ? Math.round(((h.oldPrice - h.price) / h.oldPrice) * 100) : 0;
-                const wa = `https://wa.me/201558565832?text=${encodeURIComponent(`السلام عليكم م/ السيد علام، أرغب في طلب جهاز: ${h.name} بسعر ${num(h.price)} ج.م`)}`;
+            document.getElementById('hw-grid').innerHTML = hwItems.map((h, idx) => {
+                const wa = `https://wa.me/201558565832?text=${encodeURIComponent(`السلام عليكم، أرغب في طلب جهاز: ${h.name} بسعر ${fmt(h.price)} ج.م`)}`;
+                const feats = (h.features || []).map(f => `<li><i data-lucide="check"></i><span>${f}</span></li>`).join('');
                 return `
-                <article class="prod-card" style="--c-acc:#ff7a18;">
-                    ${disc > 0 ? `<span class="disc-tag">🔥 خصم -${disc}%</span>` : ''}
-                    ${h.imageUrl ? `<div class="card-cover-wrap"><img src="${h.imageUrl}" alt="${h.name}" class="card-cover-img"></div>` : `<div style="height:120px;border-radius:14px;background:linear-gradient(135deg,#101d3c,#1d1438);border:1px solid rgba(255,122,24,0.35);display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:12px;">🖨️</div>`}
-                    <div class="prod-cat" style="color:#ffd166;">🖨️ ${h.category}</div>
-                    <h3>${h.name}</h3>
-                    <div class="prod-sub" style="margin:6px 0 12px;">${h.specs || ''}</div>
-                    <div class="price-box">
-                        <div class="price-main-row"><span class="p-now">${num(h.price)} <small>ج.م</small></span>${h.oldPrice > h.price ? `<span class="p-old">بدل ${num(h.oldPrice)} ج.م</span>` : ''}</div>
+                <article class="prod-card" style="padding:22px;display:flex;flex-direction:column;">
+                    <div class="hw-img-box"><img src="${h.imageUrl}" alt="${h.name}" /></div>
+                    <div style="font-size:12px;font-weight:600;color:${idx === 0 ? '#FB923C' : '#2DD4BF'};margin-bottom:6px;">${h.category}</div>
+                    <h3 style="font-size:19px;margin-bottom:6px;">${h.name}</h3>
+                    <ul class="hw-feats">${feats}</ul>
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;padding:12px 0;border-top:1px solid #263245;margin-top:auto;">
+                        <span style="font-size:13px;color:#94A3B8;">السعر</span>
+                        <strong style="font-size:24px;color:#F8FAFC;" class="ltr">${fmt(h.price)} <small style="font-size:13px;color:#94A3B8;">ج.م</small></strong>
                     </div>
-                    <a href="${wa}" target="_blank" class="btn-main btn-orange" style="width:100%; margin-top:auto;">💬 اطلب الجهاز عبر واتساب</a>
+                    <a href="${wa}" target="_blank" class="btn-main ${idx === 0 ? 'btn-orange' : 'btn-wa'}" style="width:100%;justify-content:center;margin-top:8px;">
+                        <i data-lucide="message-square"></i> اطلب الجهاز الآن
+                    </a>
                 </article>`;
-            }).join('') || '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:30px;">لا توجد أجهزة مطابقة للبحث</div>';
+            }).join('');
         }
-        try {
-            const cfg = window.FOX_FIREBASE_CONFIG;
-            if (cfg?.enabled && cfg.config?.apiKey && window.firebase) {
-                if (!firebase.apps.length) firebase.initializeApp(cfg.config);
-                firebase.firestore().collection('store_config').doc('catalog').onSnapshot(snap => {
-                    if (snap.exists && Array.isArray(snap.data().hardwareItems)) { hwItems = snap.data().hardwareItems; renderHw(); }
-                });
-            }
-        } catch {}
+
+        function initBundle() {
+            const sel = document.getElementById('b-sys');
+            sel.innerHTML = systems.map(s => `<option value="${s.id}">${s.title}</option>`).join('');
+            calcBundle();
+        }
+
+        function calcBundle() {
+            const sysId = document.getElementById('b-sys').value;
+            const tier = document.getElementById('b-tier').value;
+            const sys = systems.find(s => s.id === sysId) || systems[0];
+            if (!sys) return;
+            const sysPrice = Number(sys.prices?.[tier] || 0);
+            const hwTotal = 2800 + 2000;
+            const discount = 200;
+            const grandTotal = sysPrice + hwTotal - discount;
+
+            document.getElementById('b-sys-lbl').textContent = `${sys.title} (${tier.toUpperCase()})`;
+            document.getElementById('b-sys-price').textContent = `${fmt(sysPrice)} ج.م`;
+            document.getElementById('b-total').textContent = `${fmt(grandTotal)} ج.م`;
+            const msg = `السلام عليكم، أرغب في طلب الباقة الكاملة:\n- السيستم: ${sys.title} (${tier.toUpperCase()}) بسعر ${fmt(sysPrice)} ج.م\n- طابعة استيكر Xprinter XP-233B (2,800 ج.م)\n- طابعة فواتير Xprinter XP-80T USB (2,000 ج.م)\n- خصم الباقة: -200 ج.م + شحن مجاني\n- الإجمالي النهائي: ${fmt(grandTotal)} ج.م`;
+            document.getElementById('b-wa').href = `https://wa.me/201558565832?text=${encodeURIComponent(msg)}`;
+        }
+
         renderHw();
+        initBundle();
     </script>
-  <script src="./lucide.min.js"></script>
-  <script src="./fox-clean-ui.js"></script>
+    <script src="./lucide.min.js"></script>
+    <script src="./fox-clean-ui.js"></script>
 </body>
 </html>
