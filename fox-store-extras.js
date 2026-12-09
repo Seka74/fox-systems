@@ -68,6 +68,17 @@
                                     <option value="fox-center">سنتر تعليمي / مدرس خاص / أكاديمية</option>
                                     <option value="fox-salon">صالون تجميل / بيوتي سنتر / كوافير / سبا</option>
                                     <option value="fox-clinic">عيادة طبية / مركز طبي تخصصي / علاج طبيعي</option>
+                                    <option value="fox-pharmacy">صيدلية / مخزن أدوية ومستحضرات</option>
+                                    <option value="fox-laundry">مغسلة ملابس / دراي كلين</option>
+                                    <option value="fox-auto">مركز صيانة سيارات / زيوت / كاوتش</option>
+                                    <option value="fox-lab">معمل تحاليل طبية / مركز أشعة</option>
+                                    <option value="fox-realestate">مكتب عقارات / شقق مفروشة / شاليهات</option>
+                                    <option value="fox-nursery">حضانة أطفال / مركز تخاطب</option>
+                                    <option value="fox-atelier">أتيليه فساتين وبدل / تفصيل</option>
+                                    <option value="fox-optical">محل نظارات وبصريات</option>
+                                    <option value="fox-courier">شركة شحن داخلي ومناديب</option>
+                                    <option value="fox-gold">محل ذهب ومجوهرات</option>
+                                    <option value="fox-vet">عيادة بيطرية / مستلزمات حيوانات</option>
                                 </select>
                             </div>
                             <div>
@@ -267,7 +278,7 @@
         const pcs = document.getElementById('qz-pcs').value;
         const live = document.getElementById('qz-live').value;
         const tier = live === 'yes' ? 'vip' : (pcs === 'multi' ? 'pro' : 'basic');
-        const names = { 'fox-pos': 'FOX POS — ERP', 'fox-cafe': 'FOX Cafe & Restaurant', 'fox-cyber': 'FOX Cyber & PS5', 'fox-mobile': 'FOX Mobile & Repair', 'fox-dental': 'FOX Dental Clinic', 'fox-gym': 'FOX Gym & Fitness Club', 'fox-center': 'FOX Center — السناتر التعليمية', 'fox-salon': 'FOX Salon — الصالونات والبيوتي سنتر', 'fox-clinic': 'FOX Clinic — العيادات والمراكز الطبية' };
+        const names = { 'fox-pos': 'FOX POS — ERP', 'fox-cafe': 'FOX Cafe & Restaurant', 'fox-cyber': 'FOX Cyber & PS5', 'fox-mobile': 'FOX Mobile & Repair', 'fox-dental': 'FOX Dental Clinic', 'fox-gym': 'FOX Gym & Fitness Club', 'fox-center': 'FOX Center — السناتر التعليمية', 'fox-salon': 'FOX Salon — الصالونات والبيوتي سنتر', 'fox-clinic': 'FOX Clinic — العيادات والمراكز الطبية', 'fox-pharmacy': 'FOX Pharmacy — الصيدليات', 'fox-laundry': 'FOX Laundry — المغاسل والدراي كلين', 'fox-auto': 'FOX Auto — مراكز صيانة السيارات', 'fox-lab': 'FOX Lab — معامل التحاليل', 'fox-realestate': 'FOX RealEstate — العقارات والشقق', 'fox-nursery': 'FOX Nursery — الحضانات والتخاطب', 'fox-atelier': 'FOX Atelier — الأتيليهات والفساتين', 'fox-optical': 'FOX Optical — النظارات والبصريات', 'fox-courier': 'FOX Courier — الشحن والمناديب', 'fox-gold': 'FOX Gold — الذهب والمجوهرات', 'fox-vet': 'FOX Vet — العيادات البيطرية' };
         const tierAr = { basic: 'Basic الأساسية', pro: 'Pro الاحترافية (شبكة LAN + Drive)', vip: 'VIP الشاملة (متابعة الموبايل لايف كل 5 ثواني 👑)' };
         const box = document.getElementById('qz-res');
         box.innerHTML = `
@@ -322,6 +333,50 @@
         box.textContent = `✅ كود جهاز سليم ومعتمد من FOX Systems (${code}) — غير موقوف ومؤهل للتحديثات الرسمية!`;
     };
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderExtrasShell);
-    else renderExtrasShell();
+    function injectHardwareAndFaq() {
+        const host = document.getElementById('fox-extras-root') || document.querySelector('main') || document.body;
+        if (!host || document.getElementById('fox-hw-faq-block')) return;
+        const wrap = document.createElement('section');
+        wrap.id = 'fox-hw-faq-block';
+        wrap.style.cssText = 'max-width:1240px;margin:28px auto;padding:0 16px;display:grid;gap:22px;';
+        wrap.innerHTML = `
+          <div style="background:#111827;border:1px solid #263245;border-top:3px solid #EA580C;border-radius:8px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+            <div style="flex:1;min-width:260px;">
+              <div style="font-size:12px;font-weight:600;color:#FDBA74;margin-bottom:6px;">عرض التجهيز الكامل — خصم 200 ج.م + شحن مجاني</div>
+              <h3 style="font-size:20px;font-weight:700;color:#F8FAFC;margin:0 0 6px;">باقة الكاشير الجاهزة (السيستم + طابعة فواتير Xprinter 80T + طابعة باركود 233B)</h3>
+              <p style="font-size:13.5px;color:#94A3B8;margin:0;">طابعة الفواتير 80T بـ 2,000 ج.م + طابعة الاستيكر 233B بـ 2,800 ج.م — مضبوطين وجاهزين للطباعة الفورية مع كل الـ 20 سيستم بضغطة واحدة.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="./hardware.html" class="btn-main btn-orange" style="text-decoration:none;padding:11px 20px;">تصفح باقة الهاردوير</a>
+              <a href="https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم م/ السيد علام، أرغب في طلب باقة السيستم مع طابعتي Xprinter 80T و 233B بخصم 200 ج.م والشحن المجاني')}" target="_blank" class="btn-main" style="text-decoration:none;padding:11px 18px;background:#0D9488;color:#fff;">اطلب الباقة واتساب</a>
+            </div>
+          </div>
+
+          <div style="background:#111827;border:1px solid #263245;border-radius:8px;padding:24px;">
+            <h3 style="font-size:18px;font-weight:700;color:#F8FAFC;margin:0 0 14px;">الأسئلة الشائعة قبل التحميل والتفعيل</h3>
+            <div style="display:grid;gap:10px;">
+              <details style="background:#0B0F17;border:1px solid #263245;border-radius:6px;padding:12px 16px;">
+                <summary style="cursor:pointer;font-weight:600;color:#F8FAFC;font-size:14px;">هل الأنظمة بتشتغل بدون إنترنت وبدون اشتراك شهري؟</summary>
+                <p style="margin:8px 0 0;color:#94A3B8;font-size:13.5px;">نعم 100% — كل الـ 20 سيستم بتشتغل أوفلاين بالكامل على جهازك بقاعدة بيانات SQLite سريعة، وتدفع مرة واحدة مدى الحياة بدون أي رسوم شهرية إجبارية.</p>
+              </details>
+              <details style="background:#0B0F17;border:1px solid #263245;border-radius:6px;padding:12px 16px;">
+                <summary style="cursor:pointer;font-weight:600;color:#F8FAFC;font-size:14px;">لو الويندوز وقع هل بيانات المحل أو العيادة بتضيع؟</summary>
+                <p style="margin:8px 0 0;color:#94A3B8;font-size:13.5px;">أبداً — فيها زر نسخ احتياطي فوري بضغطة واحدة على بارتشن D:\\FOX_Backups أو فلاشة، وكمان النسخ التلقائي على Google Drive وتليجرام في باقات Pro و VIP.</p>
+              </details>
+              <details style="background:#0B0F17;border:1px solid #263245;border-radius:6px;padding:12px 16px;">
+                <summary style="cursor:pointer;font-weight:600;color:#F8FAFC;font-size:14px;">هل السيستم متوافق مع طابعات Xprinter والباركود؟</summary>
+                <p style="margin:8px 0 0;color:#94A3B8;font-size:13.5px;">نعم — في إعداد جاهز بضغطة واحدة لطابعة الفواتير Xprinter XP-80T (80mm) وطابعة الاستيكر XP-233B، بالإضافة لسكانر الباركود بكاميرا الموبايل بدون أجهزة إضافية.</p>
+              </details>
+              <details style="background:#0B0F17;border:1px solid #263245;border-radius:6px;padding:12px 16px;">
+                <summary style="cursor:pointer;font-weight:600;color:#F8FAFC;font-size:14px;">إزاي أجرّب السيستم قبل ما أشتري؟</summary>
+                <p style="margin:8px 0 0;color:#94A3B8;font-size:13.5px;">اضغط تحميل على أي سيستم وهينزل عندك مجاناً لمدة 24 ساعة كاملة بكل المزايا، وبيانات الدخول الافتراضية admin / 1234.</p>
+              </details>
+            </div>
+          </div>
+        `;
+        host.appendChild(wrap);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { renderExtrasShell(); setTimeout(injectHardwareAndFaq, 300); });
+    else { renderExtrasShell(); setTimeout(injectHardwareAndFaq, 300); }
 })();

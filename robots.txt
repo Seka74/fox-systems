@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seka74.github.io/fox-systems/sitemap.xml
