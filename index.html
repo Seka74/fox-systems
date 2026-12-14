@@ -1,8 +1,299 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>FOX Systems Store — 20 نظام إدارة أعمال أوفلاين مدى الحياة والهاردوير</title> <meta name="description" content="منظومة FOX Systems — 20 نظام إدارة أعمال أوفلاين 100% بترخيص مدى الحياة بدون اشتراكات شهرية: كاشير، كافيه، صيدلية، عيادات، أسنان، صالون، جيم، سنتر، مغاسل، سيارات، معامل، ذهب، شحن والمزيد مع FOX Live v3 وطابعات Xprinter." /> <meta property="og:title" content="FOX Systems — 20 نظام إدارة أعمال أوفلاين مدى الحياة" /> <meta property="og:description" content="أنظمة متخصصة لكل مجال بدون اشتراكات شهرية + متابعة موبايل FOX Live + طابعات Xprinter بخصم 200 ج.م وشحن مجاني." /> <meta property="og:image" content="https://seka74.github.io/fox-systems/assets/fox-logo.jpg" /> <meta property="og:url" content="https://seka74.github.io/fox-systems/" /> <meta property="og:type" content="website" /> <link rel="canonical" href="https://seka74.github.io/fox-systems/" /> <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FOX Systems","url":"https://seka74.github.io/fox-systems/","logo":"https://seka74.github.io/fox-systems/assets/fox-logo.jpg","contactPoint":{"@type":"ContactPoint","telephone":"+201558565832","contactType":"sales"}}</script> <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet"> <link rel="stylesheet" href="./store-pro.css"> <link rel="stylesheet" href="./fox-web-enterprise.css" /> <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./fox-pro-theme.css?v=6.0">
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOX Systems Store | 20 نظام إدارة أعمال أوفلاين مدى الحياة والهاردوير</title>
+  <meta name="description" content="متجر FOX Systems الرسمي — 20 نظام إدارة أعمال أوفلاين بترخيص مدى الحياة بدون اشتراكات شهرية مع الدفع المباشر ورفع إيصال التفعيل وطابعات Xprinter." />
+  <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
+  <link rel="stylesheet" href="./css/systems-market.css?v=7.0" />
 </head>
-<body> <div class="page-wrap"> <div id="promo-ribbon" class="promo-bar"></div> <!-- Clean Enterprise Sticky Store Header --> <header class="store-header"> <div class="header-main"> <a href="#" class="brand-link"> <img src="./assets/fox-logo.jpg" alt="FOX Systems" onerror="this.style.display='none'"> <div> <div class="brand-name"><span class="o">FOX</span> <span class="c">Systems</span></div> <div class="brand-tag">متجر الأنظمة والهاردوير الرسمي</div> </div> </a> <div class="search-wrap"> <input id="store-search" type="search" placeholder="ابحث عن سيستم كاشير، عيادة أسنان، كافيه، سنتر تعليمي، طابعة باركود..." oninput="renderStore()"> <button onclick="document.getElementById('systems').scrollIntoView({behavior:'smooth'})"><i data-lucide="search"></i> بحث</button> </div> <div class="header-actions"> <button id="btn-auth" class="h-btn" onclick="openAuth()"><i data-lucide="log-in"></i> تسجيل الدخول</button> <a id="btn-admin" href="./admin.html" class="h-btn hidden"><i data-lucide="settings"></i> لوحة المتجر</a> <button class="h-btn h-btn-cart" onclick="openCart()"><i data-lucide="shopping-cart"></i> السلة <span id="cart-cnt" class="cart-pill">0</span></button> </div> </div> <nav class="sub-nav"> <div class="sub-nav-inner"> <a href="./index.html" class="nav-active"><i data-lucide="layout-grid"></i> الرئيسية والأنظمة</a> <a href="./tools.html"><i data-lucide="calculator"></i> حاسبة التوفير واختيار السيستم</a> <a href="./why-fox.html"><i data-lucide="shield-check"></i> التحقق من الترخيص</a> <a href="./academy.html"><i data-lucide="play-circle"></i> أكاديمية الشرح</a> <a href="./hardware.html"><i data-lucide="printer"></i> متجر الهاردوير</a> <a href="./partners.html"><i data-lucide="users"></i> برنامج الشركاء (25%)</a> <a href="#contact"><i data-lucide="message-square"></i> تواصل معنا</a> </div> </nav> </header> <!-- Clean Editorial Enterprise Hero --> <section class="hero"> <div class="container"> <div class="hero-badge"><i data-lucide="hard-drive"></i> أنظمة أوفلاين بالكامل + نسخ احتياطي سحابي + متابعة من الموبايل</div> <h1>أنظمة <span>FOX Systems</span> لإدارة الأعمال<br>ترخيص مدى الحياة بدون اشتراكات شهرية</h1> <p>سبعة أنظمة متخصصة للسوبر ماركت، الكافيهات والمطاعم، البلايستيشن، الموبايلات والصيانة، عيادات الأسنان، الجيم، والسناتر التعليمية — اختر بين <strong>Basic</strong> أو <strong>Pro</strong> أو <strong>VIP</strong> وجرّب مجاناً 24 ساعة قبل الشراء.</p> <div class="hero-ctas"> <a href="#systems" class="btn-main btn-orange"><i data-lucide="layers"></i> تصفّح الأنظمة والأسعار</a> <a href="./tools.html" class="btn-main btn-cyan"><i data-lucide="calculator"></i> احسب باقتك في 15 ثانية</a> <a href="./academy.html" class="btn-main btn-demo-vid"><i data-lucide="play-circle"></i> فيديوهات الشرح</a> </div> <div class="steps3-grid"> <div class="step3-card"><div class="step3-num">1</div><div><strong>شاهد الديمو الحقيقي</strong><div style="font-size:13px;color:var(--muted);">استعرض شاشات السيستم الحقيقية في دقيقة واحدة</div></div></div> <div class="step3-card"><div class="step3-num">2</div><div><strong>جرّب مجاناً 24 ساعة</strong><div style="font-size:13px;color:var(--muted);">حمّل النسخة الكاملة على جهازك بدون أي التزام مالي</div></div></div> <div class="step3-card"><div class="step3-num">3</div><div><strong>فعّل مدى الحياة</strong><div style="font-size:13px;color:var(--muted);">استلم سيريال جهازك وشهادة الترخيص الرسمية ودعم فني مباشر</div></div></div> </div> </div> </section> <!-- Systems Store Catalog --> <section id="systems" class="sec"> <div class="container"> <div class="sec-head"> <h2>أنظمة <span>FOX Systems</span></h2> <p>بدّل بين باقات Basic و Pro و VIP داخل كل نظام لمقارنة السعر والمميزات والإضافة المباشرة للسلة</p> </div> <div class="filter-bar"> <button class="f-pill active" data-cat="all">الكل</button> <button class="f-pill" data-cat="retail">السوبر ماركت والمحلات</button> <button class="f-pill" data-cat="hospitality">الكافيهات والبلايستيشن</button> <button class="f-pill" data-cat="services">العيادات والجيم والسناتر والموبايلات</button> </div> <div id="systems-grid" class="prod-grid"></div> </div> </section> <!-- 3-Tier Quick Comparison --> <section id="tiers-compare" class="sec"> <div class="container"> <div class="sec-head"><h2>الفرق بين باقات <span>Basic و Pro و VIP</span></h2></div> <div id="tiers-grid" class="rev-grid"></div> </div> </section> <!-- Dedicated Pages Quick Portals --> <section id="portals" class="sec"> <div class="container"> <div class="sec-head"> <h2>أقسام <span>FOX Systems</span></h2> <p>الأدوات والصفحات المتخصصة لكل خدمة</p> </div> <div class="specs-grid"> <a href="./tools.html" class="spec-card"><div class="spec-ico"><i data-lucide="calculator"></i></div><strong>اختيار السيستم وحاسبة التوفير</strong><div class="spec-sub">اختبار سريع وحساب التوفير مقابل الاشتراكات الشهرية</div></a> <a href="./academy.html" class="spec-card"><div class="spec-ico"><i data-lucide="play-circle"></i></div><strong>أكاديمية الشرح ومركز المساعدة</strong><div class="spec-sub">فيديوهات شرح عملية والأسئلة الشائعة</div></a> <a href="./hardware.html" class="spec-card"><div class="spec-ico"><i data-lucide="printer"></i></div><strong>متجر الهاردوير والكاشير</strong><div class="spec-sub">طابعات فواتير 80mm وقارئ باركود وأدراج كاشير</div></a> <a href="./partners.html" class="spec-card"><div class="spec-ico"><i data-lucide="users"></i></div><strong>برنامج الشركاء (عمولة 25%)</strong><div class="spec-sub">كود مسوّق شخصي وخصم 10% لعملائك</div></a> <a href="./why-fox.html" class="spec-card"><div class="spec-ico"><i data-lucide="shield-check"></i></div><strong>التحقق من الترخيص والمواصفات</strong><div class="spec-sub">فحص كود الجهاز ومواصفات التشغيل</div></a> </div> </div> </section> <footer id="contact" class="footer"> <div class="container"> <img src="./assets/fox-logo.jpg" style="width:48px; height:48px; border-radius:6px; border:1px solid var(--border); margin-bottom:12px;" onerror="this.style.display='none'"> <h2 style="margin-bottom:6px; font-size:20px;">تواصل مباشر مع م / السيد علام</h2> <p style="color:var(--muted); margin-bottom:16px; font-size:14px;">واتساب: <span class="ltr">01558565832</span> — دعم فني وتفعيل فوري</p> <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:18px;"> <a href="https://wa.me/201558565832" target="_blank" class="btn-main btn-wa"><i data-lucide="message-square"></i> واتساب مباشر</a> <a href="https://www.facebook.com/elsayed.allam.33633" target="_blank" class="btn-main btn-cyan"><i data-lucide="globe"></i> صفحة الفيسبوك</a> </div> <div style="font-size:12px; color:#64748b;">© 2026 FOX Systems — جميع الحقوق محفوظة</div> </div> </footer> </div> <!-- Slide-Over Cart Drawer (Amazon/Wuilt Style) --> <div id="cart-drawer" class="drawer-backdrop hidden" onclick="if(event.target===this)closeCart()"> <div class="drawer-panel"> <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px;"> <h3 style="font-family:var(--display); color:var(--cyan);"> سلة المشتريات</h3> <button style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer;" onclick="closeCart()">&times;</button> </div> <div id="cart-list" style="flex:1; overflow-y:auto; margin-bottom:12px;"></div> <div style="display:flex; gap:6px; margin-bottom:12px;"> <input id="cp-in" class="inp" placeholder="كوبون خصم (مثال: FOX20)" style="text-transform:uppercase;"> <button class="btn-main btn-cyan" style="padding:8px 14px;" onclick="applyCoupon()">تطبيق</button> </div> <div id="cart-sum" style="background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.28); border-radius:12px; padding:12px; margin-bottom:12px; font-size:14px;"></div> <input id="co-name" class="inp" placeholder="اسمك أو اسم النشاط *" style="margin-bottom:8px;"> <input id="co-phone" class="inp" placeholder="رقم الواتساب *" style="margin-bottom:8px;"> <select id="co-pay" class="inp" style="margin-bottom:12px;"> <option value="إنستاباي (InstaPay — 01558565832)"> إنستاباي (InstaPay — 01558565832)</option> <option value="فودافون كاش (01558565832)"> فودافون كاش (01558565832)</option> <option value="تحويل بنكي مباشر"> تحويل بنكي مباشر</option> <option value="Airtm (دفع إلكتروني فوري)"> Airtm (دفع إلكتروني فوري)</option> </select> <button class="btn-main btn-wa" style="width:100%;" onclick="checkoutOrder()"> تأكيد الطلب عبر واتساب</button> </div> </div> <!-- Auth & Customer Orders Modal --> <div id="auth-modal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('auth-modal')"> <div class="modal-card"> <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;"> <h3 style="font-family:var(--display); color:var(--cyan);"> حسابك في FOX Systems</h3> <button style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer;" onclick="closeModal('auth-modal')">&times;</button> </div> <div id="auth-logged-in" class="hidden"> <div style="background:#081020; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px;"> <strong id="u-name" style="color:var(--cyan); font-size:16px;"></strong> <div id="u-email" style="font-size:13px; color:var(--muted);"></div> </div> <h4 style="margin-bottom:8px; color:var(--gold);"> طلباتي السابقة</h4> <div id="u-orders" style="max-height:180px; overflow-y:auto; margin-bottom:14px; font-size:13px;"></div> <div style="display:flex; gap:8px; flex-wrap:wrap;"> <a id="u-admin-btn" href="./admin.html" class="btn-main btn-orange hidden" style="flex:1;"> لوحة المتجر</a> <button class="btn-main btn-ghost" style="flex:1;" onclick="signOut()"> تسجيل الخروج</button> </div> </div> <div id="auth-guest"> <button class="btn-main" style="width:100%; background:#fff; color:#0f172a; margin-bottom:12px;" onclick="loginGoogle()"> <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/></svg> الدخول بحساب Google (سريع وآمن) </button> <div style="text-align:center; color:#64748b; font-size:12px; margin-bottom:10px;">— أو بالإيميل وكلمة المرور —</div> <input id="in-name" class="inp" placeholder="الاسم الكامل (للحساب الجديد)" style="margin-bottom:8px;"> <input id="in-email" type="email" class="inp" placeholder="البريد الإلكتروني" style="margin-bottom:8px;"> <input id="in-pass" type="password" class="inp" placeholder="كلمة المرور (6 أحرف+)" style="margin-bottom:12px;"> <div style="display:flex; gap:8px;"> <button class="btn-main btn-cyan" style="flex:1;" onclick="loginEmail(false)">تسجيل دخول</button> <button class="btn-main btn-orange" style="flex:1;" onclick="loginEmail(true)">حساب جديد</button> </div> </div> </div> </div> <!-- Product Detail Modal (Amazon-Style) --> <div id="detail-modal" class="modal-bg hidden" onclick="if(event.target===this)closeModal('detail-modal')"> <div class="modal-card" id="detail-body" style="max-width:620px;"></div> </div> <!-- System Demo Video Player Modal --> <div id="demo-video-modal" class="modal-bg hidden" onclick="if(event.target===this)closeDemoVideo()"> <div class="modal-card demo-modal-card"> <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;"> <div> <div id="demo-vid-badge" style="font-size:12px; color:var(--cyan); font-weight:800;"> فيديو الديمو الرسمي من قلب السيستم</div> <h3 id="demo-vid-title" style="font-family:var(--display); color:#fff; font-size:19px; margin-top:2px;">FOX Systems Demo</h3> </div> <button style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); color:#fff; width:36px; height:36px; border-radius:10px; font-size:22px; cursor:pointer; line-height:1;" onclick="closeDemoVideo()">&times;</button> </div> <div class="demo-video-wrap"> <video id="demo-vid-player" controls playsinline preload="metadata" style="width:100%; max-height:70vh; border-radius:14px; background:#000; display:block;"></video> </div> <div id="demo-vid-actions" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;"></div> </div> </div> <div class="dock"> <a href="https://wa.me/201558565832" target="_blank" class="wa float-anim" title="واتساب م/ السيد علام"> <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg> </a> <a href="https://www.facebook.com/elsayed.allam.33633" target="_blank" class="fb" title="صفحة فيسبوك FOX Systems"> <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg> </a> </div> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script> <script src="./firebase-config.js"></script> <script src="./systems-data.js"></script> <script src="./fox-geo.js"></script> <script src="./app.js"></script> <script src="./fox-pages-shell.js"></script> <script src="./lucide.min.js"></script> <script src="./fox-clean-ui.js"></script>
+<body>
+
+  <!-- ===== 2-ROW MARKETPLACE HEADER ===== -->
+  <header class="mp-header">
+    <div class="container">
+      <div class="mp-row1">
+        <a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <img src="./assets/fox-logo.jpg" alt="FOX Systems" />
+          <div>
+            <div class="brand-title">FOX <span>SYSTEMS</span></div>
+            <div class="brand-sub">متجر أنظمة الإدارة والهاردوير الرسمي</div>
+          </div>
+        </a>
+
+        <div class="mega-search" id="megaSearchWrap">
+          <select id="searchCat" aria-label="اختر القطاع">
+            <option value="all">كل الأنظمة (20)</option>
+            <option value="retail">التجزئة والسوبر ماركت</option>
+            <option value="hospitality">المطاعم والبلايستيشن</option>
+            <option value="medical">العيادات والصيدليات</option>
+            <option value="services">الخدمات والمراكز</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="ابحث عن سيستم كاشير، صيدلية، عيادة، كافيه، جيم، صالون..." autocomplete="off" />
+          <button class="mega-search-btn" id="searchBtn" type="button" aria-label="بحث">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <div class="search-suggest" id="searchSuggest"></div>
+        </div>
+
+        <div class="mp-actions">
+          <button class="hdr-btn" id="trackLicBtn" type="button">تتبع التفعيل</button>
+          <button class="hdr-btn" id="directActBtn" type="button" style="border-color:rgba(249,115,22,.45);color:#FDBA74">تفعيل فوري</button>
+          <button class="hdr-btn" id="themeBtn" type="button" aria-label="تبديل المظهر">
+            <svg class="ic" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="hdr-btn cart" id="cartOpenBtn" type="button">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span>السلة</span>
+            <span class="hdr-badge num" id="cartBadge">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mp-subnav">
+      <div class="container mp-subnav-inner" id="deptNav">
+        <button class="dept-link active" data-cat="all">جميع الأنظمة (20)</button>
+        <button class="dept-link" data-cat="retail">السوبر ماركت والمحلات</button>
+        <button class="dept-link" data-cat="hospitality">الكافيهات والبلايستيشن</button>
+        <button class="dept-link" data-cat="medical">العيادات والصيدليات والمعامل</button>
+        <button class="dept-link" data-cat="services">المراكز والصالونات والسيارات</button>
+        <a class="dept-link" href="#hardwareSec">طابعات Xprinter والباقة</a>
+        <a class="dept-link" href="https://seka74.github.io/fox-agency/" target="_blank" style="margin-right:auto;color:#FDBA74">بوابة FOX Agency</a>
+        <a class="dept-link" href="https://seka74.github.io/fox-commerce-demo/" target="_blank" style="color:#CBD5E1">ديمو متجر FOX Market</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- ===== HERO + PROMO CARDS ===== -->
+    <section class="hero-sec">
+      <div class="hero-layout">
+        <div class="hero-main">
+          <span class="hero-eyebrow">20 نظاماً متخصصاً • أوفلاين 100% + سحابة FOX Live</span>
+          <h1>أنظمة <span style="color:#F97316">FOX Systems</span> لإدارة الأعمال<br>ترخيص مدى الحياة بدون اشتراكات شهرية</h1>
+          <p>حمّل النسخة التجريبية الكاملة لمدة 24 ساعة مجاناً على جهازك، وعند التفعيل ادفع مباشرة عبر فودافون كاش أو إنستا باي وارفع صورة الإيصال لاستلام كود التفعيل وشهادة الترخيص الرسمية فوراً.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#catalogSec" class="btn btn-primary" style="padding:11px 20px">تصفح الأنظمة الـ 20 والأسعار</a>
+            <button type="button" class="btn btn-ghost" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22);padding:11px 18px" onclick="FOX_SYS.openActivationModal()">دفع وتفعيل سيستم الآن</button>
+          </div>
+          <div class="hero-kpis">
+            <div class="hero-kpi"><strong class="num">20</strong><span>نظام إدارة متخصص</span></div>
+            <div class="hero-kpi"><strong class="num">0 ج.م</strong><span>اشتراكات شهرية</span></div>
+            <div class="hero-kpi"><strong class="num">24h</strong><span>تجربة مجانية كاملة</span></div>
+            <div class="hero-kpi"><strong class="num">100%</strong><span>يعمل بدون إنترنت</span></div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="side-card">
+            <div>
+              <span style="display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:7px">عرض الهاردوير الشامل</span>
+              <h3 style="font-size:15.5px;font-weight:800;margin-bottom:5px">باقة السيستم + طابعتين Xprinter</h3>
+              <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px">طابعة فواتير 80mm + طابعة استيكر باركود بخصم فوري <strong class="num">200 ج.م</strong> وشحن مجاني.</p>
+            </div>
+            <a href="#hardwareSec" class="btn btn-primary" style="width:100%">عرض باقة الطابعات</a>
+          </div>
+
+          <div class="side-card">
+            <div>
+              <span style="display:inline-block;background:var(--trust-soft);color:var(--trust);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:7px">كوبون الإطلاق</span>
+              <h3 style="font-size:15.5px;font-weight:800;margin-bottom:5px">خصم <span class="num">20%</span> على جميع التراخيص</h3>
+              <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px">استخدم كود <strong class="num" style="color:var(--accent)">FOX20</strong> أو <strong class="num" style="color:var(--accent)">VIP500</strong> في سلة التفعيل.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" style="width:100%" onclick="FOX_SYS.copyCoupon('FOX20')">نسخ كود الخصم FOX20</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRUST BAR ===== -->
+    <section class="trust-bar">
+      <div class="trust-pill">
+        <div class="trust-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><strong>ترخيص مدى الحياة</strong><span>مقفول ببصمة الجهاز + شهادة رسمية</span></div>
+      </div>
+      <div class="trust-pill">
+        <div class="trust-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div><strong>أوفلاين 100% + سحابة</strong><span>سرعة فائقة بدون إنترنت + متابعة FOX Live</span></div>
+      </div>
+      <div class="trust-pill">
+        <div class="trust-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+        <div><strong>جاهز للباركود والطابعات</strong><span>متوافق فورياً مع Xprinter ودرج الكاشير</span></div>
+      </div>
+      <div class="trust-pill">
+        <div class="trust-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><strong>دفع وتفعيل مباشر أونلاين</strong><span>فودافون كاش • إنستا باي + رفع الإيصال</span></div>
+      </div>
+    </section>
+
+    <!-- ===== MARKETPLACE SIDEBAR + 20-SYSTEM GRID ===== -->
+    <section class="mp-layout" id="catalogSec">
+      <aside class="filter-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h3 style="font-size:15.5px;font-weight:800">تصفية الأنظمة</h3>
+          <button type="button" id="resetFiltersBtn" style="background:none;border:none;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">إعادة ضبط</button>
+        </div>
+
+        <div class="filter-group">
+          <h4>قطاع النشاط</h4>
+          <label class="filter-opt"><input type="radio" name="sCat" value="all" checked /> كل القطاعات (20)</label>
+          <label class="filter-opt"><input type="radio" name="sCat" value="retail" /> السوبر ماركت والمحلات</label>
+          <label class="filter-opt"><input type="radio" name="sCat" value="hospitality" /> الكافيهات والبلايستيشن</label>
+          <label class="filter-opt"><input type="radio" name="sCat" value="medical" /> العيادات والصيدليات والمعامل</label>
+          <label class="filter-opt"><input type="radio" name="sCat" value="services" /> الخدمات والصالونات والسيارات</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>مقارنة الباقات</h4>
+          <div style="font-size:12px;color:var(--text-muted);line-height:1.7">
+            <div style="margin-bottom:6px"><strong style="color:var(--text)">Basic:</strong> أوفلاين 100% جهاز واحد مدى الحياة.</div>
+            <div style="margin-bottom:6px"><strong style="color:var(--text)">Pro:</strong> شبكة داخلية LAN + نسخ Google Drive + بوت تليجرام.</div>
+            <div><strong style="color:var(--text)">VIP:</strong> سحابة FOX Live للموبايل + أولوية دعم وتأسيس.</div>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="grid-toolbar">
+          <div style="font-size:13.5px;font-weight:700" id="sysCountLabel">عرض 20 نظام</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-size:12px;color:var(--text-muted);font-weight:600">عرض أسعار باقة:</span>
+            <div class="tier-global" id="globalTierBar">
+              <button class="tier-gbtn" data-tier="basic">Basic</button>
+              <button class="tier-gbtn active" data-tier="pro">Pro (الأكثر طلباً)</button>
+              <button class="tier-gbtn" data-tier="vip">VIP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sys-grid" id="systemsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== HARDWARE & XPRINTER BUNDLE ===== -->
+    <section class="hw-sec" id="hardwareSec">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+        <div>
+          <h2 style="font-size:20px;font-weight:800">أجهزة الكاشير والباركود المعتمدة (Xprinter)</h2>
+          <p style="font-size:13px;color:var(--text-muted)">متوافقة ومجرّبة 100% مع جميع أنظمة FOX Systems — اطلب الجهازين مع أي سيستم بخصم 200 ج.م وشحن مجاني.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="FOX_SYS.addHardwareBundle()">أضف باقة الجهازين للسلة (4,600 ج.م)</button>
+      </div>
+      <div class="hw-grid" id="hardwareGrid"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+      <div>
+        <div class="brand-title" style="color:#fff;margin-bottom:4px">FOX <span>SYSTEMS</span></div>
+        <div style="font-size:12.5px;color:#94A3B8">تطوير م / السيد علام • واتساب الدعم والتفعيل: <strong class="num" style="color:#fff">01558565832</strong></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-wa" href="https://wa.me/201558565832" target="_blank">واتساب مباشر</a>
+        <a class="btn btn-ghost" style="background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.15)" href="./admin.html">لوحة الإدارة</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="drawer-bg" id="cartDrawerBg">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 style="font-size:16.5px;font-weight:800">سلة التراخيص والهاردوير (<span class="num" id="cartHeadCount">0</span>)</h3>
+        <button class="btn btn-ghost" style="padding:4px 10px" onclick="FOX_SYS.closeAll()">إغلاق</button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot">
+        <div style="display:flex;gap:7px;margin-bottom:10px">
+          <input id="couponInput" placeholder="كود الخصم (FOX20 أو VIP500)" style="flex:1;padding:9px 11px;border-radius:7px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-family:inherit;font-size:13px" />
+          <button class="btn btn-ghost" id="applyCouponBtn" type="button">تطبيق</button>
+        </div>
+        <div id="couponMsg" style="font-size:12px;margin-bottom:8px;font-weight:700"></div>
+        <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;margin-bottom:12px">
+          <span>الإجمالي النهائي:</span><span class="num" style="color:var(--accent)" id="cartTotal">0 ج.م</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%;padding:12px;font-size:14.5px" onclick="FOX_SYS.openActivationModal()">إتمام الدفع ورفع إيصال التفعيل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SYSTEM DETAILS & DEMO MODAL ===== -->
+  <div class="modal-bg" id="detailModalBg">
+    <div class="modal-box" id="detailModalBody"></div>
+  </div>
+
+  <!-- ===== LICENSE PAYMENT & RECEIPT UPLOAD MODAL ===== -->
+  <div class="modal-bg" id="actModalBg">
+    <div class="modal-box" style="max-width:620px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div>
+          <h3 style="font-size:18px;font-weight:800">الدفع وتفعيل الترخيص الرسمي</h3>
+          <p style="font-size:12px;color:var(--text-muted)">حول قيمة الباقة وارفع صورة الإيصال ليتم إصدار كود التفعيل وشهادة الترخيص</p>
+        </div>
+        <button class="btn btn-ghost" style="padding:4px 10px" onclick="FOX_SYS.closeAll()">إغلاق</button>
+      </div>
+
+      <form id="actForm">
+        <div id="actOrderSummary" style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field"><label>الاسم بالكامل *</label><input id="actName" required placeholder="مثال: أحمد محمود" /></div>
+          <div class="field"><label>رقم الواتساب (لاستلام الكود) *</label><input id="actPhone" required placeholder="01xxxxxxxxx" /></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field"><label>اسم النشاط / المحل *</label><input id="actBiz" required placeholder="مثال: صيدلية الشفاء" /></div>
+          <div class="field"><label>كود بصمة الجهاز (Hardware ID — اختياري)</label><input id="actHwid" class="num" placeholder="انسخه من شاشة التفعيل بالسيستم" /></div>
+        </div>
+
+        <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:7px">اختر وسيلة التحويل:</label>
+        <div class="pay-opts" id="actPayOpts">
+          <div class="pay-opt active" data-pay="vfcash">فودافون كاش<div class="num" style="font-size:11.5px;margin-top:2px">01055376782</div></div>
+          <div class="pay-opt" data-pay="instapay">إنستا باي (InstaPay)<div style="font-size:11.5px;margin-top:2px">تحويل فوري IPN</div></div>
+        </div>
+
+        <div id="actPayBox" style="background:var(--accent-soft);border:1px solid rgba(217,72,15,.25);border-radius:9px;padding:11px 14px;font-size:12.5px;margin-bottom:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <span>حول المبلغ على رقم فودافون كاش: <strong class="num">01055376782</strong></span>
+          <button type="button" class="btn btn-ghost" style="padding:5px 10px;font-size:12px" onclick="FOX_SYS.copyText('01055376782','تم نسخ رقم فودافون كاش')">نسخ الرقم</button>
+        </div>
+
+        <div class="field">
+          <label>صورة إيصال التحويل *</label>
+          <div class="upload-zone" onclick="document.getElementById('actReceiptFile').click()">
+            <input type="file" id="actReceiptFile" accept="image/*" style="display:none" />
+            <div id="receiptPreviewText" style="font-size:13px;font-weight:600;color:var(--text-muted)">اضغط هنا لاختيار صورة إيصال التحويل (سكرين شوت فودافون كاش أو إنستا باي)</div>
+            <img id="receiptPreviewImg" style="display:none;max-height:160px;margin:10px auto 0;border-radius:8px;border:1px solid var(--border)" alt="معاينة الإيصال" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;padding:12px;font-size:14.5px" type="submit" id="actSubmitBtn">إرسال طلب التفعيل والإيصال الآن</button>
+      </form>
+      <div id="actSuccessBox" style="display:none;text-align:center;padding:18px 8px"></div>
+    </div>
+  </div>
+
+  <!-- ===== TRACK ACTIVATION MODAL ===== -->
+  <div class="modal-bg" id="trackModalBg">
+    <div class="modal-box" style="max-width:480px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="font-size:16.5px;font-weight:800">تتبع طلب التفعيل واستلام الكود</h3>
+        <button class="btn btn-ghost" style="padding:4px 10px" onclick="FOX_SYS.closeAll()">إغلاق</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input id="trackCodeInput" class="num" placeholder="FOX-LIC-XXXXXX" style="flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text)" />
+        <button class="btn btn-primary" id="trackSearchBtn" type="button">بحث</button>
+      </div>
+      <div id="trackResult" style="font-size:13px;color:var(--text-muted)">أدخل كود الطلب الذي حصلت عليه بعد رفع إيصال الدفع لمتابعة حالة التفعيل واستلام كود الترخيص.</div>
+    </div>
+  </div>
+
+  <div id="toast" style="position:fixed;bottom:22px;left:22px;z-index:200;background:#0E1117;color:#fff;padding:11px 18px;border-radius:8px;border-right:3px solid #D9480F;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none"></div>
+
+  <script src="./systems-data.js?v=7.0"></script>
+  <script src="./js/systems-market.js?v=7.0"></script>
 </body>
 </html>
