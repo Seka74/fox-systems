@@ -132,24 +132,46 @@ h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', s
 
 .sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px; }
 
-/* System Card */
-.sys-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: all .18s ease; box-shadow: var(--shadow-sm); }
-.sys-card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow); }
+/* System Card — Tactile Signature Per-System Accent Hover Glow */
+.sys-card {
+  --card-accent: #F97316;
+  position: relative;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  box-shadow: var(--shadow-sm);
+}
+.sys-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(460px circle at 50% 0%, color-mix(in srgb, var(--card-accent) 18%, transparent), transparent 68%);
+  opacity: 0; transition: opacity .25s ease;
+}
+.sys-card::after {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 2;
+  background: var(--card-accent); opacity: 0.45; transition: opacity .22s ease;
+}
+.sys-card:hover {
+  border-color: color-mix(in srgb, var(--card-accent) 70%, transparent);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px -8px color-mix(in srgb, var(--card-accent) 32%, transparent), var(--shadow);
+}
+.sys-card:hover::before { opacity: 1; }
+.sys-card:hover::after { opacity: 1; }
 .sys-thumb { position: relative; aspect-ratio: 16 / 10; background: #0E1117; overflow: hidden; cursor: pointer; }
-.sys-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
-.sys-card:hover .sys-thumb img { transform: scale(1.03); }
-.sys-badge { position: absolute; top: 10px; right: 10px; background: rgba(14,17,23,.86); color: #F8FAFC; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); }
-.sys-disc { position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-.sys-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-.sys-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; cursor: pointer; }
-.sys-title:hover { color: var(--accent); }
+.sys-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.sys-card:hover .sys-thumb img { transform: scale(1.05); }
+.sys-badge { position: absolute; top: 10px; right: 10px; z-index: 3; background: rgba(14,17,23,.88); color: #F8FAFC; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--card-accent) 45%, rgba(255,255,255,.15)); }
+.sys-disc { position: absolute; top: 10px; left: 10px; z-index: 3; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.sys-body { position: relative; z-index: 2; padding: 16px; display: flex; flex-direction: column; flex: 1; }
+.sys-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; cursor: pointer; transition: color .18s; }
+.sys-card:hover .sys-title { color: var(--card-accent); }
 .sys-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 11px; }
 .sys-feats { list-style: none; font-size: 12px; color: var(--text-muted); margin-bottom: 14px; display: flex; flex-direction: column; gap: 5px; }
 .sys-feats li { display: flex; gap: 6px; align-items: flex-start; }
-.sys-feats li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--trust); margin-top: 7px; flex-shrink: 0; }
+.sys-feats li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--card-accent); margin-top: 7px; flex-shrink: 0; }
 .sys-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 12px; }
-.t-chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); padding: 6px 4px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center; }
-.t-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.t-chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); padding: 6px 4px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center; transition: all .15s; }
+.t-chip.active { border-color: var(--card-accent); background: color-mix(in srgb, var(--card-accent) 16%, transparent); color: var(--card-accent); }
 .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
 .price-now { font-size: 22px; font-weight: 800; color: var(--text); }
 .price-old { font-size: 13px; color: var(--text-muted); text-decoration: line-through; }
