@@ -1,0 +1,91 @@
+/* ==========================================================================
+   FOX Systems & Agency — Unified Flagship Editorial Theme v6.0
+   Typography: Alexandria (Display) + IBM Plex Sans Arabic (Body) + Plus Jakarta Sans (Numbers)
+   Refined Graphite (#0E1117) • FOX Vermilion (#D9480F) • Trust Emerald (#047857)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg: #F6F7F9 !important;
+  --surface: #FFFFFF !important;
+  --surface-2: #F8FAFC !important;
+  --border: #E5E7EB !important;
+  --border-strong: #D1D5DB !important;
+  --text: #111827 !important;
+  --text-muted: #4B5563 !important;
+  --accent: #D9480F !important;
+  --accent-hover: #B83B0B !important;
+  --teal: #047857 !important;
+  --success: #047857 !important;
+  --wa: #15803D !important;
+}
+
+[data-theme="dark"] {
+  --bg: #090C12 !important;
+  --surface: #111622 !important;
+  --surface-2: #171E2E !important;
+  --border: #1F2937 !important;
+  --border-strong: #334155 !important;
+  --text: #F8FAFC !important;
+  --text-muted: #94A3B8 !important;
+  --accent: #E8590C !important;
+  --accent-hover: #D9480F !important;
+  --teal: #10B981 !important;
+  --success: #10B981 !important;
+}
+
+html, body {
+  font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .brand-title, .hero-title, .section-title {
+  font-family: 'Alexandria', 'Plus Jakarta Sans', sans-serif !important;
+  letter-spacing: -0.015em;
+}
+
+.num, .price, .stat-num, [data-num] {
+  font-family: 'Plus Jakarta Sans', monospace !important;
+  font-variant-numeric: tabular-nums !important;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* Remove gaudy AI background blobs / floating clutter */
+.fox-bg-icons, .bg-orb, .ai-glow, .mesh-glow { display: none !important; }
+
+/* Crisp Editorial Header & Cards */
+header.topbar, .topbar, header.navbar, .navbar {
+  background: #0E1117 !important;
+  color: #F8FAFC !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  backdrop-filter: none !important;
+}
+header.topbar a, header.topbar .brand-title, header.topbar .brand-sub,
+.navbar a, .navbar .brand-title {
+  color: #F8FAFC !important;
+}
+header.topbar .brand-sub { color: #94A3B8 !important; }
+
+.card, .svc-card, .pillar-card, .sys-card, .pkg-card, .kpi, .tbl-wrap, .modal-box {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 4px 12px rgba(16,24,40,.03) !important;
+}
+[data-theme="dark"] .card, [data-theme="dark"] .svc-card, [data-theme="dark"] .pillar-card,
+[data-theme="dark"] .sys-card, [data-theme="dark"] .pkg-card, [data-theme="dark"] .kpi {
+  box-shadow: 0 4px 18px rgba(0,0,0,.35) !important;
+}
+
+.btn-primary, .cta-primary {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent) !important;
+  box-shadow: none !important;
+}
+.btn-primary:hover, .cta-primary:hover {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
