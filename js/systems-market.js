@@ -82,7 +82,7 @@
       const oldPrice = s.oldPrices?.[t] || 0;
       const disc = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
       return `
-        <article class="sys-card">
+        <article class="sys-card" style="--card-accent:${s.accent || '#F97316'}">
           <div class="sys-thumb" onclick="FOX_SYS.openDetail('${s.id}')">
             <img src="${cardImg(s)}" alt="${s.title}" loading="lazy" onerror="this.src='./assets/fox-cover.jpg'" />
             <span class="sys-badge">${s.badge || 'مدى الحياة'}</span>
@@ -264,12 +264,12 @@
   }
 
   function bindEvents() {
-    const savedTheme = localStorage.getItem('fox_sys_theme_v7') || 'light';
+    const savedTheme = localStorage.getItem('fox_sys_theme_v8') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
     $('themeBtn').addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('fox_sys_theme_v7', next);
+      localStorage.setItem('fox_sys_theme_v8', next);
     });
 
     $('cartOpenBtn').addEventListener('click', () => { renderCart(); $('cartDrawerBg').classList.add('open'); });
