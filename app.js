@@ -297,7 +297,8 @@
         const sysList = (catalog.liveSystems || []).filter(s => {
             const catOk = activeCat === 'all' || s.category === activeCat;
             const hay = normAr(`${s.id} ${s.title} ${s.subtitle} ${s.desc} ${(s.features || []).join(' ')}`);
-            const qOk = !q || hay.includes(q);
+            const qStem = q.length >= 4 && (q.endsWith('ه') || q.endsWith('ت')) ? q.slice(0, -1) : q;
+            const qOk = !q || hay.includes(q) || (qStem.length >= 3 && hay.includes(qStem));
             return catOk && qOk;
         });
 
