@@ -105,9 +105,9 @@
         'fox-nursery': { imageUrl: './assets/cards/fox-nursery.jpg', demoVideo: './assets/demos/fox-nursery.mp4' },
         'fox-atelier': { imageUrl: './assets/cards/fox-atelier.jpg', demoVideo: './assets/demos/fox-atelier.mp4' },
         'fox-optical': { imageUrl: './assets/cards/fox-optical.jpg', demoVideo: './assets/demos/fox-optical.mp4' },
-        'fox-courier': { imageUrl: './assets/cards/fox-courier.jpg', demoVideo: './assets/demos/fox-courier.mp4' },
-        'fox-gold': { imageUrl: './assets/cards/fox-gold.jpg', demoVideo: './assets/demos/fox-gold.mp4' },
-        'fox-vet': { imageUrl: './assets/cards/fox-vet.jpg', demoVideo: './assets/demos/fox-vet.mp4' },
+        'fox-courier': { imageUrl: './assets/cards/fox-courier.jpg', demoVideo: '' },
+        'fox-gold': { imageUrl: './assets/cards/fox-gold.jpg', demoVideo: '' },
+        'fox-vet': { imageUrl: './assets/cards/fox-vet.jpg', demoVideo: '' },
     };
 
     const SYSTEM_TIER_COPY = {
@@ -281,8 +281,14 @@
         box.innerHTML = list.map(o => `<div style="padding:8px;background:#081020;border-radius:8px;margin-bottom:6px;"><strong>${o.orderNo}</strong> — <span style="color:#00e676;font-family:var(--mono);">${num(o.total)} ج.م</span> <small>(${o.status})</small></div>`).join('') || '<div style="color:#64748b;">لا توجد طلبات مسجلة بهذا الإيميل بعد</div>';
     }
 
+    function normAr(s) {
+        return String(s || '').toLowerCase()
+            .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+            .replace(/[\u064B-\u065F]/g, '').trim();
+    }
+
     window.renderStore = () => {
-        const q = (document.getElementById('store-search')?.value || '').toLowerCase().trim();
+        const q = normAr(document.getElementById('store-search')?.value || '');
         const promoEl = document.getElementById('promo-ribbon');
         if (promoEl) promoEl.textContent = catalog.announcement || '';
         const stCntEl = document.getElementById('st-cnt');
@@ -290,7 +296,8 @@
 
         const sysList = (catalog.liveSystems || []).filter(s => {
             const catOk = activeCat === 'all' || s.category === activeCat;
-            const qOk = !q || `${s.title} ${s.subtitle} ${s.desc}`.toLowerCase().includes(q);
+            const hay = normAr(`${s.id} ${s.title} ${s.subtitle} ${s.desc} ${(s.features || []).join(' ')}`);
+            const qOk = !q || hay.includes(q);
             return catOk && qOk;
         });
 
@@ -450,10 +457,10 @@
     window.addCart = (id, kind, tier) => {
         if (kind === 'system') {
             const s = (catalog.liveSystems || []).find(x => x.id === id); if (!s) return;
-            cart.push({ id, title: `${s.title} (${tier.toUpperCase()})`, price: geoConv(Number(s.prices?.[tier] || 0)), currency: geoCurr() });
+            cart.push({ id, type: 'system', tier: String(tier || 'pro').toLowerCase(), title: `${s.title} (${tier.toUpperCase()})`, price: geoConv(Number(s.prices?.[tier] || 0)), currency: geoCurr() });
         } else {
             const h = (catalog.hardwareItems || []).find(x => x.id === id); if (!h) return;
-            cart.push({ id, title: h.name, price: geoConv(Number(h.price || 0)), currency: geoCurr() });
+            cart.push({ id, type: 'hardware', title: h.name, price: geoConv(Number(h.price || 0)), currency: geoCurr() });
         }
         localStorage.setItem('fox_store_cart', JSON.stringify(cart));
         document.getElementById('cart-cnt').textContent = cart.length;
@@ -471,20 +478,44 @@
         if (!cart.length) { l.innerHTML = '<div style="text-align:center;color:#64748b;padding:30px;">السلة فارغة حالياً</div>'; sum.innerHTML = 'الإجمالي: <strong>0 ج.م</strong>'; return; }
         l.innerHTML = cart.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#0e1a30;padding:10px;border-radius:10px;margin-bottom:8px;"><div><strong>${x.title}</strong><div style="color:var(--green);font-size:13px;font-family:var(--mono);">${geoFmt(x.price, true)}</div></div><button style="background:var(--red);color:#fff;border:none;border-radius:7px;padding:4px 9px;cursor:pointer;" onclick="cart.splice(${i},1);localStorage.setItem('fox_store_cart',JSON.stringify(cart));document.getElementById('cart-cnt').textContent=cart.length;renderCart()">حذف</button></div>`).join('');
         const sub = cart.reduce((a, b) => a + b.price, 0);
-        const disc = coupon ? (coupon.type === 'percent' ? Math.round(sub * coupon.value / 100) : Math.min(sub, geoConv(Number(coupon.value)))) : 0;
+        const disc = calcCartDiscount(cart, coupon);
         const discLabel = coupon?.isMarketer
             ? `🤝 كود المسوّق (${coupon.code} — خصم ${coupon.value}%)`
             : `🎁 خصم (${coupon?.code || ''})`;
         sum.innerHTML = `<div>المجموع: <strong class="font-mono">${geoFmt(sub, true)}</strong></div>${disc>0?`<div style="color:var(--gold);">${discLabel}: <strong>-${geoFmt(disc, true)}</strong></div>`:''}<div style="font-size:17px;color:var(--green);margin-top:4px;">الإجمالي: <strong style="font-family:var(--mono);">${geoFmt(Math.max(0,sub-disc), true)}</strong></div>`;
     }
+    function calcCartDiscount(items, cp) {
+        if (!cp) return 0;
+        const code = String(cp.code || '').toUpperCase();
+        // FOX20 applies ONLY to software licenses (not hardware printers!)
+        const sysSub = items.filter(i => i.type === 'system').reduce((a, b) => a + Number(b.price || 0), 0);
+        const totalSub = items.reduce((a, b) => a + Number(b.price || 0), 0);
+        if (code === 'VIP500') {
+            const hasVip = items.some(i => i.type === 'system' && String(i.tier || '').toLowerCase() === 'vip');
+            return hasVip ? Math.min(sysSub, Number(cp.value || 500)) : 0;
+        }
+        const base = (code === 'FOX20' || cp.licensesOnly) ? sysSub : totalSub;
+        if (base <= 0) return 0;
+        return cp.type === 'percent' ? Math.round(base * Number(cp.value || 0) / 100) : Math.min(base, Number(cp.value || 0));
+    }
+
     window.applyCoupon = () => {
         const c = (document.getElementById('cp-in').value || '').trim().toUpperCase();
-        coupon = resolveDiscountCode(c);
+        const found = resolveDiscountCode(c);
+        if (found && String(found.code || '').toUpperCase() === 'VIP500') {
+            const hasVip = cart.some(i => i.type === 'system' && String(i.tier || '').toLowerCase() === 'vip');
+            if (!hasVip) {
+                coupon = null;
+                alert('❌ هذا الكوبون مخصص لباقات VIP فقط — اختر باقة VIP لتفعيله.');
+                return renderCart();
+            }
+        }
+        coupon = found;
         if (coupon?.isMarketer) {
             try { localStorage.setItem('fox_ref_code', coupon.code); localStorage.setItem('fox_ref_ts', String(Date.now())); } catch {}
             alert(`✅ تم تطبيق كود المسوّق ${coupon.code} بنجاح — خصم ${coupon.value}%!`);
         } else {
-            alert(coupon ? `✅ تم تطبيق كوبون ${coupon.code} بنجاح!` : '❌ كود غير صالح أو غير مفعّل');
+            alert(coupon ? `✅ تم تطبيق الكوبون بنجاح!` : '❌ كود الخصم غير صالح أو غير متاح للسلة الحالية');
         }
         renderCart();
     };
@@ -494,7 +525,7 @@
         if (!name || !phone) return alert('أدخل الاسم ورقم الواتساب');
         autoApplyRefCode();
         const sub = cart.reduce((a, b) => a + b.price, 0);
-        const disc = coupon ? (coupon.type === 'percent' ? Math.round(sub * coupon.value / 100) : Math.min(sub, Number(coupon.value))) : 0;
+        const disc = calcCartDiscount(cart, coupon);
         const total = Math.max(0, sub - disc);
         const marketerCommission = coupon?.isMarketer ? Math.round(total * (coupon.commissionPct || 25) / 100) : 0;
         const orderNo = 'FOX-' + Math.floor(100000 + Math.random() * 900000);
