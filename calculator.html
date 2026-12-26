@@ -11,6 +11,7 @@
         .calc-grid { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; align-items:start; }
         @media (max-width:860px) { .calc-grid { grid-template-columns:1fr; } }
         .sys-opts { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; margin-bottom:14px; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
         .opt-card { background:#081124; border:1.5px solid rgba(255,255,255,0.12); border-radius:14px; padding:12px; cursor:pointer; text-align:center; transition:all .15s; }
         .opt-card.sel { border-color:#00f2ff; background:rgba(0,242,255,0.12); box-shadow:0 0 20px rgba(0,242,255,0.2); }
         .addon-row { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#070e1f; border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 12px; margin-bottom:8px; flex-wrap:wrap; }
@@ -28,7 +29,7 @@
             <div class="container">
                 <div class="hero-badge">🧮 فصّل باقتك بنفسك • ترخيص دائم + إضافات بمدة مرنة!</div>
                 <h1>حاسبة أسعار <span>FOX Systems</span> التفاعلية</h1>
-                <p>اختر نشاطك، حدد الباقة، واختار الإضافات اللي محتاجها بالمدة اللي تناسبك (شهر / 3 شهور / سنة / مدى الحياة) — وشوف هتوفر كام عن الاشتراكات الشهرية!</p>
+                <p>اختر نشاطك، حدد الباقة، واختار الإضافات اللي محتاجها بالمدة اللي تناسبك (شهر / 3 شهور / سنة / ترخيص دائم للجهاز الواحد وفق الشروط) — وشوف هتوفر كام عن الاشتراكات الشهرية!</p>
             </div>
         </section>
 
@@ -40,23 +41,23 @@
                             <h3 style="color:#00f2ff;margin-bottom:10px;">1️⃣ اختر السيستم المناسب لنشاطك:</h3>
                             <div class="sys-opts" id="sys-opts"></div>
 
-                            <h3 style="color:#00f59b;margin:14px 0 10px;">2️⃣ اختر الباقة الأساسية (ترخيص دائم مدى الحياة ♾️):</h3>
+                            <h3 style="color:#00f59b;margin:14px 0 10px;">2️⃣ اختر الباقة الأساسية (ترخيص دائم ترخيص دائم للجهاز الواحد وفق الشروط ♾️):</h3>
                             <div class="sys-opts" id="tier-opts"></div>
                         </div>
 
                         <div class="prod-card" style="--c-acc:#fbbf24; padding:18px !important;">
                             <h3 style="color:#fbbf24;margin-bottom:4px;">3️⃣ إضافات ذكية اختيارية بمدة مرنة (سيريالات ADD-...):</h3>
-                            <p style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;">تقدر تاخد السيستم الأساسي مدى الحياة وتفعل أي إضافة من دول لشهر واحد أو 3 شهور أو سنة حسب احتياجك!</p>
+                            <p style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;">تقدر تاخد السيستم الأساسي ترخيص دائم للجهاز الواحد وفق الشروط وتفعل أي إضافة من دول لشهر واحد أو 3 شهور أو سنة حسب احتياجك!</p>
                             <div id="addon-opts"></div>
                         </div>
                     </div>
 
                     <div class="sum-box">
                         <div class="prod-card" style="--c-acc:#00f59b; padding:20px !important;">
-                            <h3 style="color:#00f59b;margin-bottom:12px;">🧾 ملخص عرض السعر الفوري</h3>
+                            <h3 style="color:#00f59b;margin-bottom:12px;">🧾 ملخص عرض السعر السريع</h3>
                             <div id="sum-lines" style="display:grid;gap:8px;font-size:13.5px;margin-bottom:12px;"></div>
                             <div style="display:flex;gap:8px;margin-bottom:6px;">
-                                <input id="cp-in" class="inp" placeholder="كود خصم أو كود مسوّق (مثال: FOX20)" style="margin:0;padding:8px 10px;text-transform:uppercase;" oninput="recalc()">
+                                <input id="cp-in" class="inp" placeholder="الكوبونات معطّلة في وضع المراجعة" disabled aria-disabled="true" style="margin:0;padding:8px 10px;text-transform:uppercase;" oninput="recalc()">
                             </div>
                             <div id="cp-status" style="font-size:12px;margin-bottom:10px;min-height:16px;"></div>
                             <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:#070e1f;border-radius:14px;border:1.5px solid rgba(0,245,155,0.4);">
@@ -67,8 +68,8 @@
                                 <div style="font-size:12px;color:#a7f3d0;">💰 مقارنة بالبرامج ذات الاشتراك الشهري (750 ج.م/شهر لمدة سنتين = 18,000 ج.م):</div>
                                 <div id="sum-save" style="font-size:18px;font-weight:900;color:#00f59b;margin-top:4px;">هتوفر 0 ج.م!</div>
                             </div>
-                            <a id="btn-wa-order" href="#" target="_blank" class="btn-main btn-wa" style="width:100%;justify-content:center;font-size:15px;">💬 إرسال هذا العرض وطلب التفعيل واتساب</a>
-                            <a id="btn-dl-trial" href="./index.html" class="btn-main btn-ghost" style="width:100%;justify-content:center;margin-top:8px;">⬇️ تحميل التجربة المجانية 24 ساعة أولاً</a>
+                            <a id="btn-wa-order" href="#" target="_blank" class="btn-main btn-wa" style="width:100%;justify-content:center;font-size:15px;">💬 إرسال هذا العرض واستفسار عام واتساب</a>
+                            <a id="btn-dl-trial" href="./index.html" class="btn-main btn-ghost" style="width:100%;justify-content:center;margin-top:8px;">⬇️ تحميل عرض تعريفي (وضع المراجعة) أولاً</a>
                         </div>
                     </div>
                 </div>
@@ -83,8 +84,8 @@
     <script src="./fox-pages-shell.js"></script>
     <script>
         let LIVE_COUPONS = JSON.parse(JSON.stringify(window.FOX_CATALOG?.coupons || [
-            { code: 'FOX20', type: 'percent', value: 20, active: true, label: 'خصم 20% بمناسبة الإطلاق' },
-            { code: 'VIP500', type: 'fixed', value: 500, active: true, label: 'خصم 500 ج.م على باقات VIP' },
+            { code: 'DISABLED_1', type: 'percent', value: 0, active: false, label: 'لا توجد كوبونات مفعّلة حالياً' },
+            { code: 'DISABLED_2', type: 'fixed', value: 0, active: false, label: 'لا توجد كوبونات مفعّلة حالياً' },
         ]));
         let LIVE_MARKETERS = JSON.parse(JSON.stringify(window.FOX_CATALOG?.marketers || []));
         try {
@@ -138,7 +139,7 @@
                     isMarketer: true,
                     marketerName: m.name || 'مسوّق FOX',
                     marketerPhone: m.phone || '',
-                    commissionPct: Number(m.commissionPct ?? 25),
+                    commissionPct: 0, /* P0_6_DISABLED_25_COMM */
                 };
             }
             const cp = LIVE_COUPONS.find(x => x && x.active !== false && String(x.code || '').trim().toUpperCase() === c);
@@ -146,30 +147,9 @@
             return null;
         }
 
-        const SYSTEMS = [
-            { id: 'fox-pos',    ic: '🛒', name: 'FOX POS (محلات وسوبر ماركت)', dl: 'https://seka74.github.io/fox-pos/',    prices: { basic: 3500, pro: 4900, vip: 6500 } },
-            { id: 'fox-cafe',   ic: '☕', name: 'FOX Cafe (كافيهات ومطاعم)',   dl: 'https://seka74.github.io/fox-cafe/',   prices: { basic: 4000, pro: 5500, vip: 7000 } },
-            { id: 'fox-cyber',  ic: '🎮', name: 'FOX Cyber (بلايستيشن وسايبر)',dl: 'https://seka74.github.io/fox-cyber/',  prices: { basic: 3500, pro: 4800, vip: 6200 } },
-            { id: 'fox-mobile', ic: '📱', name: 'FOX Mobile (موبايل وصيانة)',  dl: 'https://seka74.github.io/fox-mobile/', prices: { basic: 3800, pro: 5200, vip: 6800 } },
-            { id: 'fox-dental', ic: '🦷', name: 'FOX Dental (عيادات الأسنان)', dl: 'https://seka74.github.io/fox-dental/', prices: { basic: 4500, pro: 6000, vip: 7500 } },
-            { id: 'fox-gym',    ic: '', name: 'FOX Gym (الجيم والنوادي)',    dl: 'https://seka74.github.io/fox-gym/',    prices: { basic: 3800, pro: 5200, vip: 6800 } },
-            { id: 'fox-center', ic: '', name: 'FOX Center (السناتر والمدرسين)', dl: 'https://seka74.github.io/fox-center/', prices: { basic: 3500, pro: 5000, vip: 7000 } },
-            { id: 'fox-salon', ic: '', name: 'FOX Salon (الصالونات والبيوتي سنتر)', dl: 'https://seka74.github.io/fox-salon/', prices: { basic: 3800, pro: 5200, vip: 6800 } },
-            { id: 'fox-clinic', ic: '', name: 'FOX Clinic (العيادات والمراكز الطبية)', dl: 'https://seka74.github.io/fox-clinic/', prices: { basic: 4200, pro: 5800, vip: 7400 } },
-            { id: 'fox-pharmacy', ic: '', name: 'FOX Pharmacy (نظام إدارة الصيدليات ومخازن الأدوية)', dl: 'https://seka74.github.io/fox-pharmacy/', prices: {"basic":4200,"pro":5800,"vip":7400} },
-            { id: 'fox-laundry', ic: '', name: 'FOX Laundry (نظام إدارة المغاسل والدراي كلين)', dl: 'https://seka74.github.io/fox-laundry/', prices: {"basic":3600,"pro":5000,"vip":6600} },
-            { id: 'fox-auto', ic: '', name: 'FOX Auto (نظام إدارة مراكز صيانة السيارات والزيوت)', dl: 'https://seka74.github.io/fox-auto/', prices: {"basic":4500,"pro":6200,"vip":7800} },
-            { id: 'fox-lab', ic: '', name: 'FOX Lab (نظام إدارة معامل التحاليل الطبية والأشعة)', dl: 'https://seka74.github.io/fox-lab/', prices: {"basic":4500,"pro":6200,"vip":7800} },
-            { id: 'fox-realestate', ic: '', name: 'FOX RealEstate (نظام إدارة العقارات والشقق المفروشة)', dl: 'https://seka74.github.io/fox-realestate/', prices: {"basic":4500,"pro":6200,"vip":7800} },
-            { id: 'fox-nursery', ic: '', name: 'FOX Nursery (نظام إدارة الحضانات ومراكز التخاطب)', dl: 'https://seka74.github.io/fox-nursery/', prices: {"basic":3600,"pro":5000,"vip":6600} },
-            { id: 'fox-atelier', ic: '', name: 'FOX Atelier (نظام إدارة الأتيليهات وتأجير الفساتين والبدل)', dl: 'https://seka74.github.io/fox-atelier/', prices: {"basic":3800,"pro":5200,"vip":6800} },
-            { id: 'fox-optical', ic: '', name: 'FOX Optical (نظام إدارة محلات النظارات والبصريات)', dl: 'https://seka74.github.io/fox-optical/', prices: {"basic":3800,"pro":5200,"vip":6800} },
-            { id: 'fox-courier', ic: '', name: 'FOX Courier (نظام إدارة شركات الشحن والمناديب والـ COD)', dl: 'https://seka74.github.io/fox-courier/', prices: {"basic":4200,"pro":5800,"vip":7400} },
-            { id: 'fox-gold', ic: '', name: 'FOX Gold (نظام إدارة محلات الذهب والمجوهرات بالعيار)', dl: 'https://seka74.github.io/fox-gold/', prices: {"basic":5000,"pro":6800,"vip":8800} },
-            { id: 'fox-vet', ic: '', name: 'FOX Vet (نظام إدارة العيادات البيطرية ومستلزمات الحيوانات)', dl: 'https://seka74.github.io/fox-vet/', prices: {"basic":3800,"pro":5200,"vip":6800} },
-        ];
+        const SYSTEMS = (window.FOX_CATALOG && window.FOX_CATALOG.getPublishedSystems ? window.FOX_CATALOG.getPublishedSystems() : []).map(s => ({ id: s.id, ic: s.icon || '⚡', name: s.title, dl: '#review-mode', prices: s.prices || { basic: 2500, pro: 4000, vip: 6000 } }));
         const TIERS = [
-            { id: 'basic', name: 'Basic أساسية', desc: 'أوفلاين 100% جهاز واحد مدى الحياة' },
+            { id: 'basic', name: 'Basic أساسية', desc: 'يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) جهاز واحد ترخيص دائم للجهاز الواحد وفق الشروط' },
             { id: 'pro',   name: 'Pro احترافية', desc: 'LAN + Drive + تليجرام + ورديات' },
             { id: 'vip',   name: 'VIP الشاملة',  desc: 'كل Pro + متابعة الموبايل VIP' },
         ];
@@ -179,7 +159,7 @@
             { id: 'radar',    ic: '🛡️', name: 'رادار كشف السرقة والتلاعب (Anti-Theft)', month: 90, q3: 220, y1: 700, life: 1200 },
             { id: 'ai',       ic: '🧠', name: 'مستشار الأعمال الذكي (AI Insights)', month: 80, q3: 200, y1: 600, life: 1000 },
         ];
-        const DUR_LBL = { none: 'غير مضاف', month: 'شهر واحد', q3: '3 شهور', y1: 'سنة كاملة', life: 'مدى الحياة ♾️' };
+        const DUR_LBL = { none: 'غير مضاف', month: 'شهر واحد', q3: '3 شهور', y1: 'سنة كاملة', life: 'ترخيص دائم للجهاز الواحد وفق الشروط ♾️' };
         const gConv = (n) => window.FOX_GEO ? window.FOX_GEO.convertPrice(n) : Number(n || 0);
         const gFmt  = (n, converted = true) => window.FOX_GEO ? window.FOX_GEO.formatPrice(n, converted) : `${Number(n || 0).toLocaleString('en-US')} ج.م`;
 
@@ -196,7 +176,7 @@
             document.getElementById('tier-opts').innerHTML = TIERS.map(t => `
                 <div class="opt-card ${t.id === selTier ? 'sel' : ''}" onclick="selTier='${t.id}';renderPickers();recalc()">
                     <div style="font-weight:900;color:#00f59b;">${t.name}</div>
-                    <div style="font-size:11px;color:#94a3b8;margin:4px 0;">${t.desc}</div>
+                    <div style="font-size: 12px;color:#94a3b8;margin:4px 0;">${t.desc}</div>
                     <div style="font-weight:900;font-size:16px;color:#fff;">${gFmt(gConv(curS.prices[t.id]), true)}</div>
                 </div>`).join('');
             document.getElementById('addon-opts').innerHTML = ADDONS.map(a => `
@@ -207,7 +187,7 @@
                         <option value="month" ${selAddons[a.id]==='month'?'selected':''}>شهر (${gFmt(gConv(a.month), true)})</option>
                         <option value="q3" ${selAddons[a.id]==='q3'?'selected':''}>3 شهور (${gFmt(gConv(a.q3), true)})</option>
                         <option value="y1" ${selAddons[a.id]==='y1'?'selected':''}>سنة (${gFmt(gConv(a.y1), true)})</option>
-                        <option value="life" ${selAddons[a.id]==='life'?'selected':''}>مدى الحياة (${gFmt(gConv(a.life), true)})</option>
+                        <option value="life" ${selAddons[a.id]==='life'?'selected':''}>ترخيص دائم للجهاز الواحد وفق الشروط (${gFmt(gConv(a.life), true)})</option>
                     </select>
                 </div>`).join('');
         }
@@ -244,7 +224,7 @@
                     if (stEl) stEl.innerHTML = `<span style="color:#00f59b;font-weight:800;">✅ كوبون ${matched.code} مفعّل بنجاح!</span>`;
                 }
             } else if (cpRaw) {
-                if (stEl) stEl.innerHTML = `<span style="color:#fbbf24;">⚠️ الكود "${cpRaw}" غير مسجل حالياً (جرّب FOX20 أو كود مسوّق معتمد)</span>`;
+                if (stEl) stEl.innerHTML = `<span style="color:#fbbf24;">⚠️ الكود "${cpRaw}" غير مسجل حالياً (جرّب غير متاح أو كود مسوّق معتمد)</span>`;
             } else {
                 if (stEl) stEl.innerHTML = '';
             }
@@ -257,17 +237,17 @@
             document.getElementById('btn-dl-trial').href = s.dl;
 
             const gm = window.FOX_GEO ? window.FOX_GEO.getVisitorMeta() : { countryName: 'مصر', currency: 'EGP' };
-            const commAmt = matched?.isMarketer ? Math.round(total * (matched.commissionPct || 25) / 100) : 0;
+            const commAmt = 0;
             const discWaLine = matched?.isMarketer
-                ? `• كود المسوّق: ${matched.code} (${matched.marketerName} — خصم ${matched.value}%: -${gFmt(disc, true)} | عمولة ${matched.commissionPct || 25}%: ${gFmt(commAmt, true)})\n`
+                ? `• كود المسوّق: ${matched.code} (${matched.marketerName} — خصم ${matched.value}%: -${gFmt(disc, true)} | : ${gFmt(commAmt, true)})\n`
                 : (disc > 0 ? `• كوبون الخصم: ${matched.code} (-${gFmt(disc, true)})\n` : '');
             const msg = `السلام عليكم م/ السيد علام، عملت عرض سعر من حاسبة موقع FOX Systems:\n`
                 + `• الدولة: ${window.FOX_GEO?.profile?.flag || '🇪🇬'} ${gm.countryName} (${gm.currency})\n`
-                + `• السيستم: ${s.name}\n• الباقة: ${t.name} (مدى الحياة)\n`
+                + `• السيستم: ${s.name}\n• الباقة: ${t.name} (ترخيص دائم للجهاز الواحد وفق الشروط)\n`
                 + (waAddons.length ? `• الإضافات المختارة:\n${waAddons.join('\n')}\n` : '')
                 + discWaLine
                 + `• الإجمالي النهائي: ${gFmt(total, true)}\nعايز أبدأ التفعيل والتجربة!`;
-            document.getElementById('btn-wa-order').href = `https://wa.me/201558565832?text=${encodeURIComponent(msg)}`;
+            document.getElementById('btn-wa-order').href = 'https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D8%A7%D9%85%20%D9%81%D9%82%D8%B7%20%D8%AD%D9%88%D9%84%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20%D9%88%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20FOX%20(%D8%A8%D8%AF%D9%88%D9%86%20%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D8%A1)';
         }
         (function initCalcRef() {
             const savedRef = typeof window.FOX_GET_REF === 'function' ? window.FOX_GET_REF() : '';

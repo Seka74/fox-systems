@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <meta name="robots" content="noindex, nofollow" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FOX Store Studio (Wuilt-Style Admin) — إدارة المتجر وفريق العمل</title>
@@ -9,7 +10,7 @@
     <style>
         :root {
             --bg: #040814; --surface: #0b1428; --surface2: #0f1d38;
-            --cyan: #00f2ff; --orange: #ff7a18; --green: #00f59b; --gold: #ffd166; --red: #ff3b5c;
+            --cyan: #00f2ff; --orange: #c2410c; --green: #00f59b; --gold: #ffd166; --red: #ff3b5c;
             --border: rgba(0, 242, 255, 0.24); --muted: #94a3b8;
             --display: 'Changa', 'Cairo', sans-serif; --mono: 'Orbitron', Consolas, monospace;
         }
@@ -57,7 +58,7 @@
         .inp:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 242, 255, 0.14); }
         .btn { padding: 9px 16px; border-radius: 11px; border: none; font-weight: 900; font-size: 13px; cursor: pointer; font-family: inherit; transition: transform 0.14s ease, filter 0.14s; }
         .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
-        .btn-p { background: linear-gradient(135deg, var(--orange), #ea580c); color: #fff; box-shadow: 0 6px 18px rgba(255, 122, 24, 0.25); }
+        .btn-p { background: linear-gradient(135deg, var(--orange), #9a3412); color: #fff; box-shadow: 0 6px 18px rgba(255, 122, 24, 0.25); }
         .btn-c { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #02131f; box-shadow: 0 6px 18px rgba(0, 242, 255, 0.22); }
         .btn-g { background: linear-gradient(135deg, var(--green), #059669); color: #032112; box-shadow: 0 6px 18px rgba(0, 245, 155, 0.22); }
         .btn-d { background: linear-gradient(135deg, var(--red), #be123c); color: #fff; }
@@ -137,7 +138,7 @@
         <!-- 1.5 GLOBAL COUNTRY PRICING -->
         <div id="t-countries" class="card hidden" style="border-color:rgba(0,242,255,0.45);">
             <h3 style="margin-bottom:6px; color:#00f2ff;">🌍 التحكم في أسعار السيستمات لكل دولة حول العالم</h3>
-            <p style="font-size:13px; color:#94a3b8; margin-bottom:14px;">عدّل معامل التحويل لكل دولة وشوف السعر النهائي لباقة <strong>FOX POS (Pro = 4,000 ج.م)</strong> لحظياً! بعد التعديل اضغط <strong>«💾 حفظ ونشر التعديلات للمتجر»</strong> فوق عشان الأسعار تتحدّث فوراً لكل الزوار.</p>
+            <p style="font-size:13px; color:#94a3b8; margin-bottom:14px;">عدّل معامل التحويل لكل دولة وشوف السعر النهائي لباقة <strong>FOX POS (Pro = 4,000 ج.م)</strong> لحظياً! بعد التعديل اضغط <strong>«💾 حفظ ونشر التعديلات للمتجر»</strong> فوق عشان الأسعار تتحدّث بعد المراجعة لكل الزوار.</p>
             <div style="overflow-x:auto;">
                 <table>
                     <thead>
@@ -162,7 +163,7 @@
 
         <!-- 2.5 MARKETERS & REFERRAL CODES (OWNER) -->
         <div id="t-marketers" class="card hidden" style="border-color:rgba(251,191,36,0.45);">
-            <h3 style="margin-bottom:6px; color:#fbbf24;">🤝 نظام أكواد المسوّقين والعمولات (Referral Codes — 25%)</h3>
+            <h3 style="margin-bottom:6px; color:#fbbf24;">🤝 نظام أكواد المسوّقين (موقوف مؤقتاً لحين اعتماد اللائحة — بدون عمولة مفعّلة) (Referral Codes — 0%)</h3>
             <p style="font-size:12.5px; color:#94a3b8; margin-bottom:12px;">اعمل كود شخصي لكل مسوّق (مثل <span class="mono" style="color:#00e5ff;">AHMED10</span>) وابعتله رابطه المباشر — أي عميل يدخل من الرابط أو يكتب الكود في السلة أو حاسبة الأسعار ياخد الخصم تلقائياً والطلب يتسجل باسم المسوّق وبعمولته!</p>
             <div class="grid" style="margin-bottom:14px;">
                 <div class="kpi"><div>المسوّقين النشطين</div><div class="v" id="mk-k-cnt" style="color:#00e5ff;">0</div></div>
@@ -172,13 +173,13 @@
             </div>
             <div style="display:grid; grid-template-columns:1.2fr 1fr 0.9fr 0.65fr 0.65fr auto; gap:8px; margin-bottom:12px;">
                 <input id="mk-name" class="inp" placeholder="اسم المسوّق *">
-                <input id="mk-phone" class="inp" placeholder="واتساب / فودافون كاش">
+                <input id="mk-phone" class="inp" placeholder="واتساب / طرق الدفع مؤجلة لحين اعتماد البوابة">
                 <input id="mk-code" class="inp mono" placeholder="AHMED10 *" style="text-transform:uppercase;">
                 <input id="mk-disc" type="number" class="inp" value="10" min="0" max="50" title="خصم العميل %" placeholder="خصم %">
-                <input id="mk-comm" type="number" class="inp" value="25" min="1" max="60" title="عمولة المسوّق %" placeholder="عمولة %">
+                <input id="mk-comm" type="number" class="inp" value="0" min="0" max="0" disabled title="نظام العمولات موقوف مؤقتاً لحين اعتماد اللائحة" title="عمولة المسوّق %" placeholder="عمولة %">
                 <button class="btn btn-g" onclick="addMarketer()">➕ إضافة مسوّق</button>
             </div>
-            <div style="font-size:11.5px; color:#94a3b8; margin-bottom:10px;">💡 بعد إضافة أو تعديل أي مسوّق اضغط زر <strong>«💾 حفظ ونشر التعديلات للمتجر»</strong> فوق عشان الكود يشتغل فوراً في المتجر وحاسبة الأسعار!</div>
+            <div style="font-size: 12px; color:#94a3b8; margin-bottom:10px;">💡 بعد إضافة أو تعديل أي مسوّق اضغط زر <strong>«💾 حفظ ونشر التعديلات للمتجر»</strong> فوق عشان الكود يشتغل بعد المراجعة في المتجر وحاسبة الأسعار!</div>
             <div style="overflow-x:auto;">
                 <table>
                     <thead><tr><th>الكود</th><th>المسوّق / المحفظة</th><th>الخصم / العمولة</th><th>الطلبات والمبيعات</th><th>العمولة المستحقة</th><th>روابط وإجراءات</th></tr></thead>
@@ -259,7 +260,7 @@
         <!-- 6.6 FOX ACADEMY YOUTUBE LINKS -->
         <div id="t-academy" class="card hidden">
             <h3 style="margin-bottom:8px; color:#c084fc;">🎓 إدارة فيديوهات مركز المساعدة (FOX Academy — YouTube)</h3>
-            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:12px;">ارفع الفيديو على قناتك على يوتيوب، الصق الرابط هنا واضغط "حفظ ونشر" — هيظهر فوراً في مركز المساعدة بمشغل يوتيوب ويزود مشاهداتك!</p>
+            <p style="font-size:12.5px; color:#94a3b8; margin-bottom:12px;">ارفع الفيديو على قناتك على يوتيوب، الصق الرابط هنا واضغط "حفظ ونشر" — هيظهر بعد المراجعة في مركز المساعدة بمشغل يوتيوب ويزود مشاهداتك!</p>
             <div style="display:grid; grid-template-columns:1fr 1.6fr 1.6fr auto; gap:8px; margin-bottom:12px;">
                 <input id="ac-cat" class="inp" placeholder="التصنيف (مثال: طابعات)">
                 <input id="ac-title" class="inp" placeholder="عنوان الدرس">
@@ -384,7 +385,7 @@
                 </tr>`;
             }).join('');
             document.getElementById('ed-cp-tbody').innerHTML = (catalog.coupons || []).map((c, i) => `<tr><td class="mono" style="color:#fbbf24;">${c.code}</td><td>${c.type==='percent'?'نسبة %':'ثابت'}</td><td>${c.value}</td><td><button class="btn btn-d" onclick="catalog.coupons.splice(${i},1);renderAdmin()">حذف</button></td></tr>`).join('');
-            document.getElementById('ed-hw-tbody').innerHTML = (catalog.hardwareItems || []).map((h, i) => `<tr><td><strong>${h.name}</strong><input class="inp" style="margin-top:4px;font-size:11.5px;" value="${h.imageUrl||''}" placeholder="رابط صورة الجهاز (اختياري)" onchange="catalog.hardwareItems[${i}].imageUrl=this.value.trim()"></td><td>${h.category}</td><td><input type="number" class="inp mono" style="width:100px;" value="${h.price}" onchange="catalog.hardwareItems[${i}].price=Number(this.value)"></td><td style="font-size:12px;">${h.specs}</td><td><button class="btn btn-d" onclick="catalog.hardwareItems.splice(${i},1);renderAdmin()">حذف</button></td></tr>`).join('');
+            document.getElementById('ed-hw-tbody').innerHTML = (catalog.hardwareItems || []).map((h, i) => `<tr><td><strong>${h.name}</strong><input class="inp" style="margin-top:4px;font-size: 12px;" value="${h.imageUrl||''}" placeholder="رابط صورة الجهاز (اختياري)" onchange="catalog.hardwareItems[${i}].imageUrl=this.value.trim()"></td><td>${h.category}</td><td><input type="number" class="inp mono" style="width:100px;" value="${h.price}" onchange="catalog.hardwareItems[${i}].price=Number(this.value)"></td><td style="font-size:12px;">${h.specs}</td><td><button class="btn btn-d" onclick="catalog.hardwareItems.splice(${i},1);renderAdmin()">حذف</button></td></tr>`).join('');
             document.getElementById('ed-team-tbody').innerHTML = teamMembers.map((m, i) => `<tr><td><strong>${m.name}</strong></td><td style="color:#00e5ff;">${m.email}</td><td style="font-size:12px;">${Object.entries(m.perms||{}).filter(([,v])=>v).map(([k])=>k).join(' • ')}</td><td><button class="btn btn-d" onclick="teamMembers.splice(${i},1);renderAdmin()">إزالة</button></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">لا يوجد مساعدين بعد</td></tr>';
             const revKeys = Object.keys(revokedMap);
             document.getElementById('k-rev').textContent = revKeys.length;
@@ -393,7 +394,7 @@
             document.getElementById('ed-crm-tbody').innerHTML = crmList.map((c, i) => {
                 const ph = String(c.phone||'').replace(/\D/g,'');
                 const waUrl = `https://wa.me/${ph.startsWith('2')?ph:'2'+ph}?text=${encodeURIComponent(`أهلاً بحضرتك يا فندم 🌹 معاك م/ السيد علام من FOX Systems — حبيت أطمن إن سيستم ${c.sys} شغال معاك تمام، وبفكرك إنك تقدر ترقّي باقتك لـ Pro/VIP بخصم خاص لعملائنا!`)}`;
-                return `<tr><td><strong>${c.name}</strong></td><td class="mono">${c.phone}</td><td>${c.sys} <span style="color:#fbbf24;font-weight:800;">(${c.tier})</span></td><td class="mono" style="color:#00e5ff;">${c.code||'-'}</td><td>${c.date||'-'}</td><td style="display:flex;gap:5px;"><a href="${waUrl}" target="_blank" class="btn btn-g" style="text-decoration:none;font-size:11.5px;">💬 متابعة/ترقية</a><button class="btn btn-d" style="font-size:11.5px;" onclick="delCrmClient(${i})">حذف</button></td></tr>`;
+                return `<tr><td><strong>${c.name}</strong></td><td class="mono">${c.phone}</td><td>${c.sys} <span style="color:#fbbf24;font-weight:800;">(${c.tier})</span></td><td class="mono" style="color:#00e5ff;">${c.code||'-'}</td><td>${c.date||'-'}</td><td style="display:flex;gap:5px;"><a href="${waUrl}" target="_blank" class="btn btn-g" style="text-decoration:none;font-size: 12px;">💬 متابعة/ترقية</a><button class="btn btn-d" style="font-size: 12px;" onclick="delCrmClient(${i})">حذف</button></td></tr>`;
             }).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">سجّل أول عميل فعلي ليك هنا</td></tr>';
             if (!Array.isArray(catalog.academyVideos)) catalog.academyVideos = JSON.parse(localStorage.getItem('fox_academy_videos') || '[]');
             document.getElementById('ed-ac-tbody').innerHTML = catalog.academyVideos.map((v, i) => `<tr><td>${v.cat||'-'}</td><td><strong>${v.title}</strong></td><td><input class="inp" style="font-size:12px;" value="${v.youtubeUrl||''}" placeholder="https://youtu.be/..." onchange="catalog.academyVideos[${i}].youtubeUrl=this.value.trim()"></td><td><button class="btn btn-d" onclick="catalog.academyVideos.splice(${i},1);renderAdmin()">حذف</button></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">أضف أول درس من قناتك على يوتيوب فوق</td></tr>';
@@ -428,7 +429,7 @@
                     <td class="mono" style="color:#cbd5e1;">${fmt(calc(3000, r, c.roundTo))}</td>
                     <td class="mono" style="color:#00f59b;font-weight:900;">${fmt(calc(4000, r, c.roundTo))}</td>
                     <td class="mono" style="color:#ffd166;font-weight:900;">${fmt(calc(5000, r, c.roundTo))}</td>
-                    <td><a href="./index.html?preview=${c.code==='GLOBAL'?'US':c.code}" target="_blank" class="btn btn-c" style="text-decoration:none;padding:5px 10px;font-size:11.5px;">👁️ معاينة</a></td>
+                    <td><a href="./index.html?preview=${c.code==='GLOBAL'?'US':c.code}" target="_blank" class="btn btn-c" style="text-decoration:none;padding:5px 10px;font-size: 12px;">👁️ معاينة</a></td>
                 </tr>`;
             }).join('');
         }
@@ -442,23 +443,23 @@
                 if (isAct) activeCnt++;
                 const mOrds = (loadedOrders || []).filter(o => String(o.marketerCode || o.coupon || '').trim().toUpperCase() === code);
                 const mSales = mOrds.reduce((a, o) => a + Number(o.total || 0), 0);
-                const mComm = mOrds.reduce((a, o) => a + Number(o.marketerCommission || Math.round(Number(o.total || 0) * Number(m.commissionPct || 25) / 100)), 0);
+                const mComm = mOrds.reduce((a, o) => a + Number(o.marketerCommission || Math.round(Number(o.total || 0) * Number(m.commissionPct || 0) / 100)), 0);
                 totalOrds += mOrds.length; totalSales += mSales; totalComm += mComm;
                 return `<tr style="${isAct ? '' : 'opacity:0.55;'}">
                     <td>
                         <div class="mono" style="color:#00e5ff;font-weight:900;font-size:14px;">${code}</div>
-                        <button class="btn" style="margin-top:4px;padding:3px 8px;font-size:11px;background:${isAct?'rgba(0,230,118,0.18)':'rgba(255,59,92,0.18)'};color:${isAct?'#00e676':'#ff6b81'};" onclick="toggleMarketer(${i})">${isAct ? '✅ نشط' : '⏸️ متوقف'}</button>
+                        <button class="btn" style="margin-top:4px;padding:3px 8px;font-size: 12px;background:${isAct?'rgba(0,230,118,0.18)':'rgba(255,59,92,0.18)'};color:${isAct?'#00e676':'#ff6b81'};" onclick="toggleMarketer(${i})">${isAct ? '✅ نشط' : '⏸️ متوقف'}</button>
                     </td>
-                    <td><strong>${m.name || '-'}</strong><div class="mono" style="font-size:11.5px;color:#94a3b8;">${m.phone || 'بدون رقم'}</div></td>
-                    <td><span style="color:#00e676;font-weight:800;">خصم ${m.discountPct ?? 10}%</span><br><span style="color:#fbbf24;font-weight:800;">عمولة ${m.commissionPct ?? 25}%</span></td>
+                    <td><strong>${m.name || '-'}</strong><div class="mono" style="font-size: 12px;color:#94a3b8;">${m.phone || 'بدون رقم'}</div></td>
+                    <td><span style="color:#00e676;font-weight:800;">خصم ${m.discountPct ?? 10}%</span><br><span style="color:#fbbf24;font-weight:800;">عمولة ${0}%</span></td>
                     <td><strong>${mOrds.length} طلب</strong><div style="font-size:12px;color:#cbd5e1;">${num(mSales)} ج.م</div></td>
                     <td style="color:#ff6b2b;font-weight:900;font-size:15px;">${num(mComm)} ج.م</td>
                     <td>
                         <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                            <button class="btn btn-c" style="padding:5px 9px;font-size:11.5px;" onclick="copyRefLink('${code}','store')" title="نسخ رابط المتجر المباشر">🔗 المتجر</button>
-                            <button class="btn btn-p" style="padding:5px 9px;font-size:11.5px;" onclick="copyRefLink('${code}','calc')" title="نسخ رابط حاسبة الأسعار">🧮 الحاسبة</button>
-                            <button class="btn btn-g" style="padding:5px 9px;font-size:11.5px;" onclick="sendMarketerCodeWa(${i})" title="إرسال الكود والروابط للمسوّق واتساب">💬 واتساب</button>
-                            <button class="btn btn-d" style="padding:5px 9px;font-size:11.5px;" onclick="catalog.marketers.splice(${i},1);renderMarketers()">حذف</button>
+                            <button class="btn btn-c" style="padding:5px 9px;font-size: 12px;" onclick="copyRefLink('${code}','store')" title="نسخ رابط المتجر المباشر">🔗 المتجر</button>
+                            <button class="btn btn-p" style="padding:5px 9px;font-size: 12px;" onclick="copyRefLink('${code}','calc')" title="نسخ رابط حاسبة الأسعار">🧮 الحاسبة</button>
+                            <button class="btn btn-g" style="padding:5px 9px;font-size: 12px;" onclick="sendMarketerCodeWa(${i})" title="إرسال الكود والروابط للمسوّق واتساب">💬 واتساب</button>
+                            <button class="btn btn-d" style="padding:5px 9px;font-size: 12px;" onclick="catalog.marketers.splice(${i},1);renderMarketers()">حذف</button>
                         </div>
                     </td>
                 </tr>`;
@@ -467,7 +468,7 @@
             document.getElementById('mk-k-ords').textContent = totalOrds;
             document.getElementById('mk-k-sales').textContent = num(totalSales);
             document.getElementById('mk-k-comm').textContent = num(totalComm);
-            document.getElementById('ed-mk-tbody').innerHTML = rows || '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px;">أضف أول مسوّق من الفورم فوق عشان يطلعله كود ورابط خاص فوراً!</td></tr>';
+            document.getElementById('ed-mk-tbody').innerHTML = rows || '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px;">أضف أول مسوّق من الفورم فوق عشان يطلعله كود ورابط خاص بعد المراجعة!</td></tr>';
         }
         function addMarketer() {
             const name = document.getElementById('mk-name').value.trim();
@@ -483,7 +484,7 @@
                 name,
                 phone,
                 discountPct: Number.isFinite(discountPct) ? discountPct : 10,
-                commissionPct: Number.isFinite(commissionPct) && commissionPct > 0 ? commissionPct : 25,
+                commissionPct: Number.isFinite(commissionPct) && commissionPct >= 0 ? commissionPct : 0,
                 active: true,
                 createdAt: new Date().toISOString().slice(0, 10)
             });
@@ -511,10 +512,10 @@
                 + `✅ تم تفعيل الكود الشخصي الخاص بك:\n`
                 + `🎟️ كود الخصم: ${code}\n`
                 + `🎁 خصم لعميلك: ${m.discountPct ?? 10}%\n`
-                + `💰 عمولتك الفورية: ${m.commissionPct ?? 25}% كاش وقت التفعيل\n\n`
+                + `💰 عمولتك: ${0}% كاش وقت التفعيل\n\n`
                 + `🔗 رابط المتجر المباشر بكودك:\n${storeUrl}\n\n`
                 + `🧮 رابط حاسبة الأسعار بكودك:\n${calcUrl}\n\n`
-                + `أي عميل يدخل من رابطك أو يكتب كودك ${code} بياخد الخصم تلقائياً والطلب بيتسجل باسمك فوراً! بالتوفيق يا بطل 💪`;
+                + `أي عميل يدخل من رابطك أو يكتب كودك ${code} بياخد الخصم تلقائياً والطلب بيتسجل باسمك بعد المراجعة! بالتوفيق يا بطل 💪`;
             const ph = String(m.phone || '').replace(/\D/g, '');
             const target = ph ? (ph.startsWith('2') ? ph : '2' + ph) : '';
             window.open(`https://wa.me/${target}?text=${encodeURIComponent(msg)}`, '_blank');
@@ -571,9 +572,9 @@
             document.getElementById('ed-dls-tbody').innerHTML = dls.map(d => `<tr><td>${(d.at||'').slice(0,16)}</td><td>${d.email}</td><td style="color:#fbbf24;">${d.countryName || d.countryCode || 'مصر'}</td><td><strong>${d.systemTitle}</strong></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#64748b;">لا توجد تنزيلات بعد</td></tr>';
             document.getElementById('ed-ords-tbody').innerHTML = ords.map(o => {
                 const mkBadge = o.marketerCode
-                    ? `<div style="margin-top:4px;font-size:11.5px;color:#fbbf24;">🤝 ${o.marketerCode} (${o.marketerName || 'مسوّق'}) — عمولة: <strong>${Number(o.marketerCommission || 0).toLocaleString('en-US')} ${o.currency || 'ج.م'}</strong></div>`
-                    : (o.coupon ? `<div style="margin-top:3px;font-size:11px;color:#94a3b8;">🎟️ ${o.coupon}</div>` : '');
-                const cBadge = o.countryName ? `<div style="font-size:11px;color:#7dd3fc;">🏳️ ${o.countryName} (${o.currency || 'EGP'})</div>` : '';
+                    ? `<div style="margin-top:4px;font-size: 12px;color:#fbbf24;">🤝 ${o.marketerCode} (${o.marketerName || 'مسوّق'}) — عمولة: <strong>${Number(o.marketerCommission || 0).toLocaleString('en-US')} ${o.currency || 'ج.م'}</strong></div>`
+                    : (o.coupon ? `<div style="margin-top:3px;font-size: 12px;color:#94a3b8;">🎟️ ${o.coupon}</div>` : '');
+                const cBadge = o.countryName ? `<div style="font-size: 12px;color:#7dd3fc;">🏳️ ${o.countryName} (${o.currency || 'EGP'})</div>` : '';
                 return `<tr><td class="mono">${o.orderNo}</td><td>${o.customerName}${cBadge}</td><td>${o.customerPhone}<br><small>${o.customerEmail}</small></td><td>${(o.items||[]).map(i=>i.title).join('، ')}</td><td style="color:#00e676;font-weight:900;">${Number(o.total||0).toLocaleString('en-US')} ${o.currency || 'ج.م'}${mkBadge}</td><td>${o.status}</td></tr>`;
             }).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">لا توجد طلبات بعد</td></tr>';
             renderMarketers();
@@ -587,7 +588,7 @@
 
         function addSystemProduct() {
             const title = document.getElementById('ns-title').value.trim(); if (!title) return alert('أدخل اسم السيستم');
-            catalog.liveSystems.push({ id: 'sys-' + Date.now(), productId: 99, category: 'services', badge: 'جديد • v1.0.0', accent: '#00e5ff', title, subtitle: document.getElementById('ns-sub').value.trim() || 'نظام إدارة أعمال', desc: document.getElementById('ns-sub').value.trim(), prices: { basic: Number(document.getElementById('ns-b').value)||3000, pro: Number(document.getElementById('ns-p').value)||4000, vip: Number(document.getElementById('ns-v').value)||5000 }, oldPrices: {}, features: ['يعمل أوفلاين 100%', 'نسخ احتياطي تلقائي'], downloadPage: 'https://wa.me/201558565832' });
+            catalog.liveSystems.push({ id: 'sys-' + Date.now(), productId: 99, category: 'services', badge: 'جديد • v2.0.0', accent: '#00e5ff', title, subtitle: document.getElementById('ns-sub').value.trim() || 'نظام إدارة أعمال', desc: document.getElementById('ns-sub').value.trim(), prices: { basic: Number(document.getElementById('ns-b').value)||3000, pro: Number(document.getElementById('ns-p').value)||4000, vip: Number(document.getElementById('ns-v').value)||5000 }, oldPrices: {}, features: ['يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in)', 'نسخ احتياطي تلقائي'], downloadPage: 'https://wa.me/201558565832' });
             ['ns-title','ns-sub','ns-b','ns-p','ns-v'].forEach(i => document.getElementById(i).value = ''); renderAdmin();
         }
         function addCoupon() { const code = document.getElementById('cp-code').value.trim().toUpperCase(); const val = Number(document.getElementById('cp-val').value); if (!code || val <= 0) return; catalog.coupons.push({ code, type: document.getElementById('cp-type').value, value: val, active: true }); document.getElementById('cp-code').value = ''; document.getElementById('cp-val').value = ''; renderAdmin(); }
@@ -620,7 +621,7 @@
                 try {
                     await fbDb.collection('store_config').doc('catalog').set({ ...payload, updatedAt: new Date().toISOString() }, { merge: true });
                     if (isOwner) await fbDb.collection('store_config').doc('team').set({ members: teamMembers, updatedAt: new Date().toISOString() });
-                    return alert('✅ تم حفظ ونشر التعديلات والأكواد أونلاين على المتجر فوراً!');
+                    return alert('✅ تم حفظ ونشر التعديلات والأكواد أونلاين على المتجر بعد المراجعة!');
                 } catch (e) { return alert('خطأ: ' + e.message); }
             }
             alert('✅ تم الحفظ محلياً (اربط Firebase للنشر المباشر لكل الزوار!)');

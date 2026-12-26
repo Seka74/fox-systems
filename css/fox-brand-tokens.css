@@ -1,0 +1,27 @@
+/* FOX Systems & FOX Agency — Unified Brand Design Tokens (#10 & #16 High Contrast + Accessible Arabic) */
+:root {
+  --fox-font-ar: 'Cairo', 'Readex Pro', 'Segoe UI', Tahoma, sans-serif;
+  --fox-font-num: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --fox-bg: #0B0F17;
+  --fox-surface: #111827;
+  --fox-surface-2: #161F30;
+  --fox-border: #263245;
+  --fox-text: #F8FAFC;
+  --fox-text-muted: #CBD5E1; /* High-contrast WCAG AA on #0B0F17 */
+  --fox-accent: #9A3412;
+  --fox-accent-hover: #C2410C;
+  --fox-teal: #0D9488;
+  --fox-gold: #D4AF37;
+  --fox-radius: 10px;
+}
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: var(--fox-font-ar); line-height: 1.7; max-width: 100%; overflow-x: clip; }
+.num, .ltr { font-family: var(--fox-font-num); font-variant-numeric: tabular-nums; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--fox-accent-hover);
+  outline-offset: 2px;
+}
+@media (max-width: 768px) {
+  body { font-size: 15.5px; }
+  button, .btn, a.btn { min-height: 44px; }
+}

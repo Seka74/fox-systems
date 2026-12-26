@@ -3,64 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🤝 برنامج الموزعين وشركاء النجاح (25%) — FOX Systems</title>
+    <title>🤝 برنامج الموزعين وشركاء النجاح (وضع المراجعة) — FOX Systems</title>
     <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./store-pro.css">
   <link rel="stylesheet" href="./fox-web-enterprise.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>html,body{max-width:100%;overflow-x:hidden;}</style>
 </head>
 <body>
+<div id="fox-review-mode-banner" dir="rtl" style="background:#78350f;color:#fef3c7;text-align:center;padding:10px 14px;font-size:13px;font-weight:700;">وضع المراجعة النهائية (Review Mode) — الطلب المباشر، الانضمام، المكافآت، وباقات الأجهزة معطّلة مؤقتاً. التواصل عبر واتساب للاستفسار العام فقط: 01558565832</div>
     <div class="fox-fixed-bg"><div class="fox-bg-halo"></div><img src="./assets/fox-logo.jpg" class="fox-bg-logo" alt="" onerror="this.style.display='none'"></div>
     <div class="page-wrap">
         <div id="fox-shared-header"></div>
 
         <section class="hero" style="padding:36px 0 18px;">
             <div class="container">
-                <div class="hero-badge">🤝 برنامج السيلز وشركاء النجاح • عمولة فورية 25% لأي شخص!</div>
-                <h1>اشتغل سيلز بالعمولة مع <span>FOX Systems</span><br>واكسب دخل شهري ممتاز من موبايلك بدون رأس مال!</h1>
-                <p>سواء أنت طالب، موظف عايز دخل إضافي، مسوّق أونلاين، فريلانسر، سيلز ميداني، أو فني — أي حد في الدنيا يقدر يشتغل معانا بدون خبرة وبدون رأس مال! بنسلمك الفيديوهات والتصاميم الجاهزة، وأول ما تجيب عميل بتستلم عمولتك 25% كاش فوري في نفس اللحظة.</p>
+                <div class="hero-badge">🤝 برنامج السيلز وشركاء النجاح • قيد المراجعة النهائية</div>
+                <h1>برنامج الشركاء والموزعين مع <span>FOX Systems</span></h1>
+                <p>برنامج الموزعين والشركاء معطّل مؤقتاً في وضع المراجعة النهائية. تُحدد نسبة العمولة وشروط التعاقد والصرف رسمياً في اتفاقية الشراكة المعتمدة عند الإطلاق الرسمي (بدون تعهّد بنسبة ثابتة أو صرف فوري قبل التحقق).</p>
             </div>
         </section>
 
         <section class="sec" style="padding-top:10px;">
             <div class="container">
                 <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:24px;">
-                    <!-- Partner Commission Calculator -->
+                    <!-- Partner Commission Calculator (Disabled in Review Mode) -->
                     <div class="prod-card" style="--c-acc:#00f59b;">
-                        <div style="font-size:12.5px; color:#00f59b; font-weight:900; margin-bottom:6px;">💵 حاسبة أرباح الموزع الشهرية</div>
-                        <h2 style="font-family:var(--display); font-size:23px; margin-bottom:12px;">احسب دخلك الشهري كشريك لـ FOX</h2>
+                        <div style="font-size:12.5px; color:#FDE68A; font-weight:900; margin-bottom:6px;">💵 حاسبة العمولات (معطّلة في وضع المراجعة)</div>
+                        <h2 style="font-family:var(--display); font-size:23px; margin-bottom:12px;">تفاصيل العمولة تُحدد في العقد الرسمي</h2>
                         <div style="margin-bottom:16px;">
                             <label style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px;">
-                                <span>عدد النسخ اللي تبيعها في الشهر:</span>
-                                <strong id="p-cnt-lbl" style="color:#00f2ff; font-family:var(--mono);">6 نسخ / شهر</strong>
+                                <span>عدد النسخ (معطّل في وضع المراجعة):</span>
+                                <strong id="p-cnt-lbl" style="color:#94a3b8; font-family:var(--mono);">—</strong>
                             </label>
-                            <input type="range" id="p-cnt" min="1" max="25" value="6" style="width:100%; accent-color:#00f59b;" oninput="calcPartner()">
+                            <input type="range" id="p-cnt" disabled aria-disabled="true" min="1" max="25" value="6" style="width:100%; opacity:.45; cursor:not-allowed;">
                         </div>
                         <div style="margin-bottom:16px;">
                             <label style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px;">
-                                <span>متوسط سعر النسخة:</span>
-                                <strong id="p-avg-lbl" style="color:#ffd166; font-family:var(--mono);">4,500 ج.م</strong>
+                                <span>متوسط سعر النسخة (معطّل في وضع المراجعة):</span>
+                                <strong id="p-avg-lbl" style="color:#94a3b8; font-family:var(--mono);">—</strong>
                             </label>
-                            <input type="range" id="p-avg" min="2500" max="7500" step="500" value="4500" style="width:100%; accent-color:#ff7a18;" oninput="calcPartner()">
+                            <input type="range" id="p-avg" disabled aria-disabled="true" min="2500" max="7500" step="500" value="4500" style="width:100%; opacity:.45; cursor:not-allowed;">
                         </div>
-                        <div style="background:linear-gradient(135deg,rgba(0,245,155,0.16),rgba(0,242,255,0.1)); border:1.5px solid #00f59b; border-radius:16px; padding:18px; text-align:center;">
-                            <div style="font-size:13px; color:#a7f3d0; font-weight:800;">صافي عمولتك الشهرية (25% كاش فوري)</div>
-                            <div id="p-earn" style="font-family:var(--mono); font-size:32px; font-weight:900; color:#00f59b; margin:6px 0; text-shadow:0 0 18px rgba(0,245,155,0.5);">6,750 ج.م</div>
-                            <div style="font-size:12px; color:#cbd5e1;">تحويل فوري على إنستاباي أو فودافون كاش فور تفعيل العميل!</div>
+                        <div style="background:rgba(30,41,59,0.75); border:1.5px solid #475569; border-radius:16px; padding:18px; text-align:center;">
+                            <div style="font-size:13px; color:#FDE68A; font-weight:800;">نسبة العمولة تُحدد وتُعتمد رسمياً عند الإطلاق</div>
+                            <div id="p-earn" style="font-family:var(--mono); font-size:18px; font-weight:800; color:#cbd5e1; margin:8px 0;">معطّل في وضع المراجعة</div>
+                            <div style="font-size:12px; color:#94a3b8;">تُصرف العمولات المعتمدة فقط بعد إتمام البيع الفعلي والتحقق وفق شروط العقد الرسمي (الحد الأدنى 500 ج.م وخلال 7 أيام عمل).</div>
                         </div>
                     </div>
 
                     <!-- Partner Application Form -->
-                    <div class="prod-card" style="--c-acc:#ff7a18;">
-                        <div style="font-size:12.5px; color:#ff7a18; font-weight:900; margin-bottom:6px;">🚀 تسجيل موزع معتمد جديد</div>
+                    <div class="prod-card" style="--c-acc:#c2410c;">
+                        <div style="font-size:12.5px; color:#c2410c; font-weight:900; margin-bottom:6px;">🚀 تسجيل موزع معتمد جديد</div>
                         <h2 style="font-family:var(--display); font-size:23px; margin-bottom:12px;">قدّم طلبك في 20 ثانية</h2>
                         <div style="display:grid; gap:10px;">
-                            <input id="pt-name" class="inp" placeholder="الاسم الكامل *">
-                            <input id="pt-phone" class="inp" placeholder="رقم الواتساب *">
-                            <input id="pt-city" class="inp" placeholder="المحافظة / المدينة *">
-                            <input id="pt-code" class="inp" placeholder="الكود الشخصي المقترح ليك (اختياري، مثال: AHMED10)" style="text-transform:uppercase;">
-                            <select id="pt-role" class="inp">
+                            <input id="pt-name" disabled aria-disabled="true" class="inp" placeholder="الاسم الكامل (معطّل في وضع المراجعة)">
+                            <input id="pt-phone" disabled aria-disabled="true" class="inp" placeholder="رقم الواتساب (معطّل في وضع المراجعة)">
+                            <input id="pt-city" disabled aria-disabled="true" class="inp" placeholder="المحافظة / المدينة (معطّل في وضع المراجعة)">
+                            <input id="pt-code" disabled aria-disabled="true" class="inp" placeholder="الكود الشخصي (معطّل في وضع المراجعة)" style="text-transform:uppercase;">
+                            <select id="pt-role" disabled aria-disabled="true" class="inp">
                                 <option>مسوّق أونلاين / سوشيال ميديا (من البيت)</option>
                                 <option>سيلز ميداني / مبيعات حرة</option>
                                 <option>طالب / خريج يبحث عن دخل شهري ممتاز</option>
@@ -68,7 +70,8 @@
                                 <option>فني كمبيوتر / مهندس صيانة / محل هاردوير</option>
                                 <option>عميل FOX حالي (ترشيح صديق)</option>
                             </select>
-                            <button class="btn-main btn-orange" style="width:100%; padding:13px;" onclick="sendPartnerApp()">✅ إرسال طلب الانضمام عبر واتساب</button>
+                            <button type="button" id="partnerSubmitBtn" disabled aria-disabled="true" class="btn-main" style="width:100%; padding:13px; background:#1e293b; color:#94a3b8; cursor:not-allowed; opacity:.75;">🔒 طلب الانضمام كموزع معطّل في وضع المراجعة</button>
+    <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D8%A7%D9%85%20%D9%81%D9%82%D8%B7%20%D8%AD%D9%88%D9%84%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20FOX%20Systems%20(%D8%A8%D8%AF%D9%88%D9%86%20%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D8%A1)" target="_blank" rel="noopener" class="btn-main btn-wa" style="width:100%; margin-top:8px; justify-content:center;">💬 واتساب (استفسار عام فقط)</a>
                         </div>
                     </div>
                 </div>
@@ -79,11 +82,11 @@
             <div class="container">
                 <div class="sec-head"><h2>مميزات شريك <span>FOX Systems</span></h2></div>
                 <div class="specs-grid">
-                    <div class="spec-card"><div style="font-size:32px;">💰</div><strong style="color:#00f59b;display:block;margin:6px 0;">عمولة 25% فورية</strong><p style="font-size:13px;color:var(--muted);">استلم عمولتك فوراً وقت التفعيل بدون انتظار نهاية الشهر.</p></div>
-                    <div class="spec-card"><div style="font-size:32px;">🎟️</div><strong style="color:#ff7a18;display:block;margin:6px 0;">كود خصم ورابط تتبّع خاص بك</strong><p style="font-size:13px;color:var(--muted);">بنفعّلك كودك الشخصي (<code style="color:#00f2ff;">?ref=YOURCODE</code>) يدي عميلك خصم 10% ويثبّت عمولتك تلقائياً 100%!</p></div>
-                    <div class="spec-card"><div style="font-size:32px;">🎬</div><strong style="color:#00f2ff;display:block;margin:6px 0;">شنطة المسوّق جاهزة بالكامل</strong><p style="font-size:13px;color:var(--muted);">بنسلمك فيديوهات الديمو والريلز والتصاميم والسكريبتات الجاهزة للـ 6 أنظمة.</p></div>
-                    <div class="spec-card"><div style="font-size:32px;">🛠️</div><strong style="color:#ffd166;display:block;margin:6px 0;">الدعم الفني علينا بالكامل</strong><p style="font-size:13px;color:var(--muted);">أنت بتجيب العميل وإحنا بنتولى التفعيل والتحديثات والدعم.</p></div>
-                    <div class="spec-card"><div style="font-size:32px;">🏅</div><strong style="color:#c06eff;display:block;margin:6px 0;">شهادة ترخيص رسمية للعميل</strong><p style="font-size:13px;color:var(--muted);">عميلك بيستلم شهادة ضمان رسمية ترفع مصداقيتك قدامه 100%.</p></div>
+                    <div class="spec-card"><div style="font-size:32px;">💰</div><strong style="color:#00f59b;display:block;margin:6px 0;">عمولات تعاقدية معتمدة</strong><p style="font-size:13px;color:var(--muted);">تُحدد نسبة العمولة وشروط الصرف رسمياً في عقد الشراكة بعد التحقق من إتمام البيع.</p></div>
+                    <div class="spec-card"><div style="font-size:32px;">🎟️</div><strong style="color:#c2410c;display:block;margin:6px 0;">كود تتبّع رسمي</strong><p style="font-size:13px;color:var(--muted);">يتم تخصيص كود تتبّع رسمي للشريك المعتمد وفق سياسة البرنامج عند الإطلاق.</p></div>
+                    <div class="spec-card"><div style="font-size:32px;">🎬</div><strong style="color:#00f2ff;display:block;margin:6px 0;">مواد تعريفية جاهزة</strong><p style="font-size:13px;color:var(--muted);">توفير عروض تعريفية رسمية محدثة للأنظمة المعتمدة.</p></div>
+                    <div class="spec-card"><div style="font-size:32px;">🛠️</div><strong style="color:#ffd166;display:block;margin:6px 0;">الدعم الفني عبر الفريق</strong><p style="font-size:13px;color:var(--muted);">يتولى فريق FOX Systems إجراءات التثبيت والدعم الفني وفق الباقة المتفق عليها.</p></div>
+                    <div class="spec-card"><div style="font-size:32px;">🏅</div><strong style="color:#c06eff;display:block;margin:6px 0;">شهادة ترخيص رسمية للعميل</strong><p style="font-size:13px;color:var(--muted);">ترخيص موقّع رقمياً (Ed25519) ومرتبط بجهاز العميل وفق شروط الاستخدام.</p></div>
                 </div>
             </div>
         </section>
@@ -93,25 +96,8 @@
 
     <script src="./fox-pages-shell.js"></script>
     <script>
-        const num = n => Number(n || 0).toLocaleString('en-US');
-        function calcPartner() {
-            const c = Number(document.getElementById('p-cnt').value);
-            const a = Number(document.getElementById('p-avg').value);
-            document.getElementById('p-cnt-lbl').textContent = `${c} ${c===1?'نسخة':'نسخ'} / شهر`;
-            document.getElementById('p-avg-lbl').textContent = `${num(a)} ج.م`;
-            document.getElementById('p-earn').textContent = `${num(Math.round(c * a * 0.25))} ج.م`;
-        }
-        function sendPartnerApp() {
-            const n = document.getElementById('pt-name').value.trim();
-            const ph = document.getElementById('pt-phone').value.trim();
-            const c = document.getElementById('pt-city').value.trim();
-            const code = (document.getElementById('pt-code')?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-            const r = document.getElementById('pt-role').value;
-            if (!n || !ph) return alert('اكتب اسمك ورقم الواتساب');
-            const msg = `السلام عليكم م/ السيد علام 🤝\nطلب انضمام كـ *موزع معتمد لـ FOX Systems*\n👤 الاسم: ${n}\n📱 الواتساب: ${ph}\n📍 المحافظة: ${c || '-'}\n💼 المجال: ${r}` + (code ? `\n🎟️ الكود المقترح: ${code}` : '');
-            window.open(`https://wa.me/201558565832?text=${encodeURIComponent(msg)}`, '_blank');
-        }
-        calcPartner();
+        function calcPartner() { return false; }
+        function sendPartnerApp() { return false; }
     </script>
   <script src="./lucide.min.js"></script>
   <script src="./fox-clean-ui.js"></script>

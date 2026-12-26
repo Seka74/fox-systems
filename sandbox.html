@@ -25,7 +25,7 @@
         <div id="fox-shared-header"></div>
         <section class="hero" style="padding:30px 0 14px;">
             <div class="container">
-                <div class="hero-badge">⚡ محاكاة حية فورية • بدون تحميل وبدون تسجيل!</div>
+                <div class="hero-badge">⚡ محاكاة حية سريعة • بدون تحميل وبدون تسجيل!</div>
                 <h1>جرّب كاشير <span>FOX Systems</span> دلوقتي من موبايلك!</h1>
                 <p>اضغط على الأصناف، اعمل خصم، اطبع معاينة فاتورة 80mm بالـ QR Code، وجرّب رادار كشف التلاعب في 10 ثواني!</p>
                 <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
@@ -63,12 +63,12 @@
                     </div>
                 </div>
 
-                <div class="prod-card" style="--c-acc:#ff7a18; margin-top:20px; text-align:center; padding:24px !important;">
+                <div class="prod-card" style="--c-acc:#c2410c; margin-top:20px; text-align:center; padding:24px !important;">
                     <h2 style="color:#fff;margin-bottom:6px;">عجبتك السلاسة والسرعة؟ دي 5% بس من قوة السيستم الحقيقي! 🔥</h2>
-                    <p style="color:#cbd5e1;font-size:14px;margin-bottom:14px;">حمّل النسخة الكاملة على كمبيوترك وجرّب كل مزايا الـ VIP مجاناً لمدة 24 ساعة!</p>
+                    <p style="color:#cbd5e1;font-size:14px;margin-bottom:14px;">الواجهة هنا عرض تعريفي تفاعلي فقط (وضع المراجعة) — تفاصيل النسخة الكاملة والباقات تُتاح بعد المراجعة والموافقة.</p>
                     <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-                        <a href="./index.html" class="btn-main btn-cyan">⬇️ تحميل التجربة المجانية 24 ساعة</a>
-                        <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85/%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D9%84%D8%A7%D9%85%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D8%AA%20%D8%A7%D9%84%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%20%D8%A7%D9%84%D9%84%D8%A7%D9%8A%D9%81%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B3%D8%AA%D9%85!" target="_blank" class="btn-main btn-orange">💬 تواصل واتساب: 01558565832</a>
+                        <a href="./index.html" class="btn-main btn-cyan">📋 استعراض الأنظمة (وضع المراجعة)</a>
+                        <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D8%A7%D9%85%20%D9%81%D9%82%D8%B7%20%D8%AD%D9%88%D9%84%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20%D9%88%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20FOX%20(%D8%A8%D8%AF%D9%88%D9%86%20%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D8%A1)" target="_blank" class="btn-main btn-orange">💬 تواصل واتساب: 01558565832</a>
                     </div>
                 </div>
             </div>
@@ -135,7 +135,7 @@
         function renderCart() {
             const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
             const disc = Math.min(sub, Math.max(0, Number(document.getElementById('sb-disc').value) || 0));
-            if (disc >= 50) document.getElementById('sb-radar').innerHTML = `<span style="color:#fbbf24;font-weight:900;">⚠️ تنبيه رادار التلاعب:</span> خصم مرتفع بقيمة (${disc} ج.م) — تم إرسال إشعار فوري لموبايل المدير!`;
+            if (disc >= 50) document.getElementById('sb-radar').innerHTML = `<span style="color:#fbbf24;font-weight:900;">⚠️ تنبيه رادار التلاعب:</span> خصم مرتفع بقيمة (${disc} ج.م) — تم إرسال إشعار سريع لموبايل المدير!`;
             document.getElementById('sb-cnt').textContent = cart.reduce((s, x) => s + x.qty, 0);
             document.getElementById('sb-tot').textContent = `${(sub - disc).toLocaleString('en-US')} ج.م`;
             document.getElementById('sb-cart').innerHTML = cart.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:#081022;border:1px solid rgba(255,255,255,0.08);gap:6px;"><span><strong>${x.name}</strong></span><span style="display:flex;align-items:center;gap:6px;"><button style="background:#1e293b;color:#fff;border:none;border-radius:6px;width:24px;height:24px;cursor:pointer;font-weight:900;" onclick="chgSb(${i},1)">+</button><strong>${x.qty}</strong><button style="background:#1e293b;color:#fff;border:none;border-radius:6px;width:24px;height:24px;cursor:pointer;font-weight:900;" onclick="chgSb(${i},-1)">−</button><strong style="color:#00f2ff;min-width:56px;text-align:left;">${x.price * x.qty} ج.م</strong><button style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:2px 7px;cursor:pointer;" onclick="delSb(${i})">✕</button></span></div>`).join('') || '<div style="text-align:center;color:#64748b;padding:24px;">اضغط على أي صنف على اليمين لتجربة سرعة الكاشير ⚡</div>';
@@ -147,7 +147,7 @@
             const disc = Math.min(sub, Math.max(0, Number(document.getElementById('sb-disc').value) || 0));
             const box = document.getElementById('sb-rec-box');
             box.classList.remove('hidden');
-            box.innerHTML = `<div class="sb-rec"><div style="text-align:center;border-bottom:1.5px dashed #333;padding-bottom:8px;margin-bottom:8px;"><strong>🦊 ${mode === 'pos' ? 'سوبر ماركت الفوكس' : 'فوكس لاونج كافيه'}</strong><div style="font-size:11px;">فاتورة ضريبية مبسّطة 80mm • FOX Systems</div></div>${cart.map(x => `<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;"><span>${x.name} × ${x.qty}</span><strong>${x.price * x.qty} ج.م</strong></div>`).join('')}${disc > 0 ? `<div style="display:flex;justify-content:space-between;font-size:12px;color:#b91c1c;"><span>خصم:</span><span>-${disc} ج.م</span></div>` : ''}<div style="border-top:1.5px dashed #333;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:900;font-size:15px;"><span>الإجمالي:</span><span>${sub - disc} ج.م</span></div><div style="text-align:center;margin-top:10px;">${LOCAL_QR_SVG}<div style="font-size:10px;color:#555;margin-top:3px;">امسح QR لتقييمنا على Google Maps ⭐</div></div></div>`;
+            box.innerHTML = `<div class="sb-rec"><div style="text-align:center;border-bottom:1.5px dashed #333;padding-bottom:8px;margin-bottom:8px;"><strong>🦊 ${mode === 'pos' ? 'سوبر ماركت الفوكس' : 'فوكس لاونج كافيه'}</strong><div style="font-size: 12px;">فاتورة ضريبية مبسّطة 80mm • FOX Systems</div></div>${cart.map(x => `<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;"><span>${x.name} × ${x.qty}</span><strong>${x.price * x.qty} ج.م</strong></div>`).join('')}${disc > 0 ? `<div style="display:flex;justify-content:space-between;font-size:12px;color:#b91c1c;"><span>خصم:</span><span>-${disc} ج.م</span></div>` : ''}<div style="border-top:1.5px dashed #333;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:900;font-size:15px;"><span>الإجمالي:</span><span>${sub - disc} ج.م</span></div><div style="text-align:center;margin-top:10px;">${LOCAL_QR_SVG}<div style="font-size: 12px;color:#555;margin-top:3px;">امسح QR لتقييمنا على Google Maps ⭐</div></div></div>`;
         }
         setMode('pos');
     </script>

@@ -9,8 +9,10 @@
     <link rel="stylesheet" href="./store-pro.css">
   <link rel="stylesheet" href="./fox-web-enterprise.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>html,body{max-width:100%;overflow-x:hidden;}</style>
 </head>
 <body>
+<div id="fox-review-mode-banner" dir="rtl" style="background:#78350f;color:#fef3c7;text-align:center;padding:10px 14px;font-size:13px;font-weight:700;">وضع المراجعة النهائية (Review Mode) — الطلب المباشر، الانضمام، المكافآت، وباقات الأجهزة معطّلة مؤقتاً. التواصل عبر واتساب للاستفسار العام فقط: 01558565832</div>
     <div class="fox-fixed-bg"><div class="fox-bg-halo"></div><img src="./assets/fox-logo.jpg" class="fox-bg-logo" alt="" onerror="this.style.display='none'"></div>
     <div class="page-wrap">
         <div id="fox-shared-header"></div>
@@ -35,7 +37,7 @@
                         <div id="biz-pills" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-bottom:14px;">
                             <button class="f-pill active" data-b="fox-pos" onclick="pickBiz(this)">🛒 سوبر ماركت / محل</button>
                             <button class="f-pill" data-b="fox-cafe" onclick="pickBiz(this)">☕ كافيه / مطعم</button>
-                            <button class="f-pill" data-b="fox-cyber" onclick="pickBiz(this)">🎮 بلايستيشن / سايبر</button>
+                            
                             <button class="f-pill" data-b="fox-mobile" onclick="pickBiz(this)">📱 موبايل / صيانة</button>
                             <button class="f-pill" data-b="fox-dental" onclick="pickBiz(this)">🦷 عيادة أسنان</button>
                         </div>
@@ -64,13 +66,13 @@
                     <!-- Interactive Savings Calculator -->
                     <div class="prod-card" style="--c-acc:#ffd166;">
                         <div style="font-size:12.5px; color:#ffd166; font-weight:900; margin-bottom:6px;">💰 حاسبة التوفير الحقيقية</div>
-                        <h2 style="font-family:var(--display); font-size:23px; margin-bottom:10px;">هتوفر كام مع FOX مدى الحياة؟</h2>
-                        <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">قارن بين أي سيستم بياخد اشتراك شهري متجدد وبين **FOX Systems** (دفع مرة واحدة مدى الحياة بدون تجديد):</p>
+                        <h2 style="font-family:var(--display); font-size:23px; margin-bottom:10px;">هتوفر كام مع FOX ترخيص دائم للجهاز الواحد وفق الشروط؟</h2>
+                        <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">قارن بين أي سيستم بياخد اشتراك شهري متجدد وبين **FOX Systems** (دفع مرة واحدة ترخيص دائم للجهاز الواحد وفق الشروط بدون تجديد):</p>
 
                         <div style="margin-bottom:16px;">
                             <label style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px;">
                                 <span>الاشتراك الشهري لسيستم تاني:</span>
-                                <strong id="c-m-lbl" style="color:#ff7a18; font-family:var(--mono);">800 ج.م / شهر</strong>
+                                <strong id="c-m-lbl" style="color:#c2410c; font-family:var(--mono);">800 ج.م / شهر</strong>
                             </label>
                             <input type="range" id="c-m" min="300" max="3000" step="50" value="800" style="width:100%; accent-color:#00f2ff;" oninput="calcSave()">
                         </div>
@@ -80,7 +82,7 @@
                                 <span>فترة المقارنة:</span>
                                 <strong id="c-y-lbl" style="color:#00f2ff; font-family:var(--mono);">3 سنوات</strong>
                             </label>
-                            <input type="range" id="c-y" min="1" max="5" step="1" value="3" style="width:100%; accent-color:#ff7a18;" oninput="calcSave()">
+                            <input type="range" id="c-y" min="1" max="5" step="1" value="3" style="width:100%; accent-color:#c2410c;" oninput="calcSave()">
                         </div>
 
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
@@ -99,26 +101,26 @@
                             <div style="height:10px; background:#1e293b; border-radius:99px; overflow:hidden;"><div id="c-bar" style="height:100%; width:86%; background:linear-gradient(90deg,#00f2ff,#00f59b); border-radius:99px; transition:width .25s;"></div></div>
                         </div>
 
-                        <a href="./index.html#systems" class="btn-main btn-orange" style="width:100%;">⚡ اختار سيستمك مدى الحياة الآن</a>
+                        <a href="./index.html#systems" class="btn-main btn-orange" style="width:100%;">⚡ اختار سيستمك ترخيص دائم للجهاز الواحد وفق الشروط الآن</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Next-Gen Paid Add-Ons Showcase (Free in 24h Demo!) -->
+        <!-- Next-Gen Paid Add-Ons Showcase (Free in مراجعة Demo!) -->
         <section class="sec">
             <div class="container">
                 <div class="sec-head">
                     <h2>إضافات الجيل الجديد الاختيارية <span>FOX Next-Gen Add-Ons</span></h2>
-                    <p>كلها مفتوحة مجاناً بالكامل في التجربة الـ 24 ساعة — وتقدر تختار منها اللي يناسب مشروعك وقت التفعيل!</p>
+                    <p>عرض إرشادي لمزايا الإضافات المتاحة ضمن الأنظمة (وضع المراجعة النهائية — بدون طلب أو تفعيل إلكتروني حالياً).</p>
                 </div>
                 <div class="specs-grid">
-                    <div class="spec-card"><div style="font-size:30px;">🧠</div><strong style="color:#00f2ff;display:block;margin:6px 0;">مستشار الأعمال الذكي AI</strong><p style="font-size:13px;color:var(--muted);">يكشف النواقص وساعة الذروة والأصناف الراكدة أوفلاين 100%.</p></div>
+                    <div class="spec-card"><div style="font-size:30px;">🧠</div><strong style="color:#00f2ff;display:block;margin:6px 0;">مستشار الأعمال الذكي AI</strong><p style="font-size:13px;color:var(--muted);">يكشف النواقص وساعة الذروة والأصناف الراكدة يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in).</p></div>
                     <div class="spec-card"><div style="font-size:30px;">🛡️</div><strong style="color:#ff5c7c;display:block;margin:6px 0;">رادار كشف السرقة</strong><p style="font-size:13px;color:var(--muted);">يرصد الحذف والإلغاء والخصومات وعجز الورديات باسم الموظف.</p></div>
                     <div class="spec-card"><div style="font-size:30px;">📱</div><strong style="color:#00f59b;display:block;margin:6px 0;">سكانر الباركود من الموبايل</strong><p style="font-size:13px;color:var(--muted);">حوّل موبايلك لمسدس باركود لاسلكي عبر الواي فاي بدون برامج.</p></div>
                     <div class="spec-card"><div style="font-size:30px;">🖥️</div><strong style="color:#c06eff;display:block;margin:6px 0;">شاشة العميل التانية</strong><p style="font-size:13px;color:var(--muted);">اعرض الأصناف والإجمالي أمام الزبون على أي موبايل أو تابلت قديم.</p></div>
                     <div class="spec-card"><div style="font-size:30px;">🍽️</div><strong style="color:#ffd166;display:block;margin:6px 0;">منيو QR الرقمي المجاني</strong><p style="font-size:13px;color:var(--muted);">منيو تفاعلي بالأسعار على كل ترابيزة في الكافيه متحدث لحظياً.</p></div>
-                    <div class="spec-card"><div style="font-size:30px;">⏰</div><strong style="color:#ff7a18;display:block;margin:6px 0;">عروض Happy Hour تلقائية</strong><p style="font-size:13px;color:var(--muted);">خصومات مجدولة أوتوماتيك في الساعات الهادية لتنشيط المبيعات.</p></div>
+                    <div class="spec-card"><div style="font-size:30px;">⏰</div><strong style="color:#c2410c;display:block;margin:6px 0;">عروض Happy Hour تلقائية</strong><p style="font-size:13px;color:var(--muted);">خصومات مجدولة أوتوماتيك في الساعات الهادية لتنشيط المبيعات.</p></div>
                 </div>
             </div>
         </section>
@@ -143,15 +145,15 @@
             const sys = (window.FOX_CATALOG?.liveSystems || []).find(s => s.id === chosenBiz) || { title: chosenBiz, prices: { basic: 3000, pro: 4000, vip: 5000 }, downloadPage: './index.html#systems' };
             const price = sys.prices?.[tier] || 4000;
             const tierLbl = { basic: '🥉 Basic الأساسية', pro: '⚡ Pro الاحترافية (LAN + Drive)', vip: '👑 VIP الشاملة (FOX Live كل 5 ثواني)' }[tier];
-            const wa = `https://wa.me/201558565832?text=${encodeURIComponent(`السلام عليكم م/ السيد علام، الأداة الذكية رشحتلي سيستم ${sys.title} — باقة ${tier.toUpperCase()} (${num(price)} ج.م) وأرغب في التجربة والتفعيل!`)}`;
+            const wa = 'https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D8%A7%D9%85%20%D9%81%D9%82%D8%B7%20%D8%AD%D9%88%D9%84%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20FOX%20Systems%20(%D8%A8%D8%AF%D9%88%D9%86%20%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D8%A1)';
             const box = document.getElementById('qz-res');
             box.innerHTML = `
                 <div style="font-size:12.5px;color:#a7f3d0;font-weight:800;">✅ أنسب اختيار لمشروعك:</div>
                 <div style="font-size:20px;font-weight:900;color:#fff;margin:4px 0;">${sys.title}</div>
-                <div style="font-size:14px;color:#ffd166;font-weight:800;">${tierLbl} — السعر: <span style="font-family:var(--mono);color:#00f59b;">${num(price)} ج.م</span> (مدى الحياة)</div>
+                <div style="font-size:14px;color:#ffd166;font-weight:800;">${tierLbl} — السعر: <span style="font-family:var(--mono);color:#00f59b;">${num(price)} ج.م</span> (ترخيص دائم للجهاز الواحد وفق الشروط)</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-                    <a href="${wa}" target="_blank" class="btn-main btn-wa" style="flex:1;padding:9px;font-size:13px;">💬 اطلب عبر واتساب</a>
-                    <a href="${sys.downloadPage}" target="_blank" class="btn-main btn-cyan" style="flex:1;padding:9px;font-size:13px;">⬇️ تجربة مجانية 24h</a>
+                    <button type="button" disabled aria-disabled="true" class="btn-main" style="flex:1;padding:9px;font-size:13px;background:#1e293b;color:#94a3b8;cursor:not-allowed;opacity:.75;">الطلب والتفعيل معطّلان في وضع المراجعة</button><a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D8%A7%D9%85%20%D9%81%D9%82%D8%B7%20%D8%AD%D9%88%D9%84%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20FOX%20Systems%20(%D8%A8%D8%AF%D9%88%D9%86%20%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D8%A1)" target="_blank" rel="noopener" class="btn-main btn-wa" style="flex:1;padding:9px;font-size:13px;">💬 واتساب (استفسار عام فقط)</a>
+                    <a href="${sys.downloadPage}" target="_blank" class="btn-main btn-cyan" style="flex:1;padding:9px;font-size:13px;">⬇️ عرض تعريفي (وضع المراجعة) مراجعة</a>
                 </div>`;
             box.classList.remove('hidden');
         }

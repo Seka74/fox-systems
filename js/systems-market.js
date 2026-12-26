@@ -1,15 +1,16 @@
 /**
  * FOX Systems Store — Marketplace & Direct License Activation Engine v7.0
- * 20 Offline Systems + Xprinter Hardware + Receipt Upload Payment -> Firebase Firestore
+ * Published Offline Systems + Xprinter Hardware + Receipt Upload Payment -> Firebase Firestore
  */
 (function () {
   'use strict';
+  const REVIEW_MODE = true;
 
   const CAT = window.FOX_CATALOG || { liveSystems: [], hardwareItems: [], coupons: [] };
+  const pubList = () => (CAT.getPublishedSystems ? CAT.getPublishedSystems() : pubList().filter(s => s.published === true));
   const FB_BASE = 'https://firestore.googleapis.com/v1/projects/fox-systems-store/databases/(default)/documents';
   const WA_SALES = '201558565832';
-  const VFCASH_NUM = '01055376782';
-  const INSTAPAY_URL = 'https://ipn.eg/S/elsayed_allam_699/instapay/1aoivT';
+  /* deferred payments */
 
   const MEDICAL_IDS = new Set(['fox-dental', 'fox-clinic', 'fox-pharmacy', 'fox-lab', 'fox-optical', 'fox-vet']);
 
@@ -48,8 +49,8 @@
   function saveCart() {
     localStorage.setItem('fox_sys_cart_v7', JSON.stringify(state.cart));
     const cnt = state.cart.reduce((a, b) => a + b.qty, 0);
-    $('cartBadge').textContent = cnt;
-    $('cartHeadCount').textContent = cnt;
+    if ($('cartBadge')) $('cartBadge').textContent = cnt;
+    if ($('cartHeadCount')) $('cartHeadCount').textContent = cnt;
   }
 
   function calcCart() {
@@ -63,18 +64,29 @@
     return { sub, disc, total: Math.max(0, sub - disc) };
   }
 
+  const normAr = s => String(s || '').toLowerCase()
+    .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+    .replace(/[\u064B-\u065F]/g, '').trim();
+
+  function matchesQuery(s, q) {
+    const nq = normAr(q);
+    if (!nq) return true;
+    const hay = normAr(`${s.title || ''} ${s.subtitle || ''} ${s.desc || ''} ${(s.features || []).join(' ')}`);
+    if (hay.includes(nq)) return true;
+    // Handle common Arabic singular/plural stems (e.g. صيدليه -> صيدلي)
+    const stem = nq.length >= 4 && nq.endsWith('ه') ? nq.slice(0, -1) : nq;
+    return stem.length >= 3 && hay.includes(stem);
+  }
+
   function renderSystems() {
-    let list = [...(CAT.liveSystems || [])];
+    const pubSystems = (CAT.getPublishedSystems ? CAT.getPublishedSystems() : pubList().filter(s => s.published === true));
+    let list = [...pubSystems];
     if (state.cat !== 'all') list = list.filter(s => sysSector(s) === state.cat);
     if (state.q.trim()) {
-      const q = state.q.trim().toLowerCase();
-      list = list.filter(s =>
-        (s.title || '').toLowerCase().includes(q) ||
-        (s.subtitle || '').toLowerCase().includes(q) ||
-        (s.desc || '').toLowerCase().includes(q)
-      );
+      list = list.filter(s => matchesQuery(s, state.q));
     }
-    $('sysCountLabel').innerHTML = `عرض <strong class="num">${list.length}</strong> من <strong class="num">${(CAT.liveSystems || []).length}</strong> نظام`;
+    $('sysCountLabel').innerHTML = `عرض <strong class="num">${list.length}</strong> من <strong class="num" data-fox-sys-count>${pubSystems.length}</strong> أنظمة متاحة`;
+    if (CAT.syncDynamicCounts) CAT.syncDynamicCounts(document);
 
     $('systemsGrid').innerHTML = list.map(s => {
       const t = state.cardTiers[s.id] || state.globalTier;
@@ -82,13 +94,14 @@
       const oldPrice = s.oldPrices?.[t] || 0;
       const disc = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
       return `
-        <article class="sys-card" style="--card-accent:${s.accent || '#F97316'}">
+        <article class="sys-card" style="--card-accent:${s.accent || '#C2410C'}">
           <div class="sys-thumb" onclick="FOX_SYS.openDetail('${s.id}')">
             <img src="${cardImg(s)}" alt="${s.title}" loading="lazy" onerror="this.src='./assets/fox-cover.jpg'" />
-            <span class="sys-badge">${s.badge || 'مدى الحياة'}</span>
+            <span class="sys-badge">${s.badge || 'ترخيص دائم للجهاز الواحد وفق الشروط'}</span>
             ${disc > 0 ? `<span class="sys-disc num">-${disc}%</span>` : ''}
           </div>
           <div class="sys-body">
+            <div class="fox-review-pill" style="font-size:12px;font-weight:800;color:#fbbf24;margin-bottom:4px;">حالة التحميل: وضع المراجعة</div>
             <h3 class="sys-title" onclick="FOX_SYS.openDetail('${s.id}')">${s.title}</h3>
             <div class="sys-sub">${s.subtitle}</div>
             <ul class="sys-feats">
@@ -102,9 +115,8 @@
               ${oldPrice > price ? `<span class="price-old num">${fmt(oldPrice)} ج.م</span>` : ''}
             </div>
             <div style="display:flex;gap:7px;margin-top:auto">
-              <button type="button" class="btn btn-primary" style="flex:1;padding:8px 10px;font-size:12.5px" onclick="FOX_SYS.buyNow('${s.id}')">تفعيل الآن</button>
-              <button type="button" class="btn btn-ghost" style="padding:8px 10px;font-size:12px" onclick="FOX_SYS.addSystem('${s.id}')">للسلة</button>
-              <a class="btn btn-ghost" style="padding:8px 10px;font-size:12px" href="${s.downloadPage}" target="_blank">تحميل 24h</a>
+              <button type="button" class="btn btn-primary" style="flex:1;padding:8px 10px;font-size:12.5px" onclick="FOX_SYS.openDetail('${s.id}')">التفاصيل والباقات</button>
+              <a class="btn btn-ghost" style="padding:8px 10px;font-size:12px" href="https://wa.me/${WA_SALES}?text=${encodeURIComponent(s.waText || ('استفسار عن ' + s.title))}" target="_blank" rel="noopener">استفسار عام (واتساب)</a>
             </div>
           </div>
         </article>
@@ -113,11 +125,12 @@
   }
 
   function renderHardware() {
+    if (REVIEW_MODE || !$('hardwareGrid')) return;
     $('hardwareGrid').innerHTML = (CAT.hardwareItems || []).map(h => `
       <div class="hw-card">
         <img src="${h.imageUrl}" alt="${h.name}" onerror="this.src='./assets/fox-logo.jpg'" />
         <div style="flex:1">
-          <div style="font-size:11px;font-weight:700;color:var(--trust);margin-bottom:3px">${h.badge}</div>
+          <div style="font-size: 12px;font-weight:700;color:var(--trust);margin-bottom:3px">${h.badge}</div>
           <h4 style="font-size:14.5px;font-weight:800;margin-bottom:4px">${h.name}</h4>
           <p style="font-size:12px;color:var(--text-muted);margin-bottom:9px">${h.specs}</p>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -134,9 +147,8 @@
     const clean = q.trim().toLowerCase();
     if (!clean) { box.classList.remove('open'); return; }
     const cat = $('searchCat').value;
-    const matches = (CAT.liveSystems || []).filter(s =>
-      (cat === 'all' || sysSector(s) === cat) &&
-      ((s.title || '').toLowerCase().includes(clean) || (s.subtitle || '').toLowerCase().includes(clean) || (s.desc || '').toLowerCase().includes(clean))
+    const matches = pubList().filter(s =>
+      (cat === 'all' || sysSector(s) === cat) && matchesQuery(s, q)
     ).slice(0, 5);
     if (!matches.length) {
       box.innerHTML = `<div style="padding:12px 14px;font-size:13px;color:var(--text-muted)">لا توجد نتائج لـ "${q}"</div>`;
@@ -147,7 +159,7 @@
         <img src="${cardImg(s)}" alt="${s.title}" onerror="this.src='./assets/fox-logo.jpg'" />
         <div style="flex:1">
           <div style="font-size:13px;font-weight:700">${s.title}</div>
-          <div style="font-size:11.5px;color:var(--text-muted)">${s.subtitle}</div>
+          <div style="font-size: 12px;color:var(--text-muted)">${s.subtitle}</div>
         </div>
         <strong class="num" style="color:var(--accent);font-size:13.5px">${fmt(s.prices?.pro || 3000)} ج.م</strong>
       </div>
@@ -164,10 +176,10 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)">
           <div style="flex:1">
             <div style="font-size:13.5px;font-weight:700">${it.name}</div>
-            <div style="font-size:11.5px;color:var(--text-muted)">${it.meta || ''}</div>
+            <div style="font-size: 12px;color:var(--text-muted)">${it.meta || ''}</div>
             <div class="num" style="font-size:13.5px;font-weight:800;color:var(--accent);margin-top:2px">${fmt(it.price)} ج.م × ${it.qty}</div>
           </div>
-          <button type="button" class="btn btn-ghost" style="padding:4px 9px;font-size:11.5px;color:var(--danger)" onclick="FOX_SYS.removeCart(${idx})">حذف</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 9px;font-size: 12px;color:var(--danger)" onclick="FOX_SYS.removeCart(${idx})">حذف</button>
         </div>
       `).join('');
     }
@@ -176,7 +188,7 @@
   }
 
   function openDetail(id) {
-    const s = (CAT.liveSystems || []).find(x => x.id === id);
+    const s = pubList().find(x => x.id === id);
     if (!s) return;
     const t = state.cardTiers[s.id] || state.globalTier;
     const price = s.prices?.[t] || 3000;
@@ -197,7 +209,7 @@
           <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${s.title}</h2>
           <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">${s.desc}</p>
           <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px">
-            <div style="font-size:12px;color:var(--text-muted);margin-bottom:3px">سعر الترخيص مدى الحياة (باقة ${t.toUpperCase()}):</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:3px">سعر الترخيص دائم للجهاز الواحد وفق الشروط (باقة ${t.toUpperCase()}):</div>
             <strong class="num" style="font-size:24px;color:var(--accent)">${fmt(price)} ج.م</strong>
             <span style="font-size:12px;color:var(--trust);margin-right:8px;font-weight:700">بدون اشتراكات شهرية</span>
           </div>
@@ -205,8 +217,8 @@
             ${(s.features || []).map(f => `<li>${f}</li>`).join('')}
           </ul>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn btn-primary" style="flex:1;padding:11px" onclick="FOX_SYS.buyNow('${s.id}')">شراء وتفعيل الترخيص الآن</button>
-            <a class="btn btn-ghost" style="padding:11px 14px" href="${s.downloadPage}" target="_blank">تحميل تجربة 24 ساعة</a>
+            <a class="btn btn-primary" style="flex:1;padding:11px;text-align:center" href="https://wa.me/${WA_SALES}?text=${encodeURIComponent(s.waText || ('استفسار عن ' + s.title))}" target="_blank" rel="noopener">تواصل واتساب (استفسار عام فقط)</a>
+            <a class="btn btn-ghost" style="padding:11px 14px" href="${s.downloadPage}" target="_blank" rel="noopener">${(s.downloadPage || '').startsWith('https://') ? 'تحميل النسخة التجريبية (.exe)' : 'صفحة بيانات النظام'}</a>
           </div>
         </div>
       </div>
@@ -215,11 +227,12 @@
   }
 
   function openActivationModal() {
+    if (REVIEW_MODE) { toast('الدفع ورفع الإيصالات معطّلان مؤقتاً في وضع المراجعة — تواصل عبر واتساب'); return; }
     closeAll();
     if (!state.cart.length) {
       // Pre-select FOX POS Pro if user clicked direct activation without adding to cart
-      const pos = (CAT.liveSystems || [])[0];
-      if (pos) state.cart.push({ id: pos.id, name: `${pos.title} (باقة PRO)`, meta: 'ترخيص مدى الحياة', price: pos.prices.pro, qty: 1 });
+      const pos = pubList()[0];
+      if (pos) state.cart.push({ id: pos.id, name: `${pos.title} (باقة PRO)`, meta: 'ترخيص دائم للجهاز الواحد وفق الشروط', price: pos.prices.pro, qty: 1 });
       saveCart();
       renderCart();
     }
@@ -260,7 +273,7 @@
   }
 
   function closeAll() {
-    ['cartDrawerBg', 'detailModalBg', 'actModalBg', 'trackModalBg'].forEach(id => $(id).classList.remove('open'));
+    ['cartDrawerBg', 'detailModalBg', 'actModalBg', 'trackModalBg'].forEach(id => { if ($(id)) $(id).classList.remove('open'); });
   }
 
   function bindEvents() {
@@ -272,12 +285,12 @@
       localStorage.setItem('fox_sys_theme_v8', next);
     });
 
-    $('cartOpenBtn').addEventListener('click', () => { renderCart(); $('cartDrawerBg').classList.add('open'); });
-    $('directActBtn').addEventListener('click', openActivationModal);
-    $('trackLicBtn').addEventListener('click', () => $('trackModalBg').classList.add('open'));
+    if ($('cartOpenBtn')) $('cartOpenBtn').addEventListener('click', () => { renderCart(); $('cartDrawerBg').classList.add('open'); });
+    if ($('directActBtn')) $('directActBtn').addEventListener('click', openActivationModal);
+    if ($('trackLicBtn')) $('trackLicBtn').addEventListener('click', () => $('trackModalBg').classList.add('open'));
 
     ['cartDrawerBg', 'detailModalBg', 'actModalBg', 'trackModalBg'].forEach(id => {
-      $(id).addEventListener('click', e => { if (e.target === $(id)) closeAll(); });
+      if ($(id)) $(id).addEventListener('click', e => { if (e.target === $(id)) closeAll(); });
     });
 
     document.querySelectorAll('#deptNav .dept-link[data-cat]').forEach(btn => {
@@ -325,12 +338,13 @@
     });
 
     $('applyCouponBtn').addEventListener('click', () => {
+      if (REVIEW_MODE) { state.coupon = null; $('couponMsg').style.color = '#fbbf24'; $('couponMsg').textContent = 'الكوبونات وأكواد الإحالة معطّلة مؤقتاً في وضع المراجعة'; return; }
       const code = $('couponInput').value.trim().toUpperCase();
       const found = (CAT.coupons || []).find(c => c.code === code && c.active !== false);
       if (!found) {
         state.coupon = null;
         $('couponMsg').style.color = 'var(--danger)';
-        $('couponMsg').textContent = 'كود الخصم غير صحيح (جرب FOX20 أو VIP500)';
+        $('couponMsg').textContent = 'كود الخصم غير صالح';
       } else {
         state.coupon = found;
         $('couponMsg').style.color = 'var(--trust)';
@@ -345,17 +359,11 @@
         el.classList.add('active');
         state.payMethod = el.dataset.pay;
         const box = $('actPayBox');
-        if (state.payMethod === 'vfcash') {
-          box.innerHTML = `<span>حول المبلغ على رقم فودافون كاش: <strong class="num">${VFCASH_NUM}</strong></span>
-            <button type="button" class="btn btn-ghost" style="padding:5px 10px;font-size:12px" onclick="FOX_SYS.copyText('${VFCASH_NUM}','تم نسخ رقم فودافون كاش')">نسخ الرقم</button>`;
-        } else {
-          box.innerHTML = `<span>حول فوري عبر رابط إنستا باي الرسمي (IPN)</span>
-            <a class="btn btn-primary" style="padding:5px 12px;font-size:12px" href="${INSTAPAY_URL}" target="_blank">فتح رابط إنستا باي</a>`;
-        }
+        if (box) box.innerHTML = '<span>طرق الدفع مؤجلة ومقفولة مؤقتاً بقرار الإدارة لحين اعتماد بوابة دفع مناسبة.</span>';
       });
     });
 
-    $('actReceiptFile').addEventListener('change', async e => {
+    if ($('actReceiptFile')) $('actReceiptFile').addEventListener('change', async e => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
@@ -368,8 +376,10 @@
       }
     });
 
-    $('actForm').addEventListener('submit', async e => {
+    if ($('actForm')) $('actForm').addEventListener('submit', async e => {
       e.preventDefault();
+      if (REVIEW_MODE) { toast('نموذج الدفع ورفع الإيصال معطّل في وضع المراجعة'); return; }
+      if (REVIEW_MODE) { toast('نموذج الدفع ورفع الإيصال معطّل في وضع المراجعة'); return; }
       if (!state.receiptDataUrl) {
         toast('يرجى رفع صورة إيصال التحويل أولاً');
         return;
@@ -440,7 +450,7 @@
       }
     });
 
-    $('trackSearchBtn').addEventListener('click', async () => {
+    if ($('trackSearchBtn')) $('trackSearchBtn').addEventListener('click', async () => {
       const code = $('trackCodeInput').value.trim().toUpperCase();
       if (!code) return;
       $('trackResult').textContent = 'جاري الاستعلام من السحابة...';
@@ -469,22 +479,28 @@
     closeAll,
     setCardTier(id, tier) { state.cardTiers[id] = tier; renderSystems(); },
     addSystem(id) {
-      const s = (CAT.liveSystems || []).find(x => x.id === id);
+      if (REVIEW_MODE) { toast('البيع المباشر معطّل في وضع المراجعة — تواصل عبر واتساب'); return; }
+      if (REVIEW_MODE) { toast('البيع المباشر معطّل في وضع المراجعة — تواصل عبر واتساب'); return; }
+      const s = pubList().find(x => x.id === id);
       if (!s) return;
       const t = state.cardTiers[s.id] || state.globalTier;
-      state.cart.push({ id: s.id + '-' + t, name: `${s.title} (${t.toUpperCase()})`, meta: 'ترخيص مدى الحياة', price: s.prices[t], qty: 1 });
+      state.cart.push({ id: s.id + '-' + t, name: `${s.title} (${t.toUpperCase()})`, meta: 'ترخيص دائم للجهاز الواحد وفق الشروط', price: s.prices[t], qty: 1 });
       saveCart(); renderCart();
       toast(`تمت إضافة ${s.title} (${t.toUpperCase()}) للسلة`);
     },
     buyNow(id) {
-      const s = (CAT.liveSystems || []).find(x => x.id === id);
+      if (REVIEW_MODE) { toast('الدفع الإلكتروني معطّل في وضع المراجعة — تواصل عبر واتساب'); return; }
+      if (REVIEW_MODE) { toast('الدفع الإلكتروني معطّل في وضع المراجعة — تواصل عبر واتساب'); return; }
+      const s = pubList().find(x => x.id === id);
       if (!s) return;
       const t = state.cardTiers[s.id] || state.globalTier;
-      state.cart = [{ id: s.id + '-' + t, name: `${s.title} (${t.toUpperCase()})`, meta: 'ترخيص مدى الحياة', price: s.prices[t], qty: 1 }];
+      state.cart = [{ id: s.id + '-' + t, name: `${s.title} (${t.toUpperCase()})`, meta: 'ترخيص دائم للجهاز الواحد وفق الشروط', price: s.prices[t], qty: 1 }];
       saveCart(); renderCart();
       openActivationModal();
     },
     addHardware(id) {
+      if (REVIEW_MODE) { toast('بيع الهاردوير معطّل في وضع المراجعة'); return; }
+      if (REVIEW_MODE) { toast('بيع الهاردوير معطّل في وضع المراجعة'); return; }
       const h = (CAT.hardwareItems || []).find(x => x.id === id);
       if (!h) return;
       state.cart.push({ id: h.id, name: h.name, meta: 'هاردوير Xprinter', price: h.price, qty: 1 });
@@ -492,12 +508,14 @@
       toast(`تمت إضافة ${h.name} للسلة`);
     },
     addHardwareBundle() {
+      if (REVIEW_MODE) { toast('باقة الأجهزة معطّلة في وضع المراجعة'); return; }
+      if (REVIEW_MODE) { toast('باقة الأجهزة معطّلة في وضع المراجعة'); return; }
       state.cart.push({ id: 'hw-bundle-200', name: 'باقة طابعتين Xprinter (233B + 80T) — خصم 200 ج.م + شحن مجاني', meta: 'عرض الباقة الشاملة', price: 4600, qty: 1 });
       saveCart(); renderCart();
       $('cartDrawerBg').classList.add('open');
     },
     removeCart(idx) { state.cart.splice(idx, 1); saveCart(); renderCart(); },
-    copyCoupon(code) { navigator.clipboard?.writeText(code).catch(() => {}); $('couponInput').value = code; toast(`تم نسخ كود الخصم ${code}`); },
+    copyCoupon(code) { /* FIX_COPY_COUPON_REVIEW_GUARD */ if (REVIEW_MODE) { toast('الكوبونات معطّلة في وضع المراجعة'); return; } navigator.clipboard?.writeText(code).catch(() => {}); $('couponInput').value = code; toast(`تم نسخ كود الخصم ${code}`); },
     copyText(txt, msg) { navigator.clipboard?.writeText(txt).catch(() => {}); toast(msg); }
   };
 

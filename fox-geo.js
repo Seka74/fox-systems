@@ -11,13 +11,13 @@
             code: 'EG', flag: '🇪🇬', nameAr: 'مصر', nameEn: 'Egypt',
             currency: 'ج.م', currencyCode: 'EGP', rate: 1, roundTo: 50,
             dialect: 'eg', lang: 'ar', dir: 'rtl',
-            compliance: '⚡ النسخة المصرية — أوفلاين 100% + ترخيص مدى الحياة بدون اشتراكات شهرية',
-            cardTag: '🇪🇬 متوافق مع السوق المصري (إنستاباي • فودافون كاش)',
+            compliance: '⚡ النسخة المصرية — يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) + ترخيص ترخيص دائم للجهاز الواحد وفق الشروط بدون اشتراكات شهرية',
+            cardTag: '🇪🇬 متوافق مع السوق المصري (طرق الدفع مؤجلة لحين اعتماد البوابة)',
             payments: [
-                'إنستاباي (InstaPay — 01558565832)',
-                'فودافون كاش (01558565832)',
+                'طرق الدفع الإلكترونية مؤجلة لحين اعتماد البوابة (01558565832)',
+                'طرق الدفع مؤجلة لحين اعتماد البوابة',
                 'تحويل بنكي مباشر',
-                'Airtm (دفع إلكتروني فوري)',
+                'Airtm (دفع إلكتروني)',
             ],
             monthlyComp: 750,
         },
@@ -28,7 +28,7 @@
             compliance: '✅ النسخة السعودية الرسمية — تدعم ضريبة 15% + QR فاتورة زاتكا (ZATCA) + مدى',
             cardTag: '🇸🇦 النسخة السعودية (ZATCA QR + ضريبة 15%)',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 299,
@@ -37,10 +37,10 @@
             code: 'AE', flag: '🇦🇪', nameAr: 'الإمارات العربية المتحدة', nameEn: 'UAE',
             currency: 'د.إ', currencyCode: 'AED', rate: 0.40, roundTo: 50,
             dialect: 'gulf', lang: 'ar', dir: 'rtl',
-            compliance: '✅ النسخة الإماراتية — متوافقة مع ضريبة القيمة المضافة VAT 5% والعمل أوفلاين 100%',
+            compliance: '✅ النسخة الإماراتية — متوافقة مع ضريبة القيمة المضافة VAT 5% والعمل يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in)',
             cardTag: '🇦🇪 النسخة الإماراتية (VAT 5% + سحابة لايف)',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 290,
@@ -49,10 +49,10 @@
             code: 'KW', flag: '🇰🇼', nameAr: 'الكويت', nameEn: 'Kuwait',
             currency: 'د.ك', currencyCode: 'KWD', rate: 0.036, roundTo: 5,
             dialect: 'gulf', lang: 'ar', dir: 'rtl',
-            compliance: '✅ النسخة الكويتية — تدعم KNET وضريبة 0% + ترخيص دائم مدى الحياة',
+            compliance: '✅ النسخة الكويتية — تدعم KNET وضريبة 0% + ترخيص دائم ترخيص دائم للجهاز الواحد وفق الشروط',
             cardTag: '🇰🇼 النسخة الكويتية (KNET + ضريبة 0%)',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 25,
@@ -61,10 +61,10 @@
             code: 'QA', flag: '🇶🇦', nameAr: 'قطر', nameEn: 'Qatar',
             currency: 'ر.ق', currencyCode: 'QAR', rate: 0.40, roundTo: 50,
             dialect: 'gulf', lang: 'ar', dir: 'rtl',
-            compliance: '✅ النسخة القطرية — ترخيص دائم مدى الحياة بدون اشتراكات شهرية',
+            compliance: '✅ النسخة القطرية — ترخيص دائم ترخيص دائم للجهاز الواحد وفق الشروط بدون اشتراكات شهرية',
             cardTag: '🇶🇦 النسخة القطرية (أوفلاين + متابعة الجوال)',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 290,
@@ -73,10 +73,10 @@
             code: 'OM', flag: '🇴🇲', nameAr: 'سلطنة عُمان', nameEn: 'Oman',
             currency: 'ر.ع', currencyCode: 'OMR', rate: 0.042, roundTo: 5,
             dialect: 'gulf', lang: 'ar', dir: 'rtl',
-            compliance: '✅ النسخة العُمانية — ضريبة VAT 5% اختيارية + ترخيص دائم مدى الحياة',
+            compliance: '✅ النسخة العُمانية — ضريبة VAT 5% اختيارية + ترخيص دائم ترخيص دائم للجهاز الواحد وفق الشروط',
             cardTag: '🇴🇲 النسخة العُمانية (VAT 5% + أوفلاين)',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 30,
@@ -85,10 +85,10 @@
             code: 'BH', flag: '🇧🇭', nameAr: 'البحرين', nameEn: 'Bahrain',
             currency: 'د.ب', currencyCode: 'BHD', rate: 0.040, roundTo: 5,
             dialect: 'gulf', lang: 'ar', dir: 'rtl',
-            compliance: '✅ النسخة البحرينية — ترخيص دائم مدى الحياة + متابعة الجوال لايف',
+            compliance: '✅ النسخة البحرينية — ترخيص دائم ترخيص دائم للجهاز الواحد وفق الشروط + متابعة الجوال لايف',
             cardTag: '🇧🇭 النسخة البحرينية (VAT 10% + أوفلاين)',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 30,
@@ -97,10 +97,10 @@
             code: 'IQ', flag: '🇮🇶', nameAr: 'العراق', nameEn: 'Iraq',
             currency: '$', currencyCode: 'USD', rate: 0.075, roundTo: 10,
             dialect: 'arab', lang: 'ar', dir: 'rtl',
-            compliance: '✅ النسخة العراقية — يعمل أوفلاين 100% حتى عند انقطاع الإنترنت والكهرباء + ترخيص دائم',
-            cardTag: '🇮🇶 النسخة العراقية (أوفلاين 100% • دينار/دولار)',
+            compliance: '✅ النسخة العراقية — يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) حتى عند انقطاع الإنترنت والكهرباء + ترخيص دائم',
+            cardTag: '🇮🇶 النسخة العراقية (يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) • دينار/دولار)',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 60,
@@ -109,10 +109,10 @@
             code: 'JO', flag: '🇯🇴', nameAr: 'الأردن', nameEn: 'Jordan',
             currency: '$', currencyCode: 'USD', rate: 0.080, roundTo: 10,
             dialect: 'arab', lang: 'ar', dir: 'rtl',
-            compliance: '✅ النسخة الأردنية — تدعم الدينار الأردني و CliQ + ترخيص دائم مدى الحياة',
+            compliance: '✅ النسخة الأردنية — تدعم الدينار الأردني و CliQ + ترخيص دائم ترخيص دائم للجهاز الواحد وفق الشروط',
             cardTag: '🇯🇴 النسخة الأردنية (JOD • CliQ • أوفلاين)',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 65,
@@ -121,10 +121,10 @@
             code: 'LY', flag: '🇱🇾', nameAr: 'ليبيا', nameEn: 'Libya',
             currency: '$', currencyCode: 'USD', rate: 0.072, roundTo: 10,
             dialect: 'arab', lang: 'ar', dir: 'rtl',
-            compliance: '✅ النسخة الليبية — يعمل أوفلاين 100% بدون إنترنت وبترخيص دائم مدى الحياة',
-            cardTag: '🇱🇾 النسخة الليبية (أوفلاين 100% • دينار ليبي)',
+            compliance: '✅ النسخة الليبية — يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) بدون إنترنت وبترخيص دائم ترخيص دائم للجهاز الواحد وفق الشروط',
+            cardTag: '🇱🇾 النسخة الليبية (يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) • دينار ليبي)',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 55,
@@ -133,10 +133,10 @@
             code: 'ARAB', flag: '🌍', nameAr: 'الدول العربية', nameEn: 'Arab World',
             currency: '$', currencyCode: 'USD', rate: 0.068, roundTo: 10,
             dialect: 'arab', lang: 'ar', dir: 'rtl',
-            compliance: '✅ النسخة العربية الدولية — أوفلاين 100% + اختيار عملة بلدك + ترخيص دائم',
-            cardTag: '🌍 النسخة العربية الدولية (أوفلاين 100%)',
+            compliance: '✅ النسخة العربية الدولية — يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) + اختيار عملة بلدك + ترخيص دائم',
+            cardTag: '🌍 النسخة العربية الدولية (يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in))',
             payments: [
-                'Airtm (دفع دولي فوري)',
+                'Airtm (دفع دولي)',
                 'تحويل بنكي دولي (SWIFT / IBAN)',
             ],
             monthlyComp: 55,
@@ -145,7 +145,7 @@
             code: 'GLOBAL', flag: '🌐', nameAr: 'العالم (النسخة الدولية)', nameEn: 'International',
             currency: '$', currencyCode: 'USD', rate: 0.095, roundTo: 10,
             dialect: 'en', lang: 'en', dir: 'ltr',
-            compliance: '✅ Global Edition — 100% Offline Desktop + Live Mobile Control (Lifetime License)',
+            compliance: '✅ Global Edition — يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) Desktop + Live Mobile Control (Lifetime License)',
             cardTag: '🌐 Global Edition (Multi-Currency + VAT Ready)',
             payments: [
                 'Airtm (Instant Global Payment)',
@@ -156,7 +156,7 @@
     };
 
     const ARAB_CODES = new Set(['EG','SA','AE','KW','QA','OM','BH','IQ','JO','LY','YE','SD','DZ','MA','TN','PS','LB','SY','MR','SO','DJ','KM']);
-    const VPN_ISP_RE = /nordvpn|expressvpn|surfshark|mullvad|proton|cyberghost|windscribe|private internet|pia|digitalocean|amazon|aws|google cloud|hetzner|ovh|linode|vultr|cloudflare warp|m247|datacamp|leaseweb|choopa|scaleway|contabo|tor exit/i;
+    const VPN_ISP_RE = /nordvpn|expressvpn|surfshark|mullvad|proton|cyberghost|windscribe|private internet|pia|digitalocean|المتاجر الكبرى|aws|google cloud|hetzner|ovh|linode|vultr|cloudflare warp|m247|datacamp|leaseweb|choopa|scaleway|contabo|tor exit/i;
 
     const EN_SYSTEMS = {
         'fox-pos':    { title: 'FOX POS — ERP Edition', subtitle: 'Complete Retail, Inventory & Accounting System', desc: 'For supermarkets, retail stores, clothing shops, and wholesale businesses.' },
@@ -171,7 +171,7 @@
         'fox-pos':    { subtitle: 'نظام نقاط البيع والمخزون والمحاسبة الشامل (ضريبي)', desc: 'للأسواق المركزية، التموينات، محلات التجزئة والجملة — يدعم الضريبة والباركود.' },
         'fox-cafe':   { subtitle: 'نظام إدارة المقاهي والمطاعم والمطبخ السحابي', desc: 'للمقاهي والمطاعم والطلبات الخارجية والتوصيل مع خصم الخامات آلياً.' },
         'fox-cyber':  { subtitle: 'نظام إدارة صالات الألعاب والبلايستيشن واللاونج', desc: 'لصالات PS5 و PC وغرف VIP والبلياردو مع بوفيه مدمج ومحافظ عملاء.' },
-        'fox-mobile': { subtitle: 'نظام محلات الجوالات ومراكز الصيانة بالـ IMEI', desc: 'بيع الأجهزة والإكسسوارات وتذاكر الصيانة مع تنبيهات واتساب فورية للعميل.' },
+        'fox-mobile': { subtitle: 'نظام محلات الجوالات ومراكز الصيانة بالـ IMEI', desc: 'بيع الأجهزة والإكسسوارات وتذاكر الصيانة مع تنبيهات واتساب سريعة للعميل.' },
         'fox-dental': { subtitle: 'نظام إدارة عيادات ومراكز طب الأسنان المتكامل', desc: 'خريطة 32 سن تفاعلية، خطط العلاج والأقساط، المختبرات، وأرشيف الأشعة.' },
         'fox-gym':    { subtitle: 'نظام إدارة الأندية الرياضية واللياقة البدنية', desc: 'بوابة دخول QR، إدارة الاشتراكات والتجميد، المدربين والعمولات، وبار المكملات.' },
     };
@@ -436,20 +436,20 @@
             if (p.dialect === 'gulf') {
                 return {
                     badge: p.compliance,
-                    h1: `متجر <span>FOX Systems</span> الرسمي — ${p.flag} ${p.nameAr}<br>أنظمة نقاط بيع وإدارة أعمال بترخيص دائم مدى الحياة`,
-                    p: 'للتموينات والأسواق، المقاهي والمطاعم، صالات الألعاب، محلات الجوالات، عيادات الأسنان، والأندية الرياضية — اختر بين <strong>Basic</strong> أو <strong>Pro</strong> أو <strong>VIP</strong> وجرّب مجاناً 24 ساعة قبل الدفع!',
+                    h1: `متجر <span>FOX Systems</span> الرسمي — ${p.flag} ${p.nameAr}<br>أنظمة نقاط بيع وإدارة أعمال بترخيص دائم ترخيص دائم للجهاز الواحد وفق الشروط`,
+                    p: 'للتموينات والأسواق، المقاهي والمطاعم، صالات الألعاب، محلات الجوالات، عيادات الأسنان، والأندية الرياضية — اختر بين <strong>Basic</strong> أو <strong>Pro</strong> أو <strong>VIP</strong> وجرّب ضمن الباقة وضع المراجعة قبل الدفع!',
                     cta1: '⚡ تصفح الأنظمة والأسعار الآن',
-                    cta2: '🧮 حاسبة الأسعار الفورية',
+                    cta2: '🧮 حاسبة الأسعار السريعة',
                     cta3: '🎮 جرّب الكاشير لايف الآن',
                 };
             }
             if (p.dialect === 'arab') {
                 return {
                     badge: p.compliance,
-                    h1: `متجر <span>FOX Systems</span> الرسمي — ${p.flag} ${state.countryName || p.nameAr}<br>أنظمة كاشير وإدارة أعمال أوفلاين 100% بترخيص دائم`,
-                    p: 'للمحلات والسوبر ماركت، المطاعم والكافيهات، البلايستيشن، الموبايلات، عيادات الأسنان، والجيم — بدون اشتراكات شهرية وبأسعار مخصصة لبلدك مع تجربة مجانية 24 ساعة!',
+                    h1: `متجر <span>FOX Systems</span> الرسمي — ${p.flag} ${state.countryName || p.nameAr}<br>أنظمة كاشير وإدارة أعمال يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) بترخيص دائم`,
+                    p: 'للمحلات والسوبر ماركت، المطاعم والكافيهات، البلايستيشن، الموبايلات، عيادات الأسنان، والجيم — بدون اشتراكات شهرية وبأسعار مخصصة لبلدك مع عرض تعريفي (وضع المراجعة)!',
                     cta1: '⚡ تصفح الأنظمة والأسعار الآن',
-                    cta2: '🧮 حاسبة الأسعار الفورية',
+                    cta2: '🧮 حاسبة الأسعار السريعة',
                     cta3: '🎮 جرّب الكاشير لايف الآن',
                 };
             }

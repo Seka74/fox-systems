@@ -9,8 +9,10 @@
     <link rel="stylesheet" href="./store-pro.css">
   <link rel="stylesheet" href="./fox-web-enterprise.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>html,body{max-width:100%;overflow-x:hidden;}</style>
 </head>
 <body>
+<div id="fox-review-mode-banner" dir="rtl" style="background:#78350f;color:#fef3c7;text-align:center;padding:10px 14px;font-size:13px;font-weight:700;">وضع المراجعة النهائية (Review Mode) — الطلب المباشر، الانضمام، المكافآت، وباقات الأجهزة معطّلة مؤقتاً. التواصل عبر واتساب للاستفسار العام فقط: 01558565832</div>
     <div class="fox-fixed-bg"><div class="fox-bg-halo"></div><img src="./assets/fox-logo.jpg" class="fox-bg-logo" alt="" onerror="this.style.display='none'"></div>
     <div class="page-wrap">
         <div id="fox-shared-header"></div>
@@ -54,7 +56,7 @@
                 </div>
                 <div id="faq-list"></div>
                 <div style="text-align:center; margin-top:22px;">
-                    <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85/%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D9%84%D8%A7%D9%85%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%86%D9%8A%D8%A9" target="_blank" class="btn-main btn-wa">💬 عندك سؤال تاني؟ تواصل مع الدعم الفني فوراً (01558565832)</a>
+                    <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D8%A7%D9%85%20%D9%81%D9%82%D8%B7%20%D8%AD%D9%88%D9%84%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20FOX%20Systems%20(%D8%A8%D8%AF%D9%88%D9%86%20%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D8%A1)" target="_blank" rel="noopener" class="btn-main btn-wa">💬 واتساب (استفسار عام فقط)</a>
                 </div>
             </div>
         </section>
@@ -80,18 +82,18 @@
     <script>
         const DEFAULT_VIDS = [
             { cat: 'طابعات وإعداد', key: 'طابعات', title: 'إزاي تعرّف طابعة الفواتير 80mm وتطبع أول فاتورة في دقيقتين', desc: 'شرح عملي لتوصيل الطابعة الحرارية وضبط مقاس الورق واللوجو بدون أي أخطاء.', youtubeUrl: '' },
-            { cat: 'باركود وسكانر', key: 'باركود', title: 'إزاي تطبع استيكر باركود حقيقي وتستخدم موبايلك كمسدس باركود مجاناً', desc: 'توليد استيكر الباركود القياسي + تشغيل FOX Phone Scanner على الواي فاي.', youtubeUrl: '' },
+            { cat: 'باركود وسكانر', key: 'باركود', title: 'إزاي تطبع استيكر باركود حقيقي وتستخدم موبايلك كمسدس باركود ضمن الباقة', desc: 'توليد استيكر الباركود القياسي + تشغيل FOX Phone Scanner على الواي فاي.', youtubeUrl: '' },
             { cat: 'FOX Live', key: 'لايف', title: 'إزاي تربط موبايلك بتطبيق FOX Live وتثبته على الشاشة الرئيسية', desc: 'خطوات تفعيل المزامنة كل 5 ثواني ومراقبة المبيعات والخزنة من أي مكان.', youtubeUrl: '' },
-            { cat: 'النسخ الاحتياطي', key: 'نسخ', title: 'إزاي تأمّن بياناتك على Google Drive وتسترجعها لو الويندوز وقع', desc: 'حماية 100% لقواعد البيانات مع نسخ يومي على D: وجوجل درايف وتليجرام.', youtubeUrl: '' },
-            { cat: 'الأمان والتفعيل', key: 'أمان', title: 'إزاي تفعّل نسختك مدى الحياة أو ترقّي باقتك وتفتح إضافات Next-Gen', desc: 'نسخ كود الجهاز FOX-XXXX-XXXX وتفعيل الباقة والإضافات في 30 ثانية.', youtubeUrl: '' },
+            { cat: 'النسخ الاحتياطي', key: 'نسخ', title: 'إزاي تأمّن بياناتك على Google Drive وتسترجعها لو الويندوز وقع', desc: 'حماية بالكامل لقواعد البيانات مع نسخ يومي على D: وجوجل درايف وتليجرام.', youtubeUrl: '' },
+            { cat: 'الأمان والتفعيل', key: 'أمان', title: 'إزاي تفعّل نسختك ترخيص دائم للجهاز الواحد وفق الشروط أو ترقّي باقتك وتفتح إضافات Next-Gen', desc: 'نسخ كود الجهاز FOX-XXXX-XXXX وتفعيل الباقة والإضافات في 30 ثانية.', youtubeUrl: '' },
             { cat: 'الأمان والتفعيل', key: 'أمان', title: 'إزاي تستخدم رادار كشف السرقة ومستشار الأعمال الذكي أوفلاين', desc: 'مراقبة الخصومات والحذف وعجز الورديات واكتشاف النواقص وساعة الذروة.', youtubeUrl: '' },
         ];
         const FAQS = [
-            ['هل السيستم بيحتاج إنترنت عشان يشتغل؟', 'لاء نهائياً! كل أنظمة FOX شغالة أوفلاين 100% بسرعة صاروخية على جهازك حتى لو الإنترنت قاطع. النت بتحتاجه فقط لو مفعّل باقة VIP وعايز تتابع من الموبايل لايف.'],
-            ['هل فيه اشتراك شهري أو سنوي؟', 'لاء! كل الباقات (Basic / Pro / VIP) دفع مرة واحدة مدى الحياة بدون أي اشتراكات متجددة.'],
-            ['إزاي أجرّب السيستم قبل ما أدفع جنيه؟', 'تقدر تحمّل أي سيستم من الصفحة الرئيسية وتجرّبه على جهازك مجاناً لمدة 24 ساعة بكل مزايا الـ VIP والإضافات المتقدمة مفتوحة بالكامل!'],
+            ['هل السيستم بيحتاج إنترنت عشان يشتغل؟', 'لاء نهائياً! كل أنظمة FOX شغالة يعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) بسرعة صاروخية على جهازك حتى لو الإنترنت قاطع. النت بتحتاجه فقط لو مفعّل باقة VIP وعايز تتابع من الموبايل لايف.'],
+            ['هل فيه اشتراك شهري أو سنوي؟', 'لاء! كل الباقات (Basic / Pro / VIP) دفع مرة واحدة ترخيص دائم للجهاز الواحد وفق الشروط بدون أي اشتراكات متجددة.'],
+            ['إزاي أجرّب السيستم قبل ما أدفع جنيه؟', 'تقدر تستعرض مواصفات الأنظمة المتاحة من الصفحة الرئيسية وتجرّب العرض التعريفي التفاعلي في وضع المراجعة — وأي تجربة فعلية أو تحميل يتاح فقط بعد المراجعة والموافقة.'],
             ['لو نزلت ويندوز جديد أو غيرت الجهاز بياناتي بتضيع؟', 'لاء، تقدر تاخد نسخة احتياطية بضغطة زر على بارتشن D: أو Google Drive أو Telegram وتسترجعها في ثانيتين.'],
-            ['إيه الطابعات والمسدسات اللي السيستم بيدعمها؟', 'بيدعم كل الطابعات الحرارية 80mm و 58mm وطابعات الباركود Xprinter و Zebra و A4 وكل قوارئ الباركود USB واللاسلكي + موبايلك كقارئ باركود مجاناً!'],
+            ['إيه الطابعات والمسدسات اللي السيستم بيدعمها؟', 'بيدعم كل الطابعات الحرارية 80mm و 58mm وطابعات الباركود Xprinter و Zebra و A4 وكل قوارئ الباركود USB واللاسلكي + موبايلك كقارئ باركود ضمن الباقة!'],
         ];
 
         let vids = JSON.parse(localStorage.getItem('fox_academy_videos') || 'null') || DEFAULT_VIDS;
@@ -126,7 +128,7 @@
         }
 
         function openAcVideo(id, title) {
-            if (!id) { window.open(`https://wa.me/201558565832?text=${encodeURIComponent('السلام عليكم م/ السيد علام، محتاج مساعدة بخصوص: ' + title)}`, '_blank'); return; }
+            if (!id) { window.open('https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D8%A7%D9%85%20%D9%81%D9%82%D8%B7%20%D8%AD%D9%88%D9%84%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20FOX%20Systems%20(%D8%A8%D8%AF%D9%88%D9%86%20%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D8%A1)', '_blank'); return; }
             document.getElementById('ac-mod-title').textContent = '🎓 ' + title;
             document.getElementById('ac-mod-body').innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&autoplay=1" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
             document.getElementById('ac-modal').classList.remove('hidden');

@@ -1,7 +1,7 @@
 /* ==========================================================================
    FOX Systems & Agency — Unified Flagship Editorial Theme v6.0
    Typography: Alexandria (Display) + IBM Plex Sans Arabic (Body) + Plus Jakarta Sans (Numbers)
-   Refined Graphite (#0E1117) • FOX Vermilion (#D9480F) • Trust Emerald (#047857)
+   Refined Graphite (#0E1117) • FOX Vermilion (#C2410C) • Trust Emerald (#047857)
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
@@ -13,7 +13,7 @@
   --border-strong: #D1D5DB !important;
   --text: #111827 !important;
   --text-muted: #4B5563 !important;
-  --accent: #D9480F !important;
+  --accent: #C2410C !important;
   --accent-hover: #B83B0B !important;
   --teal: #047857 !important;
   --success: #047857 !important;
@@ -29,7 +29,7 @@
   --text: #F8FAFC !important;
   --text-muted: #94A3B8 !important;
   --accent: #E8590C !important;
-  --accent-hover: #D9480F !important;
+  --accent-hover: #C2410C !important;
   --teal: #10B981 !important;
   --success: #10B981 !important;
 }

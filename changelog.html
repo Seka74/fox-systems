@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سجل التغييرات ورابط التحميل الثابت — FOX Systems</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./fox-pro-theme.css">
+<style>
+  .ch-wrap{max-width:920px;margin:28px auto;padding:0 16px}
+  .ch-card{background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.2);border-radius:16px;padding:22px;margin-bottom:16px}
+  .ch-h{color:#f8fafc;margin:0 0 10px;font-size:21px}
+  .ch-p{color:#cbd5e1;font-size:14px;line-height:1.75;margin:6px 0}
+  .ch-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#7c2d12;color:#ffedd5}
+  .ch-btn{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:#334155;color:#cbd5e1;font-weight:700;text-decoration:none;cursor:not-allowed}
+  code{background:#1e293b;padding:2px 6px;border-radius:6px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="ch-wrap">
+  <div class="ch-card">
+    <h1 class="ch-h" style="font-size:26px;color:#fb923c">سجل التغييرات ورابط التحميل الثابت — FOX Systems</h1>
+    <p class="ch-p">هذه الصفحة مجهّزة محلياً لقناة التحديثات الرسمية للأنظمة الخمسة المعتمدة (<code>POS / Cafe / Dental / Mobile / Clinic</code>). رابط التحميل العام مجمّد حالياً لحين قرار النشر الصريح.</p>
+    <p class="ch-p"><a href="./index.html" style="color:#38bdf8;font-weight:700">← العودة للصفحة الرئيسية</a> • <a href="./status.html" style="color:#38bdf8;font-weight:700">حالة الأنظمة والدعم</a></p>
+  </div>
+
+  <div class="ch-card">
+    <h2 class="ch-h">رابط التحميل الثابت — FOX POS (الإطلاق التدريجي الأول)</h2>
+    <span class="ch-pill">وضع المراجعة المحلي — التحميل العام موقوف حتى قرار النشر</span>
+    <p class="ch-p"><strong>الإصدار المرشح للبايلوت:</strong> <code>v4.0.0 (Local Pilot)</code></p>
+    <p class="ch-p"><strong>الحجم الموثّق:</strong> <code>30.13 MB</code> | <strong>التحقق:</strong> <code>SHA-256</code> مرفق مع الحزمة المحلية (يُنشَر الرابط الثابت فور موافقة الإدارة).</p>
+    <a href="#review-mode" class="ch-btn" aria-disabled="true" onclick="return false;">التحميل العام متوقف لحين قرار النشر (#review-mode)</a>
+  </div>
+
+  <div class="ch-card">
+    <h2 class="ch-h">سجل التغييرات — v4.0.0 (FOX POS) / v2.0.0 (باقي الأربعة)</h2>
+    <ul class="ch-p">
+      <li><strong>الأمان والترخيص:</strong> تفعيل توقيع Ed25519 v2 فقط، فرض تغيير كلمة مرور المدير أول دخول، وتحديث التحقق إلى scrypt.</li>
+      <li><strong>الدقة المحاسبية:</strong> حساب الضرائب والخصومات والمرتجعات والدفع المقسّم من السيرفر، ومنع التكرار بـ idempotency دائم، وحماية رصيد الخزنة.</li>
+      <li><strong>الصلاحيات والورديات:</strong> فصل كامل لصلاحيات الكاشير، ومعالج إغلاق وردية من 3 خطوات مع ترحيل العهدة.</li>
+      <li><strong>الأمان عند التحديث:</strong> نسخ احتياطي تلقائي لقاعدة البيانات قبل أي ترقية، مع خطة رجوع فوري موثّقة بالبصمة.</li>
+    </ul>
+  </div>
+
+  <div class="ch-card">
+    <h2 class="ch-h">ملاحظة الدفع والتفعيل</h2>
+    <p class="ch-p">الدفع الإلكتروني الآلي مقفول حالياً (<code>saleEnabled: false</code>). يتم التفعيل يدوياً بعد المراجعة البشرية عبر واتساب الدعم الرسمي: <strong>01558565832</strong> (ساعات العمل: 10 صباحاً – 10 مساءً).</p>
+  </div>
+</div>
+</body>
+</html>

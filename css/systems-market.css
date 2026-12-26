@@ -16,7 +16,7 @@
   --border-strong: #CBD5E1;
   --text: #0F172A;
   --text-muted: #475569;
-  --accent: #D9480F;
+  --accent: #C2410C;
   --accent-hover: #B83B0B;
   --accent-soft: #FFF3ED;
   --indigo: #1E40AF;
@@ -62,8 +62,8 @@ h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', s
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; flex-shrink: 0; }
 .brand img { width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); object-fit: cover; }
 .brand-title { font-size: 19px; font-weight: 800; line-height: 1.05; }
-.brand-title span { color: #F97316; }
-.brand-sub { font-size: 10.5px; color: #94A3B8; }
+.brand-title span { color: #C2410C; }
+.brand-sub { font-size: 12px; color: #94A3B8; }
 
 .mega-search { flex: 1; min-width: 240px; position: relative; display: flex; background: #fff; border-radius: 8px; border: 2px solid transparent; }
 .mega-search:focus-within { border-color: var(--accent); }
@@ -80,7 +80,7 @@ h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', s
 .hdr-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.11); color: #F8FAFC; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; transition: all .15s; }
 .hdr-btn:hover { background: rgba(255,255,255,.12); }
 .hdr-btn.cart { background: var(--accent); border-color: var(--accent); color: #fff; }
-.hdr-badge { background: #fff; color: var(--accent); font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
+.hdr-badge { background: #fff; color: var(--accent); font-size: 12px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
 
 .mp-subnav { background: var(--subnav-bg); border-top: 1px solid rgba(255,255,255,.06); }
 .mp-subnav-inner { display: flex; align-items: center; gap: 4px; overflow-x: auto; padding: 7px 0; }
@@ -102,7 +102,7 @@ h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', s
 .hero-main p { font-size: 14.5px; color: #CBD5E1; max-width: 600px; margin-bottom: 20px; line-height: 1.7; }
 .hero-kpis { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
 .hero-kpi strong { display: block; font-size: 20px; font-weight: 800; color: #fff; }
-.hero-kpi span { font-size: 11.5px; color: #94A3B8; }
+.hero-kpi span { font-size: 12px; color: #94A3B8; }
 
 .hero-side { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; }
 .side-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm); }
@@ -113,7 +113,7 @@ h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', s
 .trust-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 13px 15px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-sm); }
 .trust-ic { width: 38px; height: 38px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .trust-pill strong { display: block; font-size: 13px; font-weight: 700; }
-.trust-pill span { font-size: 11.5px; color: var(--text-muted); }
+.trust-pill span { font-size: 12px; color: var(--text-muted); }
 
 /* Catalog Layout */
 .mp-layout { display: grid; grid-template-columns: 256px 1fr; gap: 20px; padding-bottom: 44px; }
@@ -134,7 +134,7 @@ h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', s
 
 /* System Card — Tactile Signature Per-System Accent Hover Glow */
 .sys-card {
-  --card-accent: #F97316;
+  --card-accent: #C2410C;
   position: relative;
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
   overflow: hidden; display: flex; flex-direction: column;
@@ -160,8 +160,8 @@ h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', s
 .sys-thumb { position: relative; aspect-ratio: 16 / 10; background: #0E1117; overflow: hidden; cursor: pointer; }
 .sys-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
 .sys-card:hover .sys-thumb img { transform: scale(1.05); }
-.sys-badge { position: absolute; top: 10px; right: 10px; z-index: 3; background: rgba(14,17,23,.88); color: #F8FAFC; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--card-accent) 45%, rgba(255,255,255,.15)); }
-.sys-disc { position: absolute; top: 10px; left: 10px; z-index: 3; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.sys-badge { position: absolute; top: 10px; right: 10px; z-index: 3; background: rgba(14,17,23,.88); color: #F8FAFC; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--card-accent) 45%, rgba(255,255,255,.15)); }
+.sys-disc { position: absolute; top: 10px; left: 10px; z-index: 3; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
 .sys-body { position: relative; z-index: 2; padding: 16px; display: flex; flex-direction: column; flex: 1; }
 .sys-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; cursor: pointer; transition: color .18s; }
 .sys-card:hover .sys-title { color: var(--card-accent); }
@@ -170,7 +170,7 @@ h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', s
 .sys-feats li { display: flex; gap: 6px; align-items: flex-start; }
 .sys-feats li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--card-accent); margin-top: 7px; flex-shrink: 0; }
 .sys-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 12px; }
-.t-chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); padding: 6px 4px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center; transition: all .15s; }
+.t-chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); padding: 6px 4px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center; transition: all .15s; }
 .t-chip.active { border-color: var(--card-accent); background: color-mix(in srgb, var(--card-accent) 16%, transparent); color: var(--card-accent); }
 .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
 .price-now { font-size: 22px; font-weight: 800; color: var(--text); }
