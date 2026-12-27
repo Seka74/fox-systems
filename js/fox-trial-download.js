@@ -1,5 +1,5 @@
 /* FOX Systems & FOX Agency — Direct 5-System Trial Download & Per-Visitor Dedicated Code Engine
- * Strict Scope: 5 Published Systems ONLY (POS v4.0.0, Cafe/Dental/Mobile/Clinic v2.0.0).
+ * Strict Scope: 5 Published Systems ONLY (POS v4.1.0, Cafe/Dental/Mobile/Clinic v2.1.0 (7-Day Trial)).
  * Payment & Coupons remain explicitly locked (saleEnabled: false). */
 (function () {
   'use strict';
@@ -14,50 +14,50 @@
       codeKey: 'POS',
       name: 'FOX POS — ERP Edition',
       sector: 'المحلات والسوبر ماركت والتجزئة',
-      version: 'v4.0.0',
-      size: '30.13 MB',
-      sha256: 'B39AFC3F3D88B44E01F5BAD8DAFC4E959D92AB1A8A187F14FDB1D128111CF676',
-      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.0.0/FOX_POS_Setup_v4.0.0.exe'
+      version: 'v4.1.0',
+      size: '23.73 MB',
+      sha256: '0875A48479998A812859F2C854FE04EC7E8F8E9F32124B5AA7A7CACBF13A42A7',
+      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.1.0/FOX_POS_Setup_v4.1.0.exe'
     },
     {
       id: 'fox-cafe',
       codeKey: 'CAFE',
       name: 'FOX Cafe & Restaurant',
       sector: 'الكافيهات والمطاعم',
-      version: 'v2.0.0',
-      size: '30.11 MB',
-      sha256: '95BAA632521AD9A567B3F95F29213E9222CA3C8A7840E6BB18770CA067BFE815',
-      url: 'https://github.com/Seka74/fox-cafe/releases/download/v2.0.0/FOX_Cafe_Setup_v2.0.0.exe'
+      version: 'v2.1.0',
+      size: '23.72 MB',
+      sha256: '555CAD135CC63DD48DEA7D9CF44600BBD91C89ADA4B9FFD380B1E56C5613BD71',
+      url: 'https://github.com/Seka74/fox-cafe/releases/download/v2.1.0/FOX_Cafe_Setup_v2.1.0.exe'
     },
     {
       id: 'fox-dental',
       codeKey: 'DENTAL',
       name: 'FOX Dental Clinic & Center',
       sector: 'عيادات ومراكز الأسنان',
-      version: 'v2.0.0',
-      size: '30.11 MB',
-      sha256: '693AC1B93C99436063B1DAD2D75F78DCA2C8ACFCCDA4E7603970E0899F96B516',
-      url: 'https://github.com/Seka74/fox-dental/releases/download/v2.0.0/FOX_Dental_Setup_v2.0.0.exe'
+      version: 'v2.1.0',
+      size: '23.72 MB',
+      sha256: 'A553561A2BE31F686AF85FB3D6D85802FC2367DD25F7EFFC44DC0880081D4A34',
+      url: 'https://github.com/Seka74/fox-dental/releases/download/v2.1.0/FOX_Dental_Setup_v2.1.0.exe'
     },
     {
       id: 'fox-mobile',
       codeKey: 'MOBILE',
       name: 'FOX Mobile & Maintenance',
       sector: 'محلات الموبايل ومراكز الصيانة',
-      version: 'v2.0.0',
-      size: '30.11 MB',
-      sha256: 'C0012E502A76D9849B4B6DD2C1DDF8D9FE8B66FE4683663142CBBC9478CF5B11',
-      url: 'https://github.com/Seka74/fox-mobile/releases/download/v2.0.0/FOX_Mobile_Setup_v2.0.0.exe'
+      version: 'v2.1.0',
+      size: '23.71 MB',
+      sha256: '1F971B10276ABDD2FB5AA0F42EFB1DCF8EE5DA72BD44932E352859AA03F74F5A',
+      url: 'https://github.com/Seka74/fox-mobile/releases/download/v2.1.0/FOX_Mobile_Setup_v2.1.0.exe'
     },
     {
       id: 'fox-clinic',
       codeKey: 'CLINIC',
       name: 'FOX Clinic & Medical Center',
       sector: 'العيادات والمراكز الطبية',
-      version: 'v2.0.0',
-      size: '30.09 MB',
-      sha256: '69511FC4779B0A37D7548C19951B3B35231781FC2BCF0F41D869CE0B4F7CBFA6',
-      url: 'https://github.com/Seka74/fox-clinic/releases/download/v2.0.0/FOX_Clinic_Setup_v2.0.0.exe'
+      version: 'v2.1.0',
+      size: '23.7 MB',
+      sha256: '5A0254222D4497902C8AF0A6F329FC1E3E49C8B97F6C9D93F41486561C6E1F26',
+      url: 'https://github.com/Seka74/fox-clinic/releases/download/v2.1.0/FOX_Clinic_Setup_v2.1.0.exe'
     }
   ];
 
@@ -173,7 +173,7 @@
       '    <div><span style="font-size:11.5px;font-weight:800;color:#34d399;background:rgba(16,185,129,.15);padding:3px 9px;border-radius:999px">النسخة التجريبية الرسمية • ' + sys.version + '</span><h3 style="margin:6px 0 0;font-size:18px">' + sys.name + '</h3></div>',
       '    <button type="button" id="foxTrialCloseBtn" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:700">إغلاق</button>',
       '  </div>',
-      '  <p style="font-size:13px;color:#cbd5e1;line-height:1.7;margin:0">تم تخصيص كود تجربة فريد لمتصفحك ولهذا النظام. احتفظ بالكود لتوثيق تجربتك أو عند التواصل للدعم الفني.</p>',
+      '  <p style="font-size:13px;color:#cbd5e1;line-height:1.7;margin:0">تم تخصيص كود متابعة تجريبي فريد لمتصفحك لتوثيق تجربتك عبر واتساب. <strong>ملاحظة:</strong> النسخة التجريبية (.exe) تعمل لمدة <strong>7 أيام مجاناً من أول تشغيل</strong>، وتقدر تدخل كود الزائر المخصص لك داخل شاشة التفعيل بالبرنامج لتوثيق وتفعيل التجربة الـ7 أيام فوراً.</p>',
       '  <div class="fox-trial-code-box">',
       '    <div style="font-size:12px;color:#94a3b8">كود التجربة المخصص لك (' + sys.codeKey + '):</div>',
       '    <code class="fox-trial-code-val" id="foxTrialCodeText">' + code + '</code>',
