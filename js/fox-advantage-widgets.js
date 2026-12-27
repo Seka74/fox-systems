@@ -7,52 +7,52 @@
     {
       key: 'POS',
       name: 'FOX POS — ERP Edition',
-      version: 'v4.0.0',
-      size: '30.13 MB',
-      date: '2026-12-26',
-      sha256: 'B39AFC3F3D88B44E01F5BAD8DAFC4E959D92AB1A8A187F14FDB1D128111CF676',
-      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.0.0/FOX_POS_Setup_v4.0.0.exe',
-      notes: 'واجهة موحدة v5.0، تكييف موبايل كامل، معالج وردية 3 خطوات، سجل تدقيق، وفحص جاهزية الطابعة والباركود.'
+      version: 'v4.1.0',
+      size: '23.73 MB',
+      date: '2026-12-27',
+      sha256: '0875A48479998A812859F2C854FE04EC7E8F8E9F32124B5AA7A7CACBF13A42A7',
+      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.1.0/FOX_POS_Setup_v4.1.0.exe',
+      notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (دفع يدوي، إكسيل عربي، نسخ واسترجاع، صلاحيات مدير).'
     },
     {
       key: 'Cafe',
       name: 'FOX Cafe & Restaurant',
-      version: 'v2.0.0',
-      size: '30.11 MB',
-      date: '2026-12-26',
-      sha256: '95BAA632521AD9A567B3F95F29213E9222CA3C8A7840E6BB18770CA067BFE815',
-      url: 'https://github.com/Seka74/fox-cafe/releases/download/v2.0.0/FOX_Cafe_Setup_v2.0.0.exe',
-      notes: 'حماية شيكات الترابيزات من التداخل، ترحيل عهدة منضبط، وتباين أزرار داكن مطابق لمعيار AA.'
+      version: 'v2.1.0',
+      size: '23.72 MB',
+      date: '2026-12-27',
+      sha256: '555CAD135CC63DD48DEA7D9CF44600BBD91C89ADA4B9FFD380B1E56C5613BD71',
+      url: 'https://github.com/Seka74/fox-cafe/releases/download/v2.1.0/FOX_Cafe_Setup_v2.1.0.exe',
+      notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (تقسيم شيك، نقل ترابيزة، دفع يدوي، إكسيل عربي).'
     },
     {
       key: 'Dental',
       name: 'FOX Dental Clinic & Center',
-      version: 'v2.0.0',
-      size: '30.11 MB',
-      date: '2026-12-26',
-      sha256: '693AC1B93C99436063B1DAD2D75F78DCA2C8ACFCCDA4E7603970E0899F96B516',
-      url: 'https://github.com/Seka74/fox-dental/releases/download/v2.0.0/FOX_Dental_Setup_v2.0.0.exe',
-      notes: 'حماية عمولات الأطباء وتسويات المعمل، تقارير متوازنة، وواجهة موحدة متوافقة مع الشاشات الصغيرة.'
+      version: 'v2.1.0',
+      size: '23.72 MB',
+      date: '2026-12-27',
+      sha256: 'A553561A2BE31F686AF85FB3D6D85802FC2367DD25F7EFFC44DC0880081D4A34',
+      url: 'https://github.com/Seka74/fox-dental/releases/download/v2.1.0/FOX_Dental_Setup_v2.1.0.exe',
+      notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (منع تعارض كرسي، أقساط، معمل، دفع يدوي، إكسيل عربي).'
     },
     {
       key: 'Mobile',
       name: 'FOX Mobile & Maintenance',
-      version: 'v2.0.0',
-      size: '30.11 MB',
-      date: '2026-12-26',
-      sha256: 'C0012E502A76D9849B4B6DD2C1DDF8D9FE8B66FE4683663142CBBC9478CF5B11',
-      url: 'https://github.com/Seka74/fox-mobile/releases/download/v2.0.0/FOX_Mobile_Setup_v2.0.0.exe',
-      notes: 'حساب صافي ربح الموبايلات بالتكلفة الفعلية، ربط مرتجع الآجل بالتحصيلات، وتمرير منظم لجدول التذاكر.'
+      version: 'v2.1.0',
+      size: '23.71 MB',
+      date: '2026-12-27',
+      sha256: '1F971B10276ABDD2FB5AA0F42EFB1DCF8EE5DA72BD44932E352859AA03F74F5A',
+      url: 'https://github.com/Seka74/fox-mobile/releases/download/v2.1.0/FOX_Mobile_Setup_v2.1.0.exe',
+      notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (منع بيع سيريال IMEI مرتين، تذكرة صيانة، دفع يدوي).'
     },
     {
       key: 'Clinic',
       name: 'FOX Clinic & Medical Center',
-      version: 'v2.0.0',
-      size: '30.09 MB',
-      date: '2026-12-26',
-      sha256: '69511FC4779B0A37D7548C19951B3B35231781FC2BCF0F41D869CE0B4F7CBFA6',
-      url: 'https://github.com/Seka74/fox-clinic/releases/download/v2.0.0/FOX_Clinic_Setup_v2.0.0.exe',
-      notes: 'تحصيل مرتبط بمعرّف الكشف، منع التكرار عبر قاعدة البيانات، وواجهة إقفال وردية موحدة.'
+      version: 'v2.1.0',
+      size: '23.70 MB',
+      date: '2026-12-27',
+      sha256: '5A0254222D4497902C8AF0A6F329FC1E3E49C8B97F6C9D93F41486561C6E1F26',
+      url: 'https://github.com/Seka74/fox-clinic/releases/download/v2.1.0/FOX_Clinic_Setup_v2.1.0.exe',
+      notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (منع حجز متعارض، قواعد تأخير/إلغاء، دفع يدوي).'
     }
   ];
 
