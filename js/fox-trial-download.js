@@ -1,5 +1,5 @@
 /* FOX Systems & FOX Agency — Direct 5-System Trial Download & Per-Visitor Dedicated Code Engine
- * Strict Scope: 5 Published Systems ONLY (POS v4.1.0, Cafe/Dental/Mobile/Clinic v2.1.0 (7-Day Trial)).
+ * Strict Scope: 5 Published Systems ONLY (POS v4.1.1, Cafe/Dental/Mobile/Clinic v2.1.0 (7-Day Trial)).
  * Payment & Coupons remain explicitly locked (saleEnabled: false). */
 (function () {
   'use strict';
@@ -14,10 +14,10 @@
       codeKey: 'POS',
       name: 'FOX POS — ERP Edition',
       sector: 'المحلات والسوبر ماركت والتجزئة',
-      version: 'v4.1.0',
+      version: 'v4.1.1',
       size: '23.73 MB',
-      sha256: '0875A48479998A812859F2C854FE04EC7E8F8E9F32124B5AA7A7CACBF13A42A7',
-      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.1.0/FOX_POS_Setup_v4.1.0.exe'
+      sha256: '1B4911FCDD59F956E0B3BBC496D97A57ADF880CE79246BC3CBEC6F7537D05D70',
+      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.1.1/FOX_POS_Setup_v4.1.1.exe'
     },
     {
       id: 'fox-cafe',
