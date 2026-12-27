@@ -107,7 +107,7 @@
         '<td><strong>' + r.name + '</strong><div style="font-size:11.5px;color:var(--text-muted)">' + r.notes + '</div></td>',
         '<td class="num"><span class="fox-badge-ok">' + r.version + '</span><div style="font-size:11.5px;margin-top:4px">' + r.size + ' • ' + r.date + '</div></td>',
         '<td><code class="fox-sha-code">' + r.sha256.slice(0, 18) + '...' + r.sha256.slice(-10) + '</code><div style="margin-top:6px"><button type="button" class="fox-copy-btn" data-sha="' + r.sha256 + '">نسخ SHA-256</button></div></td>',
-        '<td><a class="btn btn-primary" style="padding:8px 12px;font-size:12.5px;display:inline-block;white-space:nowrap" href="' + r.url + '" target="_blank" rel="noopener">تحميل تجريبي (.exe)</a></td>',
+        '<td><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-primary" style="padding:8px 12px;font-size:12px;white-space:nowrap" onclick="window.FOX_TRIAL ? FOX_TRIAL.open(\'' + r.key + '\') : window.open(\'' + r.url + '\',\'_blank\')">تحميل + كودك</button><a class="fox-copy-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + r.url + '" target="_blank" rel="noopener">رابط .exe مباشر</a></div></td>',
         '</tr>'
       ].join('');
     }).join('');
@@ -136,14 +136,8 @@
       '        </select>',
       '      </div>',
       '      <div class="fox-roi-field">',
-      '        <label for="foxRoiPrice">باقة النظام للمقارنة (ج.م)</label>',
-      '        <select id="foxRoiPrice">',
-      '          <option value="3000" selected>FOX POS Basic — 3,000 ج.م</option>',
-      '          <option value="4000">FOX Cafe Basic — 4,000 ج.م</option>',
-      '          <option value="3200">FOX Mobile Basic — 3,200 ج.م</option>',
-      '          <option value="4500">FOX Dental Basic — 4,500 ج.م</option>',
-      '          <option value="4200">FOX Clinic Basic — 4,200 ج.م</option>',
-      '        </select>',
+      '        <label for="foxRoiPrice">ميزانية تقديرية للمقارنة (ج.م — اختياري)</label>',
+      '        <input id="foxRoiPrice" type="number" min="1000" max="100000" step="500" value="3000" />',
       '      </div>',
       '    </div>',
       '    <div class="fox-roi-out">',
@@ -166,7 +160,7 @@
       '          <tr><td><strong>انقطاع الإنترنت</strong></td><td><span class="fox-badge-ok">يعمل 100% بدون توقف</span> على جهازك المحلي</td><td>يتوقف الكاشير أو يبطؤ مع ضعف الشبكة</td></tr>',
       '          <tr><td><strong>نموذج الترخيص</strong></td><td>ترخيص دائم للجهاز الواحد وفق الشروط بدون اشتراك شهري إلزامي</td><td>اشتراك شهري أو سنوي متجدد مدى التشغيل</td></tr>',
       '          <tr><td><strong>ملكية البيانات</strong></td><td>قاعدة بيانات محلية على جهازك + نسخ احتياطي مشفر اختياري</td><td>البيانات مخزنة لدى طرف خارجي فقط</td></tr>',
-      '          <tr><td><strong>سرعة الباركود والطباعة</strong></td><td>استجابة محلية فورية لطابعات 80mm ومسدس الباركود</td><td>تعتمد على استجابة المتصفح والاتصال</td></tr>',
+      '          <tr><td><strong>الباركود والطباعة</strong></td><td>مهيّأ لطباعة 80mm وقارئ الباركود (اختبر توافق طابعتك مباشرة عبر النسخة التجريبية)</td><td>تعتمد على استجابة المتصفح والاتصال</td></tr>',
       '          <tr><td><strong>الرقابة المالية</strong></td><td>فصل صلاحيات الكاشير، معالج إغلاق وردية، وسجل تدقيق محلي</td><td>تختلف حسب الباقة وغالباً بمصاريف إضافية</td></tr>',
       '        </tbody>',
       '      </table>',
@@ -207,9 +201,8 @@
       '      <div class="fox-roi-field">',
       '        <label for="foxQuizSize">2) حجم التشغيل</label>',
       '        <select id="foxQuizSize">',
-      '          <option value="Basic">جهاز واحد / بداية منظمة (باقة Basic)</option>',
-      '          <option value="Pro" selected>ضغط يومي + صلاحيات كاشير ومخازن (باقة Pro)</option>',
-      '          <option value="VIP">متابعة كاملة وتقارير متقدمة (باقة VIP)</option>',
+      '          <option value="Basic">جهاز واحد / بداية منظمة (Basic)</option>',
+      '          <option value="Pro" selected>ضغط يومي + صلاحيات كاشير ومخازن (Pro)</option>',
       '        </select>',
       '      </div>',
       '    </div>',
@@ -268,7 +261,7 @@
         '  <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">' + rel.notes + '</div>',
         '</div>',
         '<div style="display:flex;gap:8px;flex-wrap:wrap">',
-        '  <a class="btn btn-primary" style="padding:9px 14px;font-size:13px" href="' + rel.url + '" target="_blank" rel="noopener">تحميل النسخة التجريبية (.exe)</a>',
+        '  <button type="button" class="btn btn-primary" style="padding:9px 14px;font-size:13px" onclick="window.FOX_TRIAL ? FOX_TRIAL.open(\'' + rel.key + '\') : window.open(\'' + rel.url + '\',\'_blank\')">تحميل تجريبي (.exe) + كودك</button>',
         '</div>'
       ].join('');
     }

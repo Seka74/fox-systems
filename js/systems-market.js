@@ -1,6 +1,6 @@
 /**
- * FOX Systems Store — Marketplace & Direct License Activation Engine v7.0
- * Published Offline Systems + Xprinter Hardware + Receipt Upload Payment -> Firebase Firestore
+ * FOX Systems Store — 5 Published Offline Systems Trial Catalog v8.2
+ * Strict Review Mode: saleEnabled = false, coupons & online checkout locked.
  */
 (function () {
   'use strict';
@@ -12,7 +12,7 @@
   const WA_SALES = '201558565832';
   /* deferred payments */
 
-  const MEDICAL_IDS = new Set(['fox-dental', 'fox-clinic', 'fox-pharmacy', 'fox-lab', 'fox-optical', 'fox-vet']);
+  const MEDICAL_IDS = new Set(['fox-dental', 'fox-clinic']);
 
   const state = {
     globalTier: 'pro',
@@ -73,7 +73,7 @@
     if (!nq) return true;
     const hay = normAr(`${s.title || ''} ${s.subtitle || ''} ${s.desc || ''} ${(s.features || []).join(' ')}`);
     if (hay.includes(nq)) return true;
-    // Handle common Arabic singular/plural stems (e.g. صيدليه -> صيدلي)
+    // Handle common Arabic singular/plural stems
     const stem = nq.length >= 4 && nq.endsWith('ه') ? nq.slice(0, -1) : nq;
     return stem.length >= 3 && hay.includes(stem);
   }
@@ -89,34 +89,23 @@
     if (CAT.syncDynamicCounts) CAT.syncDynamicCounts(document);
 
     $('systemsGrid').innerHTML = list.map(s => {
-      const t = state.cardTiers[s.id] || state.globalTier;
-      const price = s.prices?.[t] || 3000;
-      const oldPrice = s.oldPrices?.[t] || 0;
-      const disc = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
       return `
         <article class="sys-card" style="--card-accent:${s.accent || '#C2410C'}">
           <div class="sys-thumb" onclick="FOX_SYS.openDetail('${s.id}')">
             <img src="${cardImg(s)}" alt="${s.title}" loading="lazy" onerror="this.src='./assets/fox-cover.jpg'" />
-            <span class="sys-badge">${s.badge || 'ترخيص دائم للجهاز الواحد وفق الشروط'}</span>
-            ${disc > 0 ? `<span class="sys-disc num">-${disc}%</span>` : ''}
+            <span class="sys-badge">${s.badge || 'نسخة تجريبية رسمية'}</span>
           </div>
           <div class="sys-body">
-            <div class="fox-review-pill" style="font-size:12px;font-weight:800;color:#fbbf24;margin-bottom:4px;">حالة التحميل: وضع المراجعة</div>
+            <div class="fox-review-pill" style="font-size:12px;font-weight:800;color:#34d399;margin-bottom:4px;">متاح للتحميل التجريبي (.exe) + كود مخصص</div>
             <h3 class="sys-title" onclick="FOX_SYS.openDetail('${s.id}')">${s.title}</h3>
             <div class="sys-sub">${s.subtitle}</div>
             <ul class="sys-feats">
               ${(s.features || []).slice(0, 3).map(f => `<li>${f}</li>`).join('')}
             </ul>
-            <div class="sys-tiers">
-              ${['basic', 'pro', 'vip'].map(k => `<button type="button" class="t-chip ${t === k ? 'active' : ''}" onclick="FOX_SYS.setCardTier('${s.id}','${k}')">${k.toUpperCase()}</button>`).join('')}
-            </div>
-            <div class="price-row">
-              <span class="price-now num">${fmt(price)}</span><span style="font-size:12px;font-weight:700">ج.م</span>
-              ${oldPrice > price ? `<span class="price-old num">${fmt(oldPrice)} ج.م</span>` : ''}
-            </div>
-            <div style="display:flex;gap:7px;margin-top:auto">
-              <button type="button" class="btn btn-primary" style="flex:1;padding:8px 10px;font-size:12.5px" onclick="FOX_SYS.openDetail('${s.id}')">التفاصيل والباقات</button>
-              <a class="btn btn-ghost" style="padding:8px 10px;font-size:12px" href="https://wa.me/${WA_SALES}?text=${encodeURIComponent(s.waText || ('استفسار عن ' + s.title))}" target="_blank" rel="noopener">استفسار عام (واتساب)</a>
+            <div style="font-size:12px;color:#fbbf24;font-weight:700;margin:6px 0 10px">الدفع الإلكتروني والكوبونات مقفولة صراحةً — النسخة للتجربة المحلية</div>
+            <div style="display:flex;gap:7px;margin-top:auto;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary" style="flex:1;padding:9px 10px;font-size:12.5px" onclick="window.FOX_TRIAL ? FOX_TRIAL.open('${s.id}') : window.open('${s.downloadPage}','_blank')">تحميل تجريبي + كودك</button>
+              <button type="button" class="btn btn-ghost" style="padding:9px 10px;font-size:12px" onclick="FOX_SYS.openDetail('${s.id}')">المواصفات</button>
             </div>
           </div>
         </article>
@@ -161,7 +150,7 @@
           <div style="font-size:13px;font-weight:700">${s.title}</div>
           <div style="font-size: 12px;color:var(--text-muted)">${s.subtitle}</div>
         </div>
-        <strong class="num" style="color:var(--accent);font-size:13.5px">${fmt(s.prices?.pro || 3000)} ج.م</strong>
+        <strong style="color:#34d399;font-size:12.5px">تجريبي (.exe)</strong>
       </div>
     `).join('');
     box.classList.add('open');
@@ -209,16 +198,15 @@
           <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${s.title}</h2>
           <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">${s.desc}</p>
           <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px">
-            <div style="font-size:12px;color:var(--text-muted);margin-bottom:3px">سعر الترخيص دائم للجهاز الواحد وفق الشروط (باقة ${t.toUpperCase()}):</div>
-            <strong class="num" style="font-size:24px;color:var(--accent)">${fmt(price)} ج.م</strong>
-            <span style="font-size:12px;color:var(--trust);margin-right:8px;font-weight:700">بدون اشتراكات شهرية</span>
+            <div style="font-size:12.5px;color:#34d399;font-weight:800;margin-bottom:3px">النسخة التجريبية متاحة للتحميل المباشر مع كود مخصص لك</div>
+            <div style="font-size:12px;color:#fbbf24">الدفع الإلكتروني والكوبونات مقفولة صراحةً — التسعير الرسمي يُعتمد عند الإطلاق التجاري.</div>
           </div>
           <ul class="sys-feats" style="margin-bottom:16px">
             ${(s.features || []).map(f => `<li>${f}</li>`).join('')}
           </ul>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn btn-primary" style="flex:1;padding:11px;text-align:center" href="https://wa.me/${WA_SALES}?text=${encodeURIComponent(s.waText || ('استفسار عن ' + s.title))}" target="_blank" rel="noopener">تواصل واتساب (استفسار عام فقط)</a>
-            <a class="btn btn-ghost" style="padding:11px 14px" href="${s.downloadPage}" target="_blank" rel="noopener">${(s.downloadPage || '').startsWith('https://') ? 'تحميل النسخة التجريبية (.exe)' : 'صفحة بيانات النظام'}</a>
+            <button type="button" class="btn btn-primary" style="flex:1;padding:11px;text-align:center" onclick="FOX_SYS.closeAll();window.FOX_TRIAL ? FOX_TRIAL.open('${s.id}') : window.open('${s.downloadPage}','_blank')">تحميل النسخة التجريبية (.exe) + كودك المخصص</button>
+            <a class="btn btn-ghost" style="padding:11px 14px" href="https://wa.me/${WA_SALES}?text=${encodeURIComponent(s.waText || ('استفسار عن ' + s.title))}" target="_blank" rel="noopener">استفسار واتساب</a>
           </div>
         </div>
       </div>
@@ -498,21 +486,11 @@
       saveCart(); renderCart();
       openActivationModal();
     },
-    addHardware(id) {
-      if (REVIEW_MODE) { toast('بيع الهاردوير معطّل في وضع المراجعة'); return; }
-      if (REVIEW_MODE) { toast('بيع الهاردوير معطّل في وضع المراجعة'); return; }
-      const h = (CAT.hardwareItems || []).find(x => x.id === id);
-      if (!h) return;
-      state.cart.push({ id: h.id, name: h.name, meta: 'هاردوير Xprinter', price: h.price, qty: 1 });
-      saveCart(); renderCart();
-      toast(`تمت إضافة ${h.name} للسلة`);
+    addHardware() {
+      toast('بيع الهاردوير معطّل صراحةً في وضع المراجعة');
     },
     addHardwareBundle() {
-      if (REVIEW_MODE) { toast('باقة الأجهزة معطّلة في وضع المراجعة'); return; }
-      if (REVIEW_MODE) { toast('باقة الأجهزة معطّلة في وضع المراجعة'); return; }
-      state.cart.push({ id: 'hw-bundle-200', name: 'باقة طابعتين Xprinter (233B + 80T) — خصم 200 ج.م + شحن مجاني', meta: 'عرض الباقة الشاملة', price: 4600, qty: 1 });
-      saveCart(); renderCart();
-      $('cartDrawerBg').classList.add('open');
+      toast('باقة الأجهزة معطّلة صراحةً في وضع المراجعة');
     },
     removeCart(idx) { state.cart.splice(idx, 1); saveCart(); renderCart(); },
     copyCoupon(code) { /* FIX_COPY_COUPON_REVIEW_GUARD */ if (REVIEW_MODE) { toast('الكوبونات معطّلة في وضع المراجعة'); return; } navigator.clipboard?.writeText(code).catch(() => {}); $('couponInput').value = code; toast(`تم نسخ كود الخصم ${code}`); },
