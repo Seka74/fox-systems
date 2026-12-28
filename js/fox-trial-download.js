@@ -1,5 +1,5 @@
 /* FOX Systems & FOX Agency — Direct 5-System Trial Download & Per-Visitor Dedicated Code Engine
- * Strict Scope: 5 Published Systems ONLY (POS v4.1.1, Cafe/Dental/Mobile/Clinic v2.1.0 (7-Day Trial)).
+ * Strict Scope: 5 Published Systems ONLY (POS v4.1.2, Cafe/Dental/Mobile/Clinic v2.1.1 (7-Day Trial)).
  * Payment & Coupons remain explicitly locked (saleEnabled: false). */
 (function () {
   'use strict';
@@ -14,50 +14,50 @@
       codeKey: 'POS',
       name: 'FOX POS — ERP Edition',
       sector: 'المحلات والسوبر ماركت والتجزئة',
-      version: 'v4.1.1',
+      version: 'v4.1.2',
       size: '23.73 MB',
       sha256: '1B4911FCDD59F956E0B3BBC496D97A57ADF880CE79246BC3CBEC6F7537D05D70',
-      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.1.1/FOX_POS_Setup_v4.1.1.exe'
+      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.1.2/FOX_POS_Setup_v4.1.2.exe'
     },
     {
       id: 'fox-cafe',
       codeKey: 'CAFE',
       name: 'FOX Cafe & Restaurant',
       sector: 'الكافيهات والمطاعم',
-      version: 'v2.1.0',
+      version: 'v2.1.1',
       size: '23.72 MB',
       sha256: '555CAD135CC63DD48DEA7D9CF44600BBD91C89ADA4B9FFD380B1E56C5613BD71',
-      url: 'https://github.com/Seka74/fox-cafe/releases/download/v2.1.0/FOX_Cafe_Setup_v2.1.0.exe'
+      url: 'https://github.com/Seka74/fox-cafe/releases/download/v2.1.1/FOX_Cafe_Setup_v2.1.1.exe'
     },
     {
       id: 'fox-dental',
       codeKey: 'DENTAL',
       name: 'FOX Dental Clinic & Center',
       sector: 'عيادات ومراكز الأسنان',
-      version: 'v2.1.0',
+      version: 'v2.1.1',
       size: '23.72 MB',
       sha256: 'A553561A2BE31F686AF85FB3D6D85802FC2367DD25F7EFFC44DC0880081D4A34',
-      url: 'https://github.com/Seka74/fox-dental/releases/download/v2.1.0/FOX_Dental_Setup_v2.1.0.exe'
+      url: 'https://github.com/Seka74/fox-dental/releases/download/v2.1.1/FOX_Dental_Setup_v2.1.1.exe'
     },
     {
       id: 'fox-mobile',
       codeKey: 'MOBILE',
       name: 'FOX Mobile & Maintenance',
       sector: 'محلات الموبايل ومراكز الصيانة',
-      version: 'v2.1.0',
+      version: 'v2.1.1',
       size: '23.71 MB',
       sha256: '1F971B10276ABDD2FB5AA0F42EFB1DCF8EE5DA72BD44932E352859AA03F74F5A',
-      url: 'https://github.com/Seka74/fox-mobile/releases/download/v2.1.0/FOX_Mobile_Setup_v2.1.0.exe'
+      url: 'https://github.com/Seka74/fox-mobile/releases/download/v2.1.1/FOX_Mobile_Setup_v2.1.1.exe'
     },
     {
       id: 'fox-clinic',
       codeKey: 'CLINIC',
       name: 'FOX Clinic & Medical Center',
       sector: 'العيادات والمراكز الطبية',
-      version: 'v2.1.0',
+      version: 'v2.1.1',
       size: '23.7 MB',
       sha256: '5A0254222D4497902C8AF0A6F329FC1E3E49C8B97F6C9D93F41486561C6E1F26',
-      url: 'https://github.com/Seka74/fox-clinic/releases/download/v2.1.0/FOX_Clinic_Setup_v2.1.0.exe'
+      url: 'https://github.com/Seka74/fox-clinic/releases/download/v2.1.1/FOX_Clinic_Setup_v2.1.1.exe'
     }
   ];
 

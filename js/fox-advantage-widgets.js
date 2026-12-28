@@ -7,51 +7,51 @@
     {
       key: 'POS',
       name: 'FOX POS — ERP Edition',
-      version: 'v4.1.1',
+      version: 'v4.1.2',
       size: '23.73 MB',
       date: '2026-12-27',
       sha256: '1B4911FCDD59F956E0B3BBC496D97A57ADF880CE79246BC3CBEC6F7537D05D70',
-      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.1.1/FOX_POS_Setup_v4.1.1.exe',
+      url: 'https://github.com/Seka74/fox-pos/releases/download/v4.1.2/FOX_POS_Setup_v4.1.2.exe',
       notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (دفع يدوي، إكسيل عربي، نسخ واسترجاع، صلاحيات مدير).'
     },
     {
       key: 'Cafe',
       name: 'FOX Cafe & Restaurant',
-      version: 'v2.1.0',
+      version: 'v2.1.1',
       size: '23.72 MB',
       date: '2026-12-27',
       sha256: '555CAD135CC63DD48DEA7D9CF44600BBD91C89ADA4B9FFD380B1E56C5613BD71',
-      url: 'https://github.com/Seka74/fox-cafe/releases/download/v2.1.0/FOX_Cafe_Setup_v2.1.0.exe',
+      url: 'https://github.com/Seka74/fox-cafe/releases/download/v2.1.1/FOX_Cafe_Setup_v2.1.1.exe',
       notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (تقسيم شيك، نقل ترابيزة، دفع يدوي، إكسيل عربي).'
     },
     {
       key: 'Dental',
       name: 'FOX Dental Clinic & Center',
-      version: 'v2.1.0',
+      version: 'v2.1.1',
       size: '23.72 MB',
       date: '2026-12-27',
       sha256: 'A553561A2BE31F686AF85FB3D6D85802FC2367DD25F7EFFC44DC0880081D4A34',
-      url: 'https://github.com/Seka74/fox-dental/releases/download/v2.1.0/FOX_Dental_Setup_v2.1.0.exe',
+      url: 'https://github.com/Seka74/fox-dental/releases/download/v2.1.1/FOX_Dental_Setup_v2.1.1.exe',
       notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (منع تعارض كرسي، أقساط، معمل، دفع يدوي، إكسيل عربي).'
     },
     {
       key: 'Mobile',
       name: 'FOX Mobile & Maintenance',
-      version: 'v2.1.0',
+      version: 'v2.1.1',
       size: '23.71 MB',
       date: '2026-12-27',
       sha256: '1F971B10276ABDD2FB5AA0F42EFB1DCF8EE5DA72BD44932E352859AA03F74F5A',
-      url: 'https://github.com/Seka74/fox-mobile/releases/download/v2.1.0/FOX_Mobile_Setup_v2.1.0.exe',
+      url: 'https://github.com/Seka74/fox-mobile/releases/download/v2.1.1/FOX_Mobile_Setup_v2.1.1.exe',
       notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (منع بيع سيريال IMEI مرتين، تذكرة صيانة، دفع يدوي).'
     },
     {
       key: 'Clinic',
       name: 'FOX Clinic & Medical Center',
-      version: 'v2.1.0',
+      version: 'v2.1.1',
       size: '23.70 MB',
       date: '2026-12-27',
       sha256: '5A0254222D4497902C8AF0A6F329FC1E3E49C8B97F6C9D93F41486561C6E1F26',
-      url: 'https://github.com/Seka74/fox-clinic/releases/download/v2.1.0/FOX_Clinic_Setup_v2.1.0.exe',
+      url: 'https://github.com/Seka74/fox-clinic/releases/download/v2.1.1/FOX_Clinic_Setup_v2.1.1.exe',
       notes: 'تجربة 7 أيام من أول تشغيل، قبول كود الزائر المخصص، وطبقة البيع المصرية (منع حجز متعارض، قواعد تأخير/إلغاء، دفع يدوي).'
     }
   ];
